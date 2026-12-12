@@ -2650,6 +2650,19 @@ html {
   opacity: 1;
 }
 
+
+.collage-person.is-lit .cast-bw,
+.hero-collage-stage[data-hover-ready="1"] .collage-person:hover .cast-bw,
+.hero-collage-stage[data-mode="color"] .collage-person .cast-bw {
+  opacity: 0;
+}
+.hero-collage-stage[data-mode="bw"] .collage-person .cast-bw {
+  opacity: 1;
+}
+.hero-collage-stage[data-mode="bw"][data-hover-ready="1"] .collage-person:hover .cast-bw {
+  opacity: 0;
+}
+
 .hero-collage-stage[data-mode="bw"] .collage-person.is-lit {
   transform: scale(var(--sc, 1)) scaleX(var(--fx, 1)) rotate(var(--rot, 0deg));
   filter: none;

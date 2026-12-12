@@ -169,7 +169,20 @@
     .hero-collage-stage[data-mode="bw"][data-hover-ready="1"] .collage-person:hover .cast-color {
       opacity: 1;
     }
-    .hero-collage-stage[data-mode="bw"] .collage-person.is-lit {
+    
+.collage-person.is-lit .cast-bw,
+.hero-collage-stage[data-hover-ready="1"] .collage-person:hover .cast-bw,
+.hero-collage-stage[data-mode="color"] .collage-person .cast-bw {
+  opacity: 0;
+}
+.hero-collage-stage[data-mode="bw"] .collage-person .cast-bw {
+  opacity: 1;
+}
+.hero-collage-stage[data-mode="bw"][data-hover-ready="1"] .collage-person:hover .cast-bw {
+  opacity: 0;
+}
+
+.hero-collage-stage[data-mode="bw"] .collage-person.is-lit {
       transform: scale(var(--sc, 1)) scaleX(var(--fx, 1)) rotate(var(--rot, 0deg));
       filter: none;
     }
@@ -706,8 +719,8 @@
         <div id="welcome-hero-footer" class="pointer-events-auto flex flex-wrap items-center justify-center gap-2.5">
           <div class="bg-white border-[1.5px] border-[#181818] rounded-full p-1 flex items-center gap-1 shadow-sm" title="Hover or click any clinician in the collage">
             <button id="hero-mode-spotlight" onclick="setHeroCollageMode('spotlight')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#181818] text-white transition"><i data-cicon="sparkle" data-csize="14" data-cclass="mr-1"></i> Spotlight</button>
-            <button id="hero-mode-color" onclick="setHeroCollageMode('color')" class="px-2.5 py-1 rounded-full text-[11px] font-medium text-[#5A5852] hover:text-[#181818] hover:bg-[#F3F1EB] transition">Full Color</button>
-            <button id="hero-mode-bw" onclick="setHeroCollageMode('bw')" class="px-2.5 py-1 rounded-full text-[11px] font-medium text-[#5A5852] hover:text-[#181818] hover:bg-[#F3F1EB] transition">B&amp;W Ink</button>
+            <button id="hero-mode-color" onclick="setHeroCollageMode('color')" class="px-2.5 py-1 rounded-full text-[11px] font-medium text-[#5A5852] hover:text-[#181818] hover:bg-[#F3F1EB] transition">All Live GIFs</button>
+            <button id="hero-mode-bw" onclick="setHeroCollageMode('bw')" class="px-2.5 py-1 rounded-full text-[11px] font-medium text-[#5A5852] hover:text-[#181818] hover:bg-[#F3F1EB] transition">Still Ink</button>
           </div>
           <button onclick="closeWelcome()" class="bg-white border-[1.5px] border-[#181818] rounded-full px-4 py-1.5 text-xs font-medium hover:bg-[#FAF9F6] transition shadow-sm">
             Continue to Shift Dashboard →
@@ -1484,9 +1497,9 @@
 
   <script>
     // ===================== ASSETS PLACEHOLDER =====================
-    const ASSETS = {"milo": "./assets/spot-nurse-coffee.gif?v=3", "clara": "./assets/spot-pharmacist-key.gif?v=3", "remi": "./assets/spot-nurse-chart.gif?v=3", "sam": "./assets/spot-nurse-tablet.gif?v=3"};
-    const HERO_CAST = [{"id": 1, "w": 201, "h": 300, "color": "./assets/cast/doc_01_color.webp?v=3", "bw": "./assets/cast/doc_01_bw.webp?v=3"}, {"id": 2, "w": 249, "h": 300, "color": "./assets/cast/doc_02_color.webp?v=3", "bw": "./assets/cast/doc_02_bw.webp?v=3"}, {"id": 3, "w": 231, "h": 300, "color": "./assets/cast/doc_03_color.webp?v=3", "bw": "./assets/cast/doc_03_bw.webp?v=3"}, {"id": 4, "w": 255, "h": 300, "color": "./assets/cast/doc_04_color.webp?v=3", "bw": "./assets/cast/doc_04_bw.webp?v=3"}, {"id": 5, "w": 238, "h": 300, "color": "./assets/cast/doc_05_color.webp?v=3", "bw": "./assets/cast/doc_05_bw.webp?v=3"}, {"id": 6, "w": 237, "h": 300, "color": "./assets/cast/doc_06_color.webp?v=3", "bw": "./assets/cast/doc_06_bw.webp?v=3"}, {"id": 7, "w": 195, "h": 300, "color": "./assets/cast/doc_07_color.webp?v=3", "bw": "./assets/cast/doc_07_bw.webp?v=3"}, {"id": 8, "w": 275, "h": 300, "color": "./assets/cast/doc_08_color.webp?v=3", "bw": "./assets/cast/doc_08_bw.webp?v=3"}, {"id": 9, "w": 270, "h": 300, "color": "./assets/cast/doc_09_color.webp?v=3", "bw": "./assets/cast/doc_09_bw.webp?v=3"}, {"id": 10, "w": 270, "h": 300, "color": "./assets/cast/doc_10_color.webp?v=3", "bw": "./assets/cast/doc_10_bw.webp?v=3"}, {"id": 11, "w": 222, "h": 300, "color": "./assets/cast/doc_11_color.webp?v=3", "bw": "./assets/cast/doc_11_bw.webp?v=3"}, {"id": 12, "w": 257, "h": 300, "color": "./assets/cast/doc_12_color.webp?v=3", "bw": "./assets/cast/doc_12_bw.webp?v=3"}, {"id": 13, "w": 261, "h": 300, "color": "./assets/cast/doc_13_color.webp?v=3", "bw": "./assets/cast/doc_13_bw.webp?v=3"}, {"id": 14, "w": 211, "h": 300, "color": "./assets/cast/doc_14_color.webp?v=3", "bw": "./assets/cast/doc_14_bw.webp?v=3"}, {"id": 15, "w": 257, "h": 300, "color": "./assets/cast/doc_15_color.webp?v=3", "bw": "./assets/cast/doc_15_bw.webp?v=3"}, {"id": 16, "w": 237, "h": 300, "color": "./assets/cast/doc_16_color.webp?v=3", "bw": "./assets/cast/doc_16_bw.webp?v=3"}];
-    const CORNER_TRIO = {"left": {"w": 203, "h": 260, "src": "./assets/corner/doc_left_talk.gif?v=3", "talk": "./assets/corner/doc_left_talk.gif?v=3", "idle": "./assets/corner/doc_left_idle.gif?v=3"}, "mid": {"w": 189, "h": 260, "src": "./assets/corner/doc_mid_idle.gif?v=3", "talk": "./assets/corner/doc_mid_talk.gif?v=3", "idle": "./assets/corner/doc_mid_idle.gif?v=3"}, "right": {"w": 197, "h": 260, "src": "./assets/corner/doc_right_idle.gif?v=3", "talk": "./assets/corner/doc_right_talk.gif?v=3", "idle": "./assets/corner/doc_right_idle.gif?v=3"}};
+    const ASSETS = {"milo": "./assets/spot-doctor-vitals.gif?v=4", "clara": "./assets/spot-pharmacist-pills.gif?v=4", "remi": "./assets/spot-nurse-wave.gif?v=4", "sam": "./assets/spot-nurse-tablet.gif?v=4"};
+    const HERO_CAST = [{"id": 1, "w": 267, "h": 300, "bw": "./assets/cast/doc_01_bw.webp?v=4", "color": "./assets/cast/doc_01_anim.gif?v=4"}, {"id": 2, "w": 250, "h": 300, "bw": "./assets/cast/doc_02_bw.webp?v=4", "color": "./assets/cast/doc_02_anim.gif?v=4"}, {"id": 3, "w": 245, "h": 300, "bw": "./assets/cast/doc_03_bw.webp?v=4", "color": "./assets/cast/doc_03_anim.gif?v=4"}, {"id": 4, "w": 316, "h": 300, "bw": "./assets/cast/doc_04_bw.webp?v=4", "color": "./assets/cast/doc_04_anim.gif?v=4"}, {"id": 5, "w": 286, "h": 300, "bw": "./assets/cast/doc_05_bw.webp?v=4", "color": "./assets/cast/doc_05_anim.gif?v=4"}, {"id": 6, "w": 272, "h": 300, "bw": "./assets/cast/doc_06_bw.webp?v=4", "color": "./assets/cast/doc_06_anim.gif?v=4"}, {"id": 7, "w": 245, "h": 300, "bw": "./assets/cast/doc_07_bw.webp?v=4", "color": "./assets/cast/doc_07_anim.gif?v=4"}, {"id": 8, "w": 267, "h": 300, "bw": "./assets/cast/doc_08_bw.webp?v=4", "color": "./assets/cast/doc_08_anim.gif?v=4"}, {"id": 9, "w": 235, "h": 300, "bw": "./assets/cast/doc_09_bw.webp?v=4", "color": "./assets/cast/doc_09_anim.gif?v=4"}, {"id": 10, "w": 270, "h": 300, "bw": "./assets/cast/doc_10_bw.webp?v=4", "color": "./assets/cast/doc_10_anim.gif?v=4"}, {"id": 11, "w": 280, "h": 300, "bw": "./assets/cast/doc_11_bw.webp?v=4", "color": "./assets/cast/doc_11_anim.gif?v=4"}, {"id": 12, "w": 287, "h": 300, "bw": "./assets/cast/doc_12_bw.webp?v=4", "color": "./assets/cast/doc_12_anim.gif?v=4"}, {"id": 13, "w": 231, "h": 300, "bw": "./assets/cast/doc_13_bw.webp?v=4", "color": "./assets/cast/doc_13_anim.gif?v=4"}, {"id": 14, "w": 288, "h": 300, "bw": "./assets/cast/doc_14_bw.webp?v=4", "color": "./assets/cast/doc_14_anim.gif?v=4"}, {"id": 15, "w": 277, "h": 300, "bw": "./assets/cast/doc_15_bw.webp?v=4", "color": "./assets/cast/doc_15_anim.gif?v=4"}, {"id": 16, "w": 253, "h": 300, "bw": "./assets/cast/doc_16_bw.webp?v=4", "color": "./assets/cast/doc_16_anim.gif?v=4"}];
+    const CORNER_TRIO = {"left": {"w": 224, "h": 252, "src": "./assets/corner/doc_left_talk.gif?v=4", "talk": "./assets/corner/doc_left_talk.gif?v=4", "idle": "./assets/corner/doc_left_idle.gif?v=4"}, "mid": {"w": 210, "h": 252, "src": "./assets/corner/doc_mid_idle.gif?v=4", "talk": "./assets/corner/doc_mid_talk.gif?v=4", "idle": "./assets/corner/doc_mid_idle.gif?v=4"}, "right": {"w": 206, "h": 252, "src": "./assets/corner/doc_right_idle.gif?v=4", "talk": "./assets/corner/doc_right_talk.gif?v=4", "idle": "./assets/corner/doc_right_idle.gif?v=4"}};
     document.querySelectorAll('img[data-asset]').forEach(el => { const k = el.getAttribute('data-asset'); if (ASSETS[k]) el.src = ASSETS[k]; });
 
     const STAFF = {
