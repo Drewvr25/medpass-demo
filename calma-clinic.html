@@ -655,6 +655,7 @@
       #corner-doctors-widget { right: 8px; transform: scale(0.86); transform-origin: bottom right; }
     }
   </style>
+  <script src="./calmaIcons.js?v=1"></script>
 </head>
 <body class="min-h-screen bg-white text-[#181818]">
 
@@ -704,7 +705,7 @@
       <div class="flex justify-center pb-1">
         <div id="welcome-hero-footer" class="pointer-events-auto flex flex-wrap items-center justify-center gap-2.5">
           <div class="bg-white border-[1.5px] border-[#181818] rounded-full p-1 flex items-center gap-1 shadow-sm" title="Hover or click any clinician in the collage">
-            <button id="hero-mode-spotlight" onclick="setHeroCollageMode('spotlight')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#181818] text-white transition">✦ Spotlight</button>
+            <button id="hero-mode-spotlight" onclick="setHeroCollageMode('spotlight')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#181818] text-white transition"><i data-cicon="sparkle" data-csize="14" data-cclass="mr-1"></i> Spotlight</button>
             <button id="hero-mode-color" onclick="setHeroCollageMode('color')" class="px-2.5 py-1 rounded-full text-[11px] font-medium text-[#5A5852] hover:text-[#181818] hover:bg-[#F3F1EB] transition">Full Color</button>
             <button id="hero-mode-bw" onclick="setHeroCollageMode('bw')" class="px-2.5 py-1 rounded-full text-[11px] font-medium text-[#5A5852] hover:text-[#181818] hover:bg-[#F3F1EB] transition">B&amp;W Ink</button>
           </div>
@@ -729,23 +730,23 @@
         </button>
         <div class="w-5 h-px bg-[#DFDDD5] my-0.5"></div>
         <button onclick="switchView('overview')" id="rail-overview" title="Shift Overview" class="w-9 h-9 rounded-xl flex items-center justify-center text-[#181818] bg-white shadow-xs border border-[#E5E3DC]">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z" stroke-linejoin="round"/></svg>
+          <i data-cicon="home" data-csize="18"></i>
         </button>
         <button onclick="switchView('medpass')" id="rail-medpass" title="Med Pass Queue" class="w-9 h-9 rounded-xl flex items-center justify-center text-[#6E6C66] hover:bg-white/70">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <i data-cicon="check" data-csize="18"></i>
         </button>
         <button onclick="switchView('residents')" id="rail-residents" title="Digital MAR & Declines" class="w-9 h-9 rounded-xl flex items-center justify-center text-[#6E6C66] hover:bg-white/70">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          <i data-cicon="users" data-csize="18"></i>
         </button>
         <button onclick="switchView('audit')" id="rail-audit" title="Controlled Count & Log" class="w-9 h-9 rounded-xl flex items-center justify-center text-[#6E6C66] hover:bg-white/70">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          <i data-cicon="keylock" data-csize="18"></i>
         </button>
         <button onclick="switchView('chat')" id="rail-chat" title="Clinical Handoff Chat" class="w-9 h-9 rounded-xl flex items-center justify-center text-[#6E6C66] hover:bg-white/70">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" stroke-linejoin="round"/></svg>
+          <i data-cicon="chat" data-csize="18"></i>
         </button>
         <div class="mt-auto">
           <button onclick="openWelcome()" title="Welcome Screen" class="w-9 h-9 rounded-xl flex items-center justify-center text-[#6E6C66] hover:bg-white/80 hover:text-[#181818]">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg>
+            <i data-cicon="welcome" data-csize="18"></i>
           </button>
         </div>
       </div>
@@ -774,21 +775,21 @@
         <!-- Primary Nav -->
         <nav class="space-y-0.5 mb-5">
           <button onclick="switchView('overview')" id="nav-overview" class="nav-item active">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z" stroke-linejoin="round"/></svg>
+            <i data-cicon="home" data-csize="18"></i>
             <span>Shift Overview</span>
           </button>
           <button onclick="switchView('medpass')" id="nav-medpass" class="nav-item">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <i data-cicon="check" data-csize="18"></i>
             <span class="flex-1">Med Pass Queue</span>
             <span id="sidebar-due-pill" class="font-mono-num text-xs px-1.5 py-0.5 rounded-full bg-[#F3C8DB] text-[#181818] font-bold">4</span>
           </button>
           <button onclick="switchView('residents')" id="nav-residents" class="nav-item">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            <i data-cicon="users" data-csize="18"></i>
             <span class="flex-1">Digital MAR</span>
             <span id="sidebar-res-count" class="font-mono-num text-xs text-[#6E6C66]">6</span>
           </button>
           <button onclick="switchView('audit')" id="nav-audit" class="nav-item">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            <i data-cicon="keylock" data-csize="18"></i>
             <span class="flex-1">Controlled &amp; Log</span>
             <span id="sidebar-log-count" class="font-mono-num text-xs text-[#6E6C66]">3</span>
           </button>
@@ -895,7 +896,7 @@
         <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mb-6">
           <button onclick="switchView('medpass')" class="pastel-stat facet-pink text-left rounded-[18px] p-4 sm:p-5 bg-[#F3C8DB]">
             <div class="flex items-center justify-between mb-3">
-              <svg class="w-4 h-4 text-[#181818]/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>
+              <i data-cicon="alarm" data-csize="22"></i>
               <span class="text-[11px] font-bold tracking-[0.08em] uppercase text-[#181818]/75">Due This Round</span>
             </div>
             <div id="stat-due" class="font-mono-num text-3xl font-bold text-[#181818] leading-none mb-1.5">4</div>
@@ -904,7 +905,7 @@
 
           <button onclick="switchView('audit')" class="pastel-stat facet-blue text-left rounded-[18px] p-4 sm:p-5 bg-[#B4D2F7]">
             <div class="flex items-center justify-between mb-3">
-              <svg class="w-4 h-4 text-[#181818]/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <i data-cicon="shield" data-csize="22"></i>
               <span class="text-[11px] font-bold tracking-[0.08em] uppercase text-[#181818]/75">Pass Accuracy</span>
             </div>
             <div id="stat-accuracy" class="font-mono-num text-3xl font-bold text-[#181818] leading-none mb-1.5">100%</div>
@@ -913,7 +914,7 @@
 
           <button onclick="switchView('medpass')" class="pastel-stat facet-coral text-left rounded-[18px] p-4 sm:p-5 bg-[#F0A990]">
             <div class="flex items-center justify-between mb-3">
-              <svg class="w-4 h-4 text-[#181818]/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <i data-cicon="alert" data-csize="22"></i>
               <span class="text-[11px] font-bold tracking-[0.08em] uppercase text-[#181818]/75">High-Alert / Holds</span>
             </div>
             <div id="stat-alerts" class="font-mono-num text-3xl font-bold text-[#181818] leading-none mb-1.5">3</div>
@@ -922,7 +923,7 @@
 
           <button onclick="switchView('audit')" class="pastel-stat facet-yellow text-left rounded-[18px] p-4 sm:p-5 bg-[#EED97E]">
             <div class="flex items-center justify-between mb-3">
-              <svg class="w-4 h-4 text-[#181818]/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              <i data-cicon="keylock" data-csize="22"></i>
               <span class="text-[11px] font-bold tracking-[0.08em] uppercase text-[#181818]/75">Witness Counts</span>
             </div>
             <div id="stat-witness" class="font-mono-num text-3xl font-bold text-[#181818] leading-none mb-1.5">1</div>
@@ -2536,7 +2537,7 @@
           <!-- Safety flags + Action button -->
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#F0EEE8]">
             <div class="flex flex-wrap items-center gap-1.5">
-              ${hasAllergy ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#FDECEC] text-[#C62828] border border-[#F5C6C6]">⚠ Allergy</span>` : `<span class="text-[11px] px-2 py-0.5 rounded-md bg-[#E4F5EC] text-[#1E7A50]">NKDA</span>`}
+              ${hasAllergy ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#FDECEC] text-[#C62828] border border-[#F5C6C6]">${calmaIcon("alert", 13, "mr-1")}Allergy</span>` : `<span class="text-[11px] px-2 py-0.5 rounded-md bg-[#E4F5EC] text-[#1E7A50]">NKDA</span>`}
               ${hasVitalHold ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#FFF4DF] text-[#A65D00]">BP/HR Hold</span>` : ''}
               ${hasControlled ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#EED97E] text-[#181818]">C-IV Witness</span>` : ''}
             </div>
@@ -2629,8 +2630,8 @@
                 <button onclick="openMedPass('${res.id}')" class="text-left group">
                   <div class="font-bold text-[#181818] group-hover:underline">${res.name}</div>
                   <div class="font-mono-num text-[11px] text-[#6E6C66]">${res.room} · #${res.band}</div>
-                  ${res.allergies.length ? `<div class="text-[10px] font-bold text-[#C62828] mt-0.5">⚠ ${res.allergies[0]}</div>` : ''}
-                  <div class="text-[10px] text-[#55534D] mt-0.5">📍 ${(res.pharmacy && res.pharmacy.name) || 'Oakwood Clinic Pharmacy'}</div>
+                  ${res.allergies.length ? `<div class="text-[10px] font-bold text-[#C62828] mt-0.5">${calmaIcon("alert", 13, "mr-1")}${res.allergies[0]}</div>` : ''}
+                  <div class="text-[10px] text-[#55534D] mt-0.5">${calmaIcon("pin", 13, "mr-1")}${(res.pharmacy && res.pharmacy.name) || 'Oakwood Clinic Pharmacy'}</div>
                 </button>
               </td>
               <td class="py-3 px-4 align-top">
@@ -2702,7 +2703,7 @@
               <button onclick="openMedPass('${res.id}')" class="btn-ink text-xs px-3.5 py-1.5 shrink-0">Open Pass</button>
             </div>
             <div class="rounded-xl px-3 py-2 text-xs font-semibold mb-3 ${res.allergies.length ? 'bg-[#FDECEC] text-[#C62828] border border-[#F5C6C6]' : 'bg-[#E4F5EC] text-[#1E7A50]'}">
-              ${res.allergies.length ? `⚠ ALLERGIES: ${res.allergies.join(' · ')}` : '✓ No Known Drug Allergies (NKDA)'}
+              ${res.allergies.length ? `${calmaIcon("alert", 14, "mr-1")}ALLERGIES: ${res.allergies.join(' · ')}` : '✓ No Known Drug Allergies (NKDA)'}
             </div>
             <div class="space-y-2 mb-3">
               ${res.meds.map(med => `
@@ -2717,7 +2718,7 @@
             </div>
           </div>
           <div class="text-[11px] text-[#6E6C66] pt-2 border-t border-[#F0EEE8] flex justify-between">
-            <span>Prescriber: <strong class="text-[#181818]">${res.prescriber}</strong> · 📍 <strong class="text-[#181818]">${(res.pharmacy && res.pharmacy.name) || 'Oakwood Clinic Pharmacy'}</strong> (${(res.pharmacy && res.pharmacy.address) || '210 Cedar Ave'}) — ${(res.pharmacy && res.pharmacy.status) || 'Synced'}</span>
+            <span>Prescriber: <strong class="text-[#181818]">${res.prescriber}</strong> · ${calmaIcon("pin", 14, "mr-0.5")}<strong class="text-[#181818]">${(res.pharmacy && res.pharmacy.name) || 'Oakwood Clinic Pharmacy'}</strong> (${(res.pharmacy && res.pharmacy.address) || '210 Cedar Ave'}) — ${(res.pharmacy && res.pharmacy.status) || 'Synced'}</span>
           </div>
         </div>
       `).join('');
@@ -2852,7 +2853,7 @@
       const ab = document.getElementById('mp-allergy-banner');
       if (res.allergies.length) {
         ab.className = 'px-5 sm:px-6 py-2.5 text-xs sm:text-sm font-bold flex items-center justify-between gap-2 bg-[#C62828] text-white';
-        ab.innerHTML = `<span>⚠ HIGH-ALERT ALLERGIES: ${res.allergies.join('  ·  ')}</span><span class="text-[11px] uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded">Verify before giving</span>`;
+        ab.innerHTML = `<span>${calmaIcon("alert", 15, "mr-1")}HIGH-ALERT ALLERGIES: ${res.allergies.join('  ·  ')}</span><span class="text-[11px] uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded">Verify before giving</span>`;
       } else {
         ab.className = 'px-5 sm:px-6 py-2.5 text-xs sm:text-sm font-bold flex items-center justify-between gap-2 bg-[#E4F5EC] text-[#1E7A50] border-b border-[#CBEAD9]';
         ab.innerHTML = `<span>✓ NO KNOWN DRUG ALLERGIES (NKDA)</span><span class="text-[11px] font-medium">Verified by Dr. Clara, PharmD</span>`;
@@ -2889,7 +2890,7 @@
               <span class="w-6 h-6 rounded-full bg-[#181818] text-white font-mono-num text-xs font-bold flex items-center justify-center">2</span>
               <h3 class="font-bold text-sm text-[#181818]">Step 2 · 12:00 PM Medications (${meds.length} due)</h3>
             </div>
-            ${!verified ? `<span class="text-xs font-semibold text-[#A65D00] bg-[#FFF4DF] px-2.5 py-1 rounded-full">🔒 Locked — Verify Step 1 above first</span>` : `<span class="text-xs font-semibold text-[#1E7A50] bg-[#E4F5EC] px-2.5 py-1 rounded-full">🔓 Unlocked — Ready to administer</span>`}
+            ${!verified ? `<span class="text-xs font-semibold text-[#A65D00] bg-[#FFF4DF] px-2.5 py-1 rounded-full">${calmaIcon("lock", 14, "mr-1")}Locked — Verify Step 1 above first</span>` : `<span class="text-xs font-semibold text-[#1E7A50] bg-[#E4F5EC] px-2.5 py-1 rounded-full">${calmaIcon("unlock", 14, "mr-1")}Unlocked — Ready to administer</span>`}
           </div>
 
           <div class="space-y-4">
@@ -2926,7 +2927,7 @@
         vitalWidget = `
           <div class="mt-3 rounded-xl bg-[#FFF4DF] border border-[#F0D194] p-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="text-xs font-bold text-[#8A4D00]">🩺 Mandatory Pre-Dose Vitals · Hold if BP &lt; ${med.vitalRule.minSys} or HR &lt; ${med.vitalRule.minHr}</span>
+              <span class="text-xs font-bold text-[#8A4D00]">${calmaIcon("vitals", 15, "mr-1")}Mandatory Pre-Dose Vitals · Hold if BP &lt; ${med.vitalRule.minSys} or HR &lt; ${med.vitalRule.minHr}</span>
               <button type="button" onclick="fillTestLowVitals('${med.id}')" class="text-[11px] underline font-semibold text-[#C62828] hover:text-black">Test Low BP Hold (88/54)</button>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 items-end">
@@ -2955,7 +2956,7 @@
         controlledWidget = `
           <div class="mt-3 rounded-xl bg-[#FBF8EA] border-2 border-[#EED97E] p-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="text-xs font-bold text-[#181818]">🔐 Controlled Rx (C-IV) · 2nd Staff Witness Required</span>
+              <span class="text-xs font-bold text-[#181818]">${calmaIcon("keylock", 15, "mr-1")}Controlled Rx (C-IV) · 2nd Staff Witness Required</span>
               <span class="font-mono-num text-xs font-bold px-2 py-0.5 rounded bg-white border border-[#E5DEC0]">Cart Count: ${cur} → ${cur - 1}</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -2996,7 +2997,7 @@
                 <div class="text-xs text-[#6E6C66]">${med.genericNote}</div>
               </div>
             </div>
-            ${isGiven ? `<span class="text-xs font-bold px-3 py-1 rounded-full bg-[#1E7A50] text-white">🔒 GIVEN · ${med.givenAt}</span>` : ''}
+            ${isGiven ? `<span class="text-xs font-bold px-3 py-1 rounded-full bg-[#1E7A50] text-white">${calmaIcon("lock", 14, "mr-1")}GIVEN · ${med.givenAt}</span>` : ''}
             ${isDeclined ? `<span class="text-xs font-bold px-3 py-1 rounded-full bg-[#F0A990]/45 text-[#8A3214] border border-[#E08A6C]">DEC · CLIENT DECLINED</span>` : (isHeld ? `<span class="text-xs font-bold px-3 py-1 rounded-full bg-[#FDECEC] text-[#C62828] border border-[#F5C6C6]">HLD · CLINICAL HOLD</span>` : '')}
           </div>
 
@@ -3082,7 +3083,7 @@
 
       if (sys < med.vitalRule.minSys || hr < med.vitalRule.minHr) {
         banner.className = 'mt-2.5 rounded-lg p-3 text-xs font-bold bg-[#C62828] text-white flex flex-wrap items-center justify-between gap-2';
-        banner.innerHTML = `<span>🛑 HARD STOP: Vitals too low (BP ${sys}, HR ${hr}). DO NOT GIVE ${med.name}!</span><button type="button" onclick="autoLogVitalHold('${resId}','${medId}',${sys},${hr})" class="bg-white text-[#C62828] px-3 py-1 rounded-full text-xs font-bold">Hold &amp; Alert Dr. Milo →</button>`;
+        banner.innerHTML = `<span>${calmaIcon("stop", 16, "mr-1.5")}HARD STOP: Vitals too low (BP ${sys}, HR ${hr}). DO NOT GIVE ${med.name}!</span><button type="button" onclick="autoLogVitalHold('${resId}','${medId}',${sys},${hr})" class="bg-white text-[#C62828] px-3 py-1 rounded-full text-xs font-bold">Hold &amp; Alert Dr. Milo →</button>`;
         btn.disabled = true;
       } else {
         banner.className = 'mt-2.5 rounded-lg p-2.5 text-xs font-bold bg-[#E4F5EC] text-[#1E7A50]';
@@ -3108,7 +3109,7 @@
       state.chats['prescriber-alerts'].push({
         from: 'staff',
         time: now,
-        text: `🛑 Vital-Sign Hold for ${res.name} (${res.room}): Held ${med.name} ${med.dose} due to Systolic BP ${sys} / HR ${hr}.`
+        text: `[HARD STOP] Vital-Sign Hold for ${res.name} (${res.room}): Held ${med.name} ${med.dose} due to Systolic BP ${sys} / HR ${hr}.`
       });
       state.chats['prescriber-alerts'].push({
         from: 'milo',
@@ -3235,7 +3236,7 @@
       state.chats['prescriber-alerts'].push({
         from: 'staff',
         time: now,
-        text: `${isDeclined ? '🟠 CLIENT DECLINED' : '⚠ CLINICAL HOLD'} · ${res.name} (${res.room}): ${med.name} ${med.dose} — ${med.holdReason}.`
+        text: `${isDeclined ? '[CLIENT DECLINED]' : '[CLINICAL HOLD]'} · ${res.name} (${res.room}): ${med.name} ${med.dose} — ${med.holdReason}.`
       });
       closeModal('hold-modal');
       renderMedPassModal();
@@ -3263,7 +3264,7 @@
     // Add Order with Live Allergy Hard-Stop
     function openAddOrderModal() {
       const sel = document.getElementById('order-resident');
-      sel.innerHTML = state.residents.map(r => `<option value="${r.id}">${r.name} (${r.room})${r.allergies.length ? ' · ⚠ Allergies' : ''}</option>`).join('');
+      sel.innerHTML = state.residents.map(r => `<option value="${r.id}">${r.name} (${r.room})${r.allergies.length ? ' · Allergies' : ''}</option>`).join('');
       selectedStaffDbMed = null;
       document.getElementById('order-name').value = '';
       const dd = document.getElementById('staff-med-db-dropdown'); if (dd) dd.classList.add('hidden');
@@ -3356,7 +3357,7 @@
       const match = res.allergyKeywords.find(kw => drug.includes(kw) || dbTags.some(t => t.includes(kw) || kw.includes(t)));
       if (match) {
         box.classList.remove('hidden');
-        box.innerHTML = `<strong>🛑 ALLERGY CONFLICT BLOCKED BY DR. CLARA:</strong> ${res.name} has a documented allergy to <strong>${res.allergies.join(', ')}</strong>. Order cannot be added.`;
+        box.innerHTML = `<strong>${calmaIcon("stop", 16, "mr-1")}ALLERGY CONFLICT BLOCKED BY DR. CLARA:</strong> ${res.name} has a documented allergy to <strong>${res.allergies.join(', ')}</strong>. Order cannot be added.`;
         btn.disabled = true;
       } else {
         box.classList.add('hidden');
@@ -3505,7 +3506,7 @@
         items.push({
           type: r.room,
           label: `${r.name} (Band #${r.band})`,
-          sub: r.allergies.length ? `⚠ ${r.allergies.join(', ')}` : 'NKDA · Tap to open Med Pass',
+          sub: r.allergies.length ? `Allergies: ${r.allergies.join(', ')}` : 'NKDA · Tap to open Med Pass',
           action: () => { closeModal('search-modal'); openMedPass(r.id); }
         });
         r.meds.forEach(m => {
@@ -3539,9 +3540,16 @@
     }
 
     let toastTimer;
-    function showToast(msg) {
+    function showToast(msg, iconName = 'check') {
       const t = document.getElementById('action-toast');
-      document.getElementById('action-toast-text').textContent = msg;
+      const txt = document.getElementById('action-toast-text');
+      txt.innerHTML = '';
+      if (iconName && typeof calmaIcon === 'function') {
+        const wrap = document.createElement('span');
+        wrap.innerHTML = calmaIcon(iconName, 15, 'mr-1.5');
+        if (wrap.firstElementChild) txt.appendChild(wrap.firstElementChild);
+      }
+      txt.appendChild(document.createTextNode(msg));
       t.classList.remove('hidden');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => t.classList.add('hidden'), 3000);

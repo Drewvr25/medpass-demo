@@ -677,6 +677,7 @@
       #corner-doctors-widget { right: 8px; transform: scale(0.86); transform-origin: bottom right; }
     }
   </style>
+  <script src="./calmaIcons.js?v=1"></script>
 </head>
 <body class="min-h-screen bg-white text-[#181818]">
 
@@ -711,7 +712,7 @@
           </p>
           <div class="flex flex-wrap items-center justify-center gap-3 mb-4">
             <button onclick="closeWelcome(); triggerLiveReminder();" class="btn-outline text-sm px-5 py-2.5">
-              🔔 Preview Reminder Alert
+              <i data-cicon="bell" data-csize="16" data-cclass="mr-1"></i> Preview Reminder Alert
             </button>
             <button onclick="closeWelcome()" class="btn-ink text-sm px-6 py-2.5">
               Open Maya's Meds →
@@ -723,7 +724,7 @@
       <div class="flex justify-center pb-1">
         <div id="welcome-hero-footer" class="pointer-events-auto flex flex-wrap items-center justify-center gap-2.5">
           <div class="bg-white border-[1.5px] border-[#181818] rounded-full p-1 flex items-center gap-1 shadow-sm" title="Hover or click any clinician in the collage">
-            <button id="hero-mode-spotlight" onclick="setHeroCollageMode('spotlight')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#181818] text-white transition">✦ Spotlight</button>
+            <button id="hero-mode-spotlight" onclick="setHeroCollageMode('spotlight')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#181818] text-white transition"><i data-cicon="sparkle" data-csize="14" data-cclass="mr-1"></i> Spotlight</button>
             <button id="hero-mode-color" onclick="setHeroCollageMode('color')" class="px-2.5 py-1 rounded-full text-[11px] font-medium text-[#5A5852] hover:text-[#181818] hover:bg-[#F3F1EB] transition">Full Color</button>
             <button id="hero-mode-bw" onclick="setHeroCollageMode('bw')" class="px-2.5 py-1 rounded-full text-[11px] font-medium text-[#5A5852] hover:text-[#181818] hover:bg-[#F3F1EB] transition">B&amp;W Ink</button>
           </div>
@@ -746,23 +747,23 @@
         <button onclick="switchView('today')" title="Maya Alvarez" class="w-9 h-9 rounded-xl bg-[#181818] text-white text-xs font-bold flex items-center justify-center">MA</button>
         <div class="w-5 h-px bg-[#DFDDD5] my-0.5"></div>
         <button onclick="switchView('today')" id="rail-today" title="Today & Progress" class="w-9 h-9 rounded-xl flex items-center justify-center text-[#181818] bg-white shadow-xs border border-[#E5E3DC]">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z" stroke-linejoin="round"/></svg>
+          <i data-cicon="home" data-csize="18"></i>
         </button>
         <button onclick="switchView('reminders')" id="rail-reminders" title="Reminders & Routine" class="w-9 h-9 rounded-xl flex items-center justify-center text-[#6E6C66] hover:bg-white/70">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <i data-cicon="bell" data-csize="18"></i>
         </button>
         <button onclick="switchView('log')" id="rail-log" title="7-Day Med Log" class="w-9 h-9 rounded-xl flex items-center justify-center text-[#6E6C66] hover:bg-white/70">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18" stroke-linecap="round"/></svg>
+          <i data-cicon="calendar" data-csize="18"></i>
         </button>
         <button onclick="switchView('meds')" id="rail-meds" title="My Medications" class="w-9 h-9 rounded-xl flex items-center justify-center text-[#6E6C66] hover:bg-white/70">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.5 20.5L3.5 13.5a4.95 4.95 0 117-7l7 7a4.95 4.95 0 11-7 7z"/><path d="M8.5 8.5l7 7"/></svg>
+          <i data-cicon="pill" data-csize="18"></i>
         </button>
         <button onclick="switchView('chat')" id="rail-chat" title="Message Care Team" class="w-9 h-9 rounded-xl flex items-center justify-center text-[#6E6C66] hover:bg-white/70">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" stroke-linejoin="round"/></svg>
+          <i data-cicon="chat" data-csize="18"></i>
         </button>
         <div class="mt-auto">
           <button onclick="openWelcome()" title="Welcome Screen" class="w-9 h-9 rounded-xl flex items-center justify-center text-[#6E6C66] hover:bg-white/80 hover:text-[#181818]">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg>
+            <i data-cicon="welcome" data-csize="18"></i>
           </button>
         </div>
       </div>
@@ -781,20 +782,20 @@
 
         <nav class="space-y-0.5 mb-5">
           <button onclick="switchView('today')" id="nav-today" class="nav-item active">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z" stroke-linejoin="round"/></svg>
+            <i data-cicon="home" data-csize="18"></i>
             <span class="flex-1">Today's Meds</span>
             <span id="sidebar-due-pill" class="font-mono-num text-xs px-1.5 py-0.5 rounded-full bg-[#F3C8DB] text-[#181818] font-bold">2</span>
           </button>
           <button onclick="switchView('reminders')" id="nav-reminders" class="nav-item">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <i data-cicon="bell" data-csize="18"></i>
             <span class="flex-1">Reminders &amp; Routine</span>
           </button>
           <button onclick="switchView('log')" id="nav-log" class="nav-item">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18" stroke-linecap="round"/></svg>
+            <i data-cicon="calendar" data-csize="18"></i>
             <span class="flex-1">7-Day Med Log</span>
           </button>
           <button onclick="switchView('meds')" id="nav-meds" class="nav-item">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.5 20.5L3.5 13.5a4.95 4.95 0 117-7l7 7a4.95 4.95 0 11-7 7z"/><path d="M8.5 8.5l7 7"/></svg>
+            <i data-cicon="pill" data-csize="18"></i>
             <span class="flex-1">My Pill Cabinet</span>
             <span id="sidebar-med-count" class="font-mono-num text-xs text-[#6E6C66]">4</span>
           </button>
@@ -805,11 +806,11 @@
           <div class="px-2 mb-1.5 text-xs font-medium text-[#84817A]">Safety Helpers</div>
           <div class="space-y-1">
             <button onclick="openMissedDoseModal()" class="nav-item bg-white border border-[#E5E3DC] hover:border-[#181818]">
-              <span class="text-sm">❓</span>
+              <i data-cicon="help" data-csize="18"></i>
               <span class="text-xs font-semibold text-[#181818]">Missed a dose?</span>
             </button>
             <button onclick="triggerLiveReminder()" class="nav-item bg-[#FBF8EA] border border-[#EDE6C5] hover:border-[#181818]">
-              <span class="text-sm">🔔</span>
+              <i data-cicon="bell" data-csize="18"></i>
               <span class="text-xs font-semibold text-[#181818]">Test Reminder Ping</span>
             </button>
           </div>
@@ -869,7 +870,7 @@
             Welcome Screen
           </button>
           <button onclick="triggerLiveReminder()" class="btn-outline text-xs px-3.5 py-1.5 flex items-center gap-1.5">
-            <span>🔔</span>
+            <i data-cicon="bell" data-csize="16"></i>
             <span>Test Reminder</span>
           </button>
           <button onclick="openAddMedModal()" class="btn-ink text-xs px-3.5 py-1.5">+ Add Med</button>
@@ -899,7 +900,7 @@
         <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mb-5">
           <button onclick="scrollToNextDose()" class="pastel-stat facet-pink text-left rounded-[18px] p-4 sm:p-5 bg-[#F3C8DB]">
             <div class="flex items-center justify-between mb-3">
-              <svg class="w-4 h-4 text-[#181818]/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <i data-cicon="bell" data-csize="22"></i>
               <span class="text-[11px] font-bold tracking-[0.08em] uppercase text-[#181818]/75">Left Today</span>
             </div>
             <div id="stat-due" class="font-mono-num text-3xl font-bold text-[#181818] leading-none mb-1.5">2</div>
@@ -908,7 +909,7 @@
 
           <button onclick="switchView('log')" class="pastel-stat facet-blue text-left rounded-[18px] p-4 sm:p-5 bg-[#B4D2F7]">
             <div class="flex items-center justify-between mb-3">
-              <svg class="w-4 h-4 text-[#181818]/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+              <i data-cicon="check" data-csize="22"></i>
               <span class="text-[11px] font-bold tracking-[0.08em] uppercase text-[#181818]/75">On Track</span>
             </div>
             <div id="stat-adherence" class="font-mono-num text-3xl font-bold text-[#181818] leading-none mb-1.5">95%</div>
@@ -917,7 +918,7 @@
 
           <button onclick="switchView('reminders')" class="pastel-stat facet-coral text-left rounded-[18px] p-4 sm:p-5 bg-[#F0A990]">
             <div class="flex items-center justify-between mb-3">
-              <svg class="w-4 h-4 text-[#181818]/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.2L18.5 21 12 16.5 5.5 21l2-7.8L2 9h7z" stroke-linejoin="round"/></svg>
+              <i data-cicon="streak" data-csize="22"></i>
               <span class="text-[11px] font-bold tracking-[0.08em] uppercase text-[#181818]/75">Day Streak</span>
             </div>
             <div id="stat-streak" class="font-mono-num text-3xl font-bold text-[#181818] leading-none mb-1.5">14</div>
@@ -926,7 +927,7 @@
 
           <button onclick="switchView('meds')" class="pastel-stat facet-yellow text-left rounded-[18px] p-4 sm:p-5 bg-[#EED97E]">
             <div class="flex items-center justify-between mb-3">
-              <svg class="w-4 h-4 text-[#181818]/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18" stroke-linecap="round"/></svg>
+              <i data-cicon="calendar" data-csize="22"></i>
               <span class="text-[11px] font-bold tracking-[0.08em] uppercase text-[#181818]/75">Refill Alert</span>
             </div>
             <div id="stat-refills" class="font-mono-num text-3xl font-bold text-[#181818] leading-none mb-1.5">4d</div>
@@ -1018,7 +1019,7 @@
             <h1 class="font-editorial font-bold text-3xl text-[#181818]">Reminders &amp; Habit Anchors</h1>
             <p class="text-sm text-[#6E6C66] mt-1">Tie your pills to daily moments you never skip (coffee, lunch, dinner, brushing teeth).</p>
           </div>
-          <button onclick="triggerLiveReminder()" class="btn-ink text-xs px-4 py-2.5">🔔 Test Live Reminder Now</button>
+          <button onclick="triggerLiveReminder()" class="btn-ink text-xs px-4 py-2.5"><i data-cicon="bell" data-csize="15" data-cclass="mr-1"></i> Test Live Reminder Now</button>
         </div>
 
         <!-- Escalating Safety Net Card -->
@@ -1131,7 +1132,7 @@
       <button onclick="closeModal('reminder-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/75 hover:bg-white flex items-center justify-center font-bold">&times;</button>
       <img data-asset="milo" alt="Dr. Milo reminder" class="w-20 h-20 mx-auto object-contain mb-2" />
       <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white text-[#181818] mb-2">
-        🔔 Time for your dose
+        <i data-cicon="bell" data-csize="16" data-cclass="mr-1"></i> Time for your dose
       </div>
       <div id="reminder-modal-body" class="bg-white rounded-2xl p-4 border border-[#181818]/15 text-left mb-4">
         <!-- Populated by JS -->
@@ -1943,7 +1944,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div class="flex items-center gap-2">
                 <span class="reminder-pulse inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-[#F3C8DB] text-[#181818]">
-                  🔔 UP NEXT · ${nextDose.snoozedTo ? `Snoozed to ${nextDose.snoozedTo}` : nextDose.time}
+                  ${calmaIcon("bell", 16)} UP NEXT · ${nextDose.snoozedTo ? `Snoozed to ${nextDose.snoozedTo}` : nextDose.time}
                 </span>
                 <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#F6F5F1] text-[#3E3D3A]">Anchor: ${nextDose.anchor}</span>
               </div>
@@ -2014,9 +2015,9 @@
                 <div class="text-xs text-[#6E6C66] mt-0.5">
                   <strong class="font-mono-num text-[#181818]">${d.snoozedTo ? `${d.snoozedTo} (snoozed)` : d.time}</strong> · ${d.anchor} · ${d.tip}
                 </div>
-                ${isTaken ? `<div class="text-[11px] font-bold text-[#1E7A50] mt-1">🔒 Already taken at ${d.takenAt} — Do not take again today</div>` : ''}
+                ${isTaken ? `<div class="text-[11px] font-bold text-[#1E7A50] mt-1">${calmaIcon("lock", 15, "mr-1")} Already taken at ${d.takenAt} — Do not take again today</div>` : ''}
                 ${isSkipped ? `<div class="text-[11px] font-bold text-[#8A3214] mt-1">Skipped (${d.skipReason}) · Synced with Dr. Milo</div>` : ''}
-                ${d.refillReady ? `<div class="text-[11px] font-semibold text-[#9A5500] mt-1">📍 Refill ready for pickup at <strong>${d.pharmacy.name}</strong> (${d.pharmacy.address})</div>` : ''}
+                ${d.refillReady ? `<div class="text-[11px] font-semibold text-[#9A5500] mt-1">${calmaIcon("pin", 15, "mr-1")} Refill ready for pickup at <strong>${d.pharmacy.name}</strong> (${d.pharmacy.address})</div>` : ''}
               </div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
@@ -2370,7 +2371,7 @@
       d.snoozedTo = snoozeTime;
       closeModal('reminder-modal');
       renderAll();
-      showToast(`⏰ Snoozed ${d.name} — we'll gently ping again at ${snoozeTime}`);
+      showToast(`Snoozed ${d.name} — we'll gently ping again at ${snoozeTime}`, 'alarm');
     }
 
     function triggerLiveReminder() {
@@ -2422,7 +2423,7 @@
         box.innerHTML = `<strong class="text-[#1E7A50]">✓ Safe to take now:</strong> Since it’s under 4 hours past your ${d.time} reminder, go ahead and take your regular <strong>${d.pillText}</strong> of <strong>${d.name}</strong> now, then return to your normal schedule tomorrow.`;
       } else {
         box.className = 'rounded-xl p-3.5 text-xs leading-relaxed bg-[#FDF5F2] text-[#181818] border border-[#EFC9BA]';
-        box.innerHTML = `<strong class="text-[#8A3214]">⚠ Skip this one — NEVER double up:</strong> Because you’re close to your next scheduled dose of <strong>${d.name}</strong>, skip the missed pill and take just your normal single dose at the next scheduled time.`;
+        box.innerHTML = `<strong class="text-[#8A3214]">${calmaIcon("alert", 16, "mr-1")} Skip this one — NEVER double up:</strong> Because you’re close to your next scheduled dose of <strong>${d.name}</strong>, skip the missed pill and take just your normal single dose at the next scheduled time.`;
       }
     }
 
@@ -2657,9 +2658,16 @@
     }
 
     let toastTimer;
-    function showToast(msg) {
+    function showToast(msg, iconName = 'check') {
       const t = document.getElementById('action-toast');
-      document.getElementById('action-toast-text').textContent = msg;
+      const txt = document.getElementById('action-toast-text');
+      txt.innerHTML = '';
+      if (iconName && typeof calmaIcon === 'function') {
+        const wrap = document.createElement('span');
+        wrap.innerHTML = calmaIcon(iconName, 15, 'mr-1.5');
+        if (wrap.firstElementChild) txt.appendChild(wrap.firstElementChild);
+      }
+      txt.appendChild(document.createTextNode(msg));
       t.classList.remove('hidden');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => t.classList.add('hidden'), 3000);
