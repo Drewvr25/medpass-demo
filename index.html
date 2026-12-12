@@ -20,7 +20,7 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23181817'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%23ffffff'%3EM+%3C/text%3E%3C/svg%3E"
     />
     <link rel="stylesheet" href="./styles.css" />
-    <script src="./calmaIcons.js?v=1"></script>
+    <script src="./calmaIcons.js?v=2"></script>
   </head>
   <body>
     <!-- ==================== HILOS-INSPIRED HOMEPAGE ==================== -->
@@ -53,7 +53,7 @@
           </p>
           <div class="hilos-hero-actions">
             <button type="button" class="hilos-btn-outline" id="home-btn-demo-pass">
-              <span aria-hidden="true">▷</span> Try a live demo pass
+              <i data-cicon="pill" data-csize="16" data-cclass="mr-1"></i> Try a live demo pass
             </button>
             <button type="button" class="hilos-btn-solid" id="home-btn-open-mar">
               Open Unit MAR
@@ -90,7 +90,7 @@
                 <img src="./assets/spot-care-trio.gif?v=3" alt="Animated care team trio waving and cheering" class="bento-img-tall anim-trio" />
               </div>
               <div class="bento-copy">
-                <h3>Privacy-safe ID-only QR labels</h3>
+                <h3><i data-cicon="keylock" data-csize="22" data-cclass="mr-1.5"></i>Privacy-safe ID-only QR labels</h3>
                 <p>
                   Wristbands and med packs carry signed opaque IDs only — zero PHI, drug name, or strength.
                   Every label is HMAC-verified server-side.
@@ -103,7 +103,7 @@
               <div class="bento-wide-inner">
                 <img src="./assets/spot-nurse-scooter.gif?v=3" alt="Animated nurse kicking scooter and scanning barcode" class="bento-img-wide anim-scooter" />
                 <div class="bento-copy">
-                  <h3>Multi-iPad double-dose guard</h3>
+                  <h3><i data-cicon="lock" data-csize="22" data-cclass="mr-1.5"></i>Multi-iPad double-dose guard</h3>
                   <p>
                     Real-time server sync across every tablet on the unit blocks concurrent duplicate doses
                     with an atomic HTTP 409 lock.
@@ -116,7 +116,7 @@
             <article class="bento-card bento-pink bento-mid">
               <img src="./assets/spot-nurse-tablet.gif?v=3" alt="Animated nurse marching with checkmark iPad tablet" class="bento-img-sm anim-tablet" />
               <div class="bento-copy">
-                <h3>Allergy &amp; vital hold alerts</h3>
+                <h3><i data-cicon="vitals" data-csize="22" data-cclass="mr-1.5"></i>Allergy &amp; vital hold alerts</h3>
                 <p>
                   Pulls Epic AllergyIntolerance &amp; Observations to block Penicillin cross-reactivity and
                   flag HR, BP, or INR hold thresholds.
@@ -130,7 +130,7 @@
                 <img src="./assets/spot-pharmacist-key.gif?v=3" alt="Animated pharmacist marching and hoisting giant safety key" class="bento-img-tall anim-key" />
               </div>
               <div class="bento-copy">
-                <h3>A nurse approves every pass</h3>
+                <h3><i data-cicon="shield" data-csize="22" data-cclass="mr-1.5"></i>A nurse approves every pass</h3>
                 <p>
                   Hard stops cannot be bypassed. Soft warnings and bedside vital rechecks record structured
                   documentation to the audit trail.
@@ -142,7 +142,7 @@
             <article class="bento-card bento-yellow bento-bot-left">
               <img src="./assets/spot-nurse-chart.gif?v=3" alt="Animated nurse peeking over pulsing ECG clipboard" class="bento-img-sm anim-chart" />
               <div class="bento-copy">
-                <h3>PRN intervals &amp; 24h caps</h3>
+                <h3><i data-cicon="alarm" data-csize="22" data-cclass="mr-1.5"></i>PRN intervals &amp; 24h caps</h3>
                 <p>
                   Enforces q4h/q6h lockouts, tracks 24h Acetaminophen cumulative totals, and queues
                   post-dose reassessment reminders.
@@ -154,7 +154,7 @@
             <article class="bento-card bento-blue bento-bot-mid">
               <img src="./assets/spot-nurse-coffee.gif?v=3" alt="Animated clinician sipping warm steaming coffee" class="bento-img-sm anim-coffee" />
               <div class="bento-copy">
-                <h3>Epic FHIR R4 + HL7v2 ready</h3>
+                <h3><i data-cicon="check" data-csize="22" data-cclass="mr-1.5"></i>Epic FHIR R4 + HL7v2 ready</h3>
                 <p>
                   Reads active orders and history from Epic R4 and generates HL7v2 RAS^O17 write-back
                   messages for Epic Bridges.
@@ -174,7 +174,7 @@
             <div class="unit-card bento-blue">
               <img src="./assets/spot-nurse-tablet.gif?v=3" alt="Animated nurse marching with unit iPad" class="unit-card-art anim-tablet" />
               <div class="unit-card-body">
-                <h3>MedPass for Unit iPads</h3>
+                <h3><i data-cicon="pill" data-csize="22" data-cclass="mr-1.5"></i>MedPass for Unit iPads</h3>
                 <p>
                   A focused bedside workspace for scheduled passes, PRN intervals, allergy checks, and live
                   multi-tablet double-dose protection.
@@ -189,7 +189,7 @@
             <div class="unit-card bento-yellow">
               <img src="./assets/spot-pharmacist-key.gif?v=3" alt="Animated pharmacist hoisting QR safety key" class="unit-card-art anim-key" />
               <div class="unit-card-body">
-                <h3>Privacy-Safe QR Label Sheet</h3>
+                <h3><i data-cicon="keylock" data-csize="22" data-cclass="mr-1.5"></i>Privacy-Safe QR Label Sheet</h3>
                 <p>
                   Print HMAC-signed wristband and blister-pack stickers with zero PHI or drug names in the
                   barcode payload.
@@ -222,7 +222,7 @@
         <div class="hilos-container">
           <div class="faq-layout">
             <div class="faq-left">
-              <div class="hilos-eyebrow">QUESTIONS</div>
+              <div class="hilos-eyebrow"><i data-cicon="help" data-csize="15" data-cclass="mr-1"></i>QUESTIONS</div>
               <h2 class="hilos-section-title" style="margin-bottom:24px;">Fair<br />questions.</h2>
               <img src="./assets/spot-nurse-coffee.gif?v=3" alt="Animated clinician enjoying warm coffee" class="faq-art anim-coffee" />
             </div>
@@ -344,7 +344,7 @@
     <div id="view-app" class="hidden">
       <header class="topbar" role="banner">
         <div class="brand">
-          <button type="button" class="btn btn-sm" id="btn-back-home" title="Return to MedPass Home">← Home</button>
+          <button type="button" class="btn btn-sm" id="btn-back-home" title="Return to MedPass Home"><i data-cicon="home" data-csize="15"></i> Home</button>
           <div class="brand-mark" aria-hidden="true">M+</div>
           <div class="brand-text">
             <div class="brand-title">MedPass BCMA</div>
@@ -374,8 +374,8 @@
             <span class="sync-dot"></span>
             <span id="sync-status-text">Live Sync · 1 iPad</span>
           </div>
-          <button type="button" class="btn btn-sm" id="btn-open-labels">QR Labels</button>
-          <button type="button" class="btn btn-sm" id="btn-open-epic">Epic FHIR &amp; HL7</button>
+          <button type="button" class="btn btn-sm" id="btn-open-labels"><i data-cicon="keylock" data-csize="15"></i> QR Labels</button>
+          <button type="button" class="btn btn-sm" id="btn-open-epic"><i data-cicon="shield" data-csize="15"></i> Epic FHIR &amp; HL7</button>
           <button type="button" class="btn btn-sm btn-ghost" id="btn-reset-demo" title="Reset demo shift">Reset</button>
         </div>
       </header>
@@ -383,18 +383,18 @@
       <div class="app-shell">
         <aside class="roster-rail" aria-label="Unit resident roster">
           <div class="rail-header">
-            <span class="rail-title">Unit Roster</span>
+            <span class="rail-title"><i data-cicon="users" data-csize="16" data-cclass="mr-1"></i>Unit Roster</span>
             <span class="nurse-badge" id="nurse-identity-badge">A. Rivera, RN</span>
           </div>
 
           <button type="button" class="btn btn-primary btn-lg" id="btn-scan-resident-rail">
-            Scan Resident Wristband
+            <i data-cicon="keylock" data-csize="17"></i> Scan Resident Wristband
           </button>
 
           <div class="resident-list" id="resident-roster-list"></div>
 
           <div class="followup-rail-box hidden" id="prn-followup-rail">
-            <div class="followup-rail-title">PRN Follow-Ups Due</div>
+            <div class="followup-rail-title"><i data-cicon="bell" data-csize="15" data-cclass="mr-1"></i>PRN Follow-Ups Due</div>
             <div id="prn-followup-rail-items"></div>
           </div>
         </aside>
@@ -436,11 +436,7 @@
         </div>
 
         <button type="button" id="corner-doctors-pill" onclick="toggleCornerDoctors(false)" title="Show talking doctors">
-          <span class="corner-pill-dots">
-            <span style="background:#b7d5f6"></span>
-            <span style="background:#f7cee0"></span>
-            <span style="background:#f8b9a3"></span>
-          </span>
+          <i data-cicon="chat" data-csize="16"></i>
           <span>Care Team Huddle</span>
         </button>
       </div>
@@ -450,7 +446,7 @@
     <div class="hardstop-backdrop hidden" id="hardstop-modal" role="alertdialog" aria-modal="true" aria-labelledby="hardstop-title">
       <div class="hardstop-card">
         <div class="hardstop-banner">
-          <div class="stop-octagon">STOP</div>
+          <div class="stop-octagon" aria-hidden="true"><i data-cicon="stop" data-csize="36"></i></div>
           <div>
             <h2 id="hardstop-title">Administration Blocked</h2>
             <p>Hard safety stop — medication cannot be administered</p>

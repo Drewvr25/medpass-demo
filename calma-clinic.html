@@ -668,7 +668,7 @@
       #corner-doctors-widget { right: 8px; transform: scale(0.86); transform-origin: bottom right; }
     }
   </style>
-  <script src="./calmaIcons.js?v=1"></script>
+  <script src="./calmaIcons.js?v=2"></script>
 </head>
 <body class="min-h-screen bg-white text-[#181818]">
 
@@ -880,7 +880,7 @@
             5-Rights Rules
           </button>
           <button onclick="startNextDuePass()" class="btn-ink text-xs px-4 py-1.5 flex items-center gap-1.5">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 11l3 3L22 4"/></svg>
+            <i data-cicon="pill" data-csize="16"></i>
             Start Med Pass
           </button>
         </div>
@@ -1158,7 +1158,7 @@
         <div class="rounded-[20px] bg-[#FBF8EA] border border-[#EDE6C5] p-5 mb-6">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
             <div class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-[#181818]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              <i data-cicon="keylock" data-csize="18"></i>
               <h2 class="font-semibold text-sm text-[#181818]">Controlled Substance Vault Count (Wing B Cart)</h2>
             </div>
             <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white border border-[#E5DEC0] text-[#1E7A50]">Reconciled · Shift Verified</span>
@@ -2682,18 +2682,18 @@
           <div class="interactive-row bg-white rounded-2xl p-4 border border-[#EED3C7] flex flex-wrap items-center justify-between gap-3">
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#F0A990]/55 text-[#8A3214]">DECLINED · ${d.round}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#F0A990]/55 text-[#8A3214]">${calmaIcon("decline", 13, "mr-1")}DECLINED · ${d.round}</span>
                 <span class="font-editorial font-bold text-base text-[#181818]">${d.residentName}</span>
                 <span class="font-mono-num text-xs text-[#6E6C66]">${d.room}</span>
                 <span class="font-mono-num text-xs text-[#6E6C66]">· ${d.time}</span>
               </div>
               <div class="text-xs font-semibold text-[#181818] mt-1">${d.med}</div>
               <div class="text-xs text-[#55534D] mt-0.5"><strong>Reason:</strong> ${d.reason} · Logged by ${d.staff}</div>
-              <div class="text-[11px] text-[#1E7A50] font-medium mt-1">✓ ${d.prescriberNotified}</div>
+              <div class="text-[11px] text-[#1E7A50] font-medium mt-1">${calmaIcon("check", 13, "mr-1")}${d.prescriberNotified}</div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               ${d.reofferCompleted
-                ? `<span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-[#E4F5EC] text-[#1E7A50]">✓ Re-offer Documented</span>`
+                ? `<span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-[#E4F5EC] text-[#1E7A50]">${calmaIcon("check", 14, "mr-1")}Re-offer Documented</span>`
                 : `<button onclick="markReofferAttempt('${d.id}')" class="btn-outline text-xs px-3.5 py-1.5">Log 20m Re-Offer</button>`}
               <button onclick="openMedPass('${d.residentId}')" class="btn-ink text-xs px-3.5 py-1.5">Open MAR Pass</button>
             </div>
@@ -2716,7 +2716,7 @@
               <button onclick="openMedPass('${res.id}')" class="btn-ink text-xs px-3.5 py-1.5 shrink-0">Open Pass</button>
             </div>
             <div class="rounded-xl px-3 py-2 text-xs font-semibold mb-3 ${res.allergies.length ? 'bg-[#FDECEC] text-[#C62828] border border-[#F5C6C6]' : 'bg-[#E4F5EC] text-[#1E7A50]'}">
-              ${res.allergies.length ? `${calmaIcon("alert", 14, "mr-1")}ALLERGIES: ${res.allergies.join(' · ')}` : '✓ No Known Drug Allergies (NKDA)'}
+              ${res.allergies.length ? `${calmaIcon("alert", 14, "mr-1")}ALLERGIES: ${res.allergies.join(' · ')}` : `${calmaIcon("shield", 14, "mr-1")}No Known Drug Allergies (NKDA)`}
             </div>
             <div class="space-y-2 mb-3">
               ${res.meds.map(med => `
@@ -2869,7 +2869,7 @@
         ab.innerHTML = `<span>${calmaIcon("alert", 15, "mr-1")}HIGH-ALERT ALLERGIES: ${res.allergies.join('  ·  ')}</span><span class="text-[11px] uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded">Verify before giving</span>`;
       } else {
         ab.className = 'px-5 sm:px-6 py-2.5 text-xs sm:text-sm font-bold flex items-center justify-between gap-2 bg-[#E4F5EC] text-[#1E7A50] border-b border-[#CBEAD9]';
-        ab.innerHTML = `<span>✓ NO KNOWN DRUG ALLERGIES (NKDA)</span><span class="text-[11px] font-medium">Verified by Dr. Clara, PharmD</span>`;
+        ab.innerHTML = `<span>${calmaIcon("shield", 15, "mr-1")}NO KNOWN DRUG ALLERGIES (NKDA)</span><span class="text-[11px] font-medium">Verified by Dr. Clara, PharmD</span>`;
       }
 
       // 3. Body: Step 1 (ID Verification Lock) + Step 2 (Meds)
@@ -2890,8 +2890,8 @@
               </div>
             </div>
             ${verified
-              ? `<span class="text-xs font-bold px-3 py-1.5 rounded-full bg-[#1E7A50] text-white">✓ Resident ID Verified</span>`
-              : `<button onclick="verifyResidentId()" id="verify-id-btn" class="btn-ink text-xs px-4 py-2.5 shrink-0">✓ Confirm ID &amp; Band #${res.band}</button>`}
+              ? `<span class="text-xs font-bold px-3 py-1.5 rounded-full bg-[#1E7A50] text-white">${calmaIcon("check", 14, "mr-1")}Resident ID Verified</span>`
+              : `<button onclick="verifyResidentId()" id="verify-id-btn" class="btn-ink text-xs px-4 py-2.5 shrink-0">${calmaIcon("unlock", 14, "mr-1")}Confirm ID &amp; Band #${res.band}</button>`}
           </div>
           ${res.specialNote ? `<div class="mt-2.5 pt-2.5 border-t border-black/10 text-xs text-[#3E3D3A]"><strong>Care Note:</strong> ${res.specialNote}</div>` : ''}
         </div>
@@ -2923,7 +2923,7 @@
           <button onclick="closeModal('medpass-modal')" class="btn-outline text-xs px-4 py-2">Close</button>
           ${allDone && nextDue
             ? `<button onclick="openMedPass('${nextDue.id}')" class="btn-ink text-xs px-5 py-2">Next Due Resident (${nextDue.name.split(' ')[0]}) →</button>`
-            : (allDone ? `<button onclick="closeModal('medpass-modal'); showToast('All 12:00 PM residents passed! ✓');" class="btn-safe text-xs px-5 py-2">✓ Finish 12:00 PM Round</button>` : '')}
+            : (allDone ? `<button onclick="closeModal('medpass-modal'); showToast('All 12:00 PM residents passed! ✓');" class="btn-safe text-xs px-5 py-2">${calmaIcon("check", 14, "mr-1")}Finish 12:00 PM Round</button>` : '')}
         </div>
       `;
     }
@@ -3011,7 +3011,7 @@
               </div>
             </div>
             ${isGiven ? `<span class="text-xs font-bold px-3 py-1 rounded-full bg-[#1E7A50] text-white">${calmaIcon("lock", 14, "mr-1")}GIVEN · ${med.givenAt}</span>` : ''}
-            ${isDeclined ? `<span class="text-xs font-bold px-3 py-1 rounded-full bg-[#F0A990]/45 text-[#8A3214] border border-[#E08A6C]">DEC · CLIENT DECLINED</span>` : (isHeld ? `<span class="text-xs font-bold px-3 py-1 rounded-full bg-[#FDECEC] text-[#C62828] border border-[#F5C6C6]">HLD · CLINICAL HOLD</span>` : '')}
+            ${isDeclined ? `<span class="text-xs font-bold px-3 py-1 rounded-full bg-[#F0A990]/45 text-[#8A3214] border border-[#E08A6C]">${calmaIcon("decline", 14, "mr-1")}DEC · CLIENT DECLINED</span>` : (isHeld ? `<span class="text-xs font-bold px-3 py-1 rounded-full bg-[#FDECEC] text-[#C62828] border border-[#F5C6C6]">${calmaIcon("alert", 14, "mr-1")}HLD · CLINICAL HOLD</span>` : '')}
           </div>
 
           <!-- 4-Box mistake-proof Spec Bar (DOSE / PILL / ROUTE / FREQUENCY) -->
@@ -3050,10 +3050,10 @@
                 ? `<div class="text-xs text-[#A65D00] font-medium">Documented: <strong>${med.holdReason}</strong> · Prescriber Dr. Milo notified.</div>`
                 : `
                   <button type="button" onclick="openHoldModal('${res.id}','${med.id}')" ${!verified ? 'disabled' : ''} class="btn-outline text-xs px-3.5 py-2 disabled:opacity-40">
-                    Client Declined / Hold
+                    ${calmaIcon("decline", 14, "mr-1")}Client Declined / Hold
                   </button>
                   <button type="button" id="give-btn-${med.id}" onclick="administerMed('${res.id}','${med.id}')" ${giveDisabled ? 'disabled' : ''} class="btn-safe text-xs px-5 py-2.5 flex items-center gap-1.5">
-                    ✓ Confirm &amp; Give ${med.dose} Now
+                    ${calmaIcon("check", 15)}Confirm &amp; Give ${med.dose} Now
                   </button>
                 `)}
           </div>
@@ -3100,7 +3100,7 @@
         btn.disabled = true;
       } else {
         banner.className = 'mt-2.5 rounded-lg p-2.5 text-xs font-bold bg-[#E4F5EC] text-[#1E7A50]';
-        banner.textContent = `✓ Vitals safe (Systolic ${sys} mmHg, HR ${hr} bpm) — Safe to administer ${med.name}.`;
+        banner.innerHTML = `${calmaIcon("check", 15, "mr-1")}Vitals safe (Systolic ${sys} mmHg, HR ${hr} bpm) — Safe to administer ${med.name}.`;
         btn.disabled = false;
       }
     }

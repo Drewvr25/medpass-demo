@@ -22,6 +22,10 @@
         display: block;
         overflow: visible;
       }
+      .c-ico.mr-1 { margin-right: 4px; }
+      .c-ico.mr-1\\.5 { margin-right: 6px; }
+      .c-ico.mr-2 { margin-right: 8px; }
+      .c-ico.ml-1 { margin-left: 4px; }
 
       /* 1. BELL — snappy retro-arcade chime swing + flashing sound arcs */
       @keyframes cBellSwing {
@@ -405,8 +409,10 @@
     pill: `
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <g class="c-pill-body">
-          <rect x="4" y="8" width="16" height="8" rx="4" transform="rotate(-40 12 12)" fill="#FFFFFF" stroke="#181817" stroke-width="2.1"/>
-          <path d="M12 12l4.6-3.9a4 4 0 0 0-5.1-6.1L7.3 5.5A4 4 0 0 0 7 11.2L12 12Z" fill="#F3C8DB" stroke="#181817" stroke-width="2.1" stroke-linejoin="round" transform="translate(1.2, 3.2)"/>
+          <g transform="rotate(-40 12 12)">
+            <rect x="3.5" y="7.8" width="17" height="8.4" rx="4.2" fill="#FFFFFF" stroke="#181817" stroke-width="2.1"/>
+            <path d="M12 7.8H7.7a4.2 4.2 0 0 0 0 8.4H12V7.8Z" fill="#F3C8DB" stroke="#181817" stroke-width="2.1" stroke-linejoin="round"/>
+          </g>
         </g>
       </svg>`,
 
@@ -462,17 +468,6 @@
       </svg>`
   };
 
-  // Cleaner two-tone pill SVG (avoiding transform alignment offset)
-  ICONS.pill = `
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <g class="c-pill-body">
-        <g transform="rotate(-40 12 12)">
-          <rect x="3.5" y="7.8" width="17" height="8.4" rx="4.2" fill="#FFFFFF" stroke="#181817" stroke-width="2.1"/>
-          <path d="M12 7.8H7.7a4.2 4.2 0 0 0 0 8.4H12V7.8Z" fill="#F3C8DB" stroke="#181817" stroke-width="2.1" stroke-linejoin="round"/>
-        </g>
-      </g>
-    </svg>`;
-
   function calmaIcon(name, size = 18, extraClass = '') {
     const svg = ICONS[name] || ICONS.sparkle;
     const cls = `c-ico c-ico--${name}${extraClass ? ' ' + extraClass : ''}`;
@@ -491,6 +486,7 @@
     });
   }
 
+  window.CALMA_ICON_NAMES = Object.keys(ICONS);
   window.calmaIcon = calmaIcon;
   window.hydrateCalmaIcons = hydrateCalmaIcons;
 

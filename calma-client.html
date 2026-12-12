@@ -690,7 +690,7 @@
       #corner-doctors-widget { right: 8px; transform: scale(0.86); transform-origin: bottom right; }
     }
   </style>
-  <script src="./calmaIcons.js?v=1"></script>
+  <script src="./calmaIcons.js?v=2"></script>
 </head>
 <body class="min-h-screen bg-white text-[#181818]">
 
@@ -1982,10 +1982,10 @@
 
               <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
                 <button onclick="takeDose('${nextDose.id}')" class="btn-safe text-sm px-6 py-3.5 flex items-center gap-2 w-full sm:w-auto justify-center">
-                  ✓ I Took It Now
+                  ${calmaIcon("check", 16)}I Took It Now
                 </button>
                 <button onclick="snoozeDose('${nextDose.id}')" class="btn-outline text-xs px-4 py-3 whitespace-nowrap">
-                  Snooze 15m
+                  ${calmaIcon("alarm", 14, "mr-1")}Snooze 15m
                 </button>
                 <button onclick="openSkipModal('${nextDose.id}')" class="text-xs px-3 py-3 text-[#6E6C66] hover:text-[#181818] underline whitespace-nowrap">
                   Skip
@@ -2000,7 +2000,7 @@
             <div class="flex items-center gap-4">
               <img src="${ASSETS.patient}" alt="Maya celebrating" class="w-16 h-16 rounded-2xl bg-white border border-[#1E7A50]/20 object-contain p-1 shrink-0" />
               <div>
-                <div class="text-xs font-bold uppercase tracking-wider text-[#1E7A50]">All Done For Today ✓</div>
+                <div class="text-xs font-bold uppercase tracking-wider text-[#1E7A50]">${calmaIcon("streak", 15, "mr-1")}All Done For Today</div>
                 <h2 class="font-editorial font-bold text-2xl text-[#181818]">Every single dose logged — rest easy, Maya!</h2>
                 <p class="text-xs text-[#3E3D3A] mt-0.5">Your next reminder is tomorrow at 8:00 AM with morning coffee. Your streak is now ${state.streakDays} days!</p>
               </div>
@@ -2029,19 +2029,19 @@
                   <strong class="font-mono-num text-[#181818]">${d.snoozedTo ? `${d.snoozedTo} (snoozed)` : d.time}</strong> · ${d.anchor} · ${d.tip}
                 </div>
                 ${isTaken ? `<div class="text-[11px] font-bold text-[#1E7A50] mt-1">${calmaIcon("lock", 15, "mr-1")} Already taken at ${d.takenAt} — Do not take again today</div>` : ''}
-                ${isSkipped ? `<div class="text-[11px] font-bold text-[#8A3214] mt-1">Skipped (${d.skipReason}) · Synced with Dr. Milo</div>` : ''}
+                ${isSkipped ? `<div class="text-[11px] font-bold text-[#8A3214] mt-1">${calmaIcon("decline", 14, "mr-1")}Skipped (${d.skipReason}) · Synced with Dr. Milo</div>` : ''}
                 ${d.refillReady ? `<div class="text-[11px] font-semibold text-[#9A5500] mt-1">${calmaIcon("pin", 15, "mr-1")} Refill ready for pickup at <strong>${d.pharmacy.name}</strong> (${d.pharmacy.address})</div>` : ''}
               </div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               ${isTaken
-                ? `<span class="text-xs font-bold px-3 py-1.5 rounded-full bg-[#1E7A50] text-white">✓ Taken ${d.takenAt}</span>
+                ? `<span class="text-xs font-bold px-3 py-1.5 rounded-full bg-[#1E7A50] text-white">${calmaIcon("check", 13, "mr-1")}Taken ${d.takenAt}</span>
                    <button onclick="undoDose('${d.id}')" class="text-[11px] text-[#6E6C66] hover:text-[#181818] underline px-1">Undo</button>`
                 : (isSkipped
                   ? `<button onclick="takeDose('${d.id}')" class="btn-outline text-xs px-3.5 py-1.5">Actually I Took It</button>`
                   : `<button onclick="snoozeDose('${d.id}')" class="btn-outline text-xs px-3 py-1.5">Snooze 15m</button>
                      <button onclick="openSkipModal('${d.id}')" class="text-xs text-[#6E6C66] hover:text-[#181818] px-2">Skip</button>
-                     <button onclick="takeDose('${d.id}')" class="btn-safe text-xs px-4 py-2">✓ Took It</button>`)}
+                     <button onclick="takeDose('${d.id}')" class="btn-safe text-xs px-4 py-2">${calmaIcon("check", 14, "mr-1")}Took It</button>`)}
             </div>
           </div>
         `;
@@ -2400,10 +2400,10 @@
         <div class="text-xs text-[#55534D]"><strong>Habit anchor:</strong> ${target.anchor} · ${target.tip}</div>
       `;
       document.getElementById('reminder-modal-actions').innerHTML = `
-        <button onclick="takeDose('${target.id}')" class="w-full btn-safe text-sm py-3">✓ I Took It Now</button>
+        <button onclick="takeDose('${target.id}')" class="w-full btn-safe text-sm py-3">${calmaIcon("check", 16, "mr-1.5")}I Took It Now</button>
         <div class="grid grid-cols-2 gap-2">
-          <button onclick="snoozeDose('${target.id}')" class="bg-white/90 hover:bg-white border border-[#181818]/20 text-xs font-semibold py-2.5 rounded-full">Snooze 15 min</button>
-          <button onclick="closeModal('reminder-modal'); openSkipModal('${target.id}');" class="bg-white/75 hover:bg-white border border-[#181818]/20 text-xs font-medium py-2.5 rounded-full">Skip / Not Now</button>
+          <button onclick="snoozeDose('${target.id}')" class="bg-white/90 hover:bg-white border border-[#181818]/20 text-xs font-semibold py-2.5 rounded-full">${calmaIcon("alarm", 14, "mr-1")}Snooze 15 min</button>
+          <button onclick="closeModal('reminder-modal'); openSkipModal('${target.id}');" class="bg-white/75 hover:bg-white border border-[#181818]/20 text-xs font-medium py-2.5 rounded-full">${calmaIcon("decline", 14, "mr-1")}Skip / Not Now</button>
         </div>
       `;
       document.getElementById('reminder-modal').classList.remove('hidden');
@@ -2433,7 +2433,7 @@
       const box = document.getElementById('missed-advice-box');
       if (state.missedWindow === 'under') {
         box.className = 'rounded-xl p-3.5 text-xs leading-relaxed bg-[#E4F5EC] text-[#181818] border border-[#BFE2CE]';
-        box.innerHTML = `<strong class="text-[#1E7A50]">✓ Safe to take now:</strong> Since it’s under 4 hours past your ${d.time} reminder, go ahead and take your regular <strong>${d.pillText}</strong> of <strong>${d.name}</strong> now, then return to your normal schedule tomorrow.`;
+        box.innerHTML = `<strong class="text-[#1E7A50]">${calmaIcon("shield", 16, "mr-1")}Safe to take now:</strong> Since it’s under 4 hours past your ${d.time} reminder, go ahead and take your regular <strong>${d.pillText}</strong> of <strong>${d.name}</strong> now, then return to your normal schedule tomorrow.`;
       } else {
         box.className = 'rounded-xl p-3.5 text-xs leading-relaxed bg-[#FDF5F2] text-[#181818] border border-[#EFC9BA]';
         box.innerHTML = `<strong class="text-[#8A3214]">${calmaIcon("alert", 16, "mr-1")} Skip this one — NEVER double up:</strong> Because you’re close to your next scheduled dose of <strong>${d.name}</strong>, skip the missed pill and take just your normal single dose at the next scheduled time.`;

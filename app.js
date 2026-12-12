@@ -49,11 +49,20 @@
     return `${h}h ${m}m`;
   }
 
+  function cIcon(name, size = 15, extraClass = 'mr-1') {
+    if (typeof window.calmaIcon === 'function') {
+      return window.calmaIcon(name, size, extraClass);
+    }
+    return '';
+  }
+
   function toast(message, variant = 'default') {
     const stack = document.getElementById('toast-stack');
     const el = document.createElement('div');
     el.className = `toast ${variant}`;
-    el.textContent = message;
+    const iconName =
+      variant === 'safe' ? 'check' : variant === 'warn' ? 'alert' : variant === 'stop' ? 'stop' : 'bell';
+    el.innerHTML = `${cIcon(iconName, 17, '')}<span>${esc(message)}</span>`;
     stack.appendChild(el);
     setTimeout(() => {
       el.style.opacity = '0';
@@ -944,12 +953,12 @@
               <span class="room-chip">${esc(r.room)}</span>
             </div>
             <div class="res-tags">
-              ${isVerified ? '<span class="mini-pill safe">Wristband Verified</span>' : ''}
-              <span class="mini-pill ${schedDue > 0 ? 'brand' : 'safe'}">${schedDue > 0 ? `${schedDue} due` : 'Pass complete'}</span>
-              ${hasAlert ? '<span class="mini-pill warn">Safety alert</span>' : ''}
+              ${isVerified ? `<span class="mini-pill safe">${cIcon('unlock', 13)}Wristband Verified</span>` : ''}
+              <span class="mini-pill ${schedDue > 0 ? 'brand' : 'safe'}">${schedDue > 0 ? `${cIcon('pill', 12)}${schedDue} due` : `${cIcon('check', 13)}Pass complete`}</span>
+              ${hasAlert ? `<span class="mini-pill warn">${cIcon('alert', 13)}Safety alert</span>` : ''}
               ${
                 resAllergies.length > 0
-                  ? `<span class="mini-pill stop">${esc(resAllergies[0].substance.split(' ')[0])}</span>`
+                  ? `<span class="mini-pill stop">${cIcon('stop', 12)}${esc(resAllergies[0].substance.split(' ')[0])}</span>`
                   : '<span class="mini-pill">NKDA</span>'
               }
             </div>
@@ -983,7 +992,7 @@
             <div class="followup-item-head">${esc(f.residentName)} · ${esc(f.drugName)}</div>
             <div class="followup-item-sub">Given ${fmtTime(f.administeredAt)} (Pre ${f.prnPreScore}/10)</div>
             <button type="button" class="btn btn-sm btn-warn" style="margin-top:4px;" data-open-followup="${esc(f.adminId)}">
-              Log Post-Dose Score
+              ${cIcon('bell', 14)}Log Post-Dose Score
             </button>
           </div>`
         )
@@ -1031,13 +1040,13 @@
             <div class="scenario-card">
               <div class="scenario-head">
                 <span class="scenario-name">${esc(r.name)}</span>
-                <span class="room-chip">Room ${esc(r.room)}</span>
+                <span class="room-chip">${cIcon('pin', 13)}Room ${esc(r.room)}</span>
               </div>
               <p class="scenario-desc">${esc(sc?.hint || 'Synced live from Epic FHIR R4 Sandbox.')}</p>
               <div class="scenario-foot">
                 <span class="qr-code-tag">${esc(r.qrPayload)}</span>
                 <button type="button" class="btn btn-primary btn-sm" data-quick-verify-res="${esc(r.qrPayload)}">
-                  Scan Wristband
+                  ${cIcon('keylock', 14)}Scan Wristband
                 </button>
               </div>
             </div>`;
@@ -1048,13 +1057,13 @@
         <section class="scan-start-card">
           <div class="scan-start-hero">
             <div class="scan-start-copy">
-              <h2>Start a Safe Medication Pass</h2>
+              <h2>${cIcon('shield', 22, 'mr-1.5')}Start a Safe Medication Pass</h2>
               <p>
                 Scan a resident's privacy-safe wristband QR to unlock their active orders, allergies, vital/lab hold checks, and PRN intervals.
               </p>
             </div>
             <button type="button" class="btn btn-primary btn-lg" id="btn-hero-scan-resident">
-              Scan Resident Wristband
+              ${cIcon('keylock', 17)}Scan Resident Wristband
             </button>
           </div>
 
@@ -1093,10 +1102,10 @@
         ? resAllergies
             .map(
               (a) =>
-                `<span class="allergy-pill ${a.criticality === 'low' ? 'low' : ''}" title="${esc(a.reaction)}">${esc(a.substance)} · ${esc(a.reaction)}</span>`
+                `<span class="allergy-pill ${a.criticality === 'low' ? 'low' : ''}" title="${esc(a.reaction)}">${cIcon('alert', 13)}${esc(a.substance)} · ${esc(a.reaction)}</span>`
             )
             .join('')
-        : `<span class="allergy-pill nkda">NKDA (No Known Drug Allergies)</span>`;
+        : `<span class="allergy-pill nkda">${cIcon('check', 13)}NKDA (No Known Drug Allergies)</span>`;
 
     const vitalsHtml =
       latestObs.length > 0
@@ -1126,7 +1135,7 @@
               <div class="banner-name-row">
                 <h2 class="banner-name">${esc(resident.name)}</h2>
                 <span class="verified-badge ${isVerified ? '' : 'unverified'}">
-                  ${isVerified ? '✓ Wristband Verified' : 'Wristband Not Yet Scanned'}
+                  ${isVerified ? `${cIcon('unlock', 14)}Wristband Verified` : `${cIcon('lock', 14)}Wristband Not Yet Scanned`}
                 </span>
               </div>
               <div class="banner-demographics">
@@ -1142,7 +1151,7 @@
           <div style="display:flex;gap:8px;align-items:center;">
             ${
               !isVerified
-                ? `<button type="button" class="btn btn-primary" id="btn-verify-this-wristband">Scan ${esc(resident.name.split(' ')[0])}'s Wristband</button>`
+                ? `<button type="button" class="btn btn-primary" id="btn-verify-this-wristband">${cIcon('keylock', 15)}Scan ${esc(resident.name.split(' ')[0])}'s Wristband</button>`
                 : `<button type="button" class="btn btn-sm" id="btn-switch-resident">End Pass</button>`
             }
           </div>
@@ -1151,13 +1160,13 @@
         <div class="banner-clinical-strip">
           <div class="clinical-box">
             <div class="clinical-box-head">
-              <span>Allergies (FHIR AllergyIntolerance)</span>
+              <span>${cIcon(resAllergies.length > 0 ? 'alert' : 'shield', 14)}Allergies (FHIR AllergyIntolerance)</span>
             </div>
             <div class="pill-list">${allergiesHtml}</div>
           </div>
           <div class="clinical-box">
             <div class="clinical-box-head">
-              <span>Latest Vitals &amp; Labs (FHIR Observation)</span>
+              <span>${cIcon('vitals', 14)}Latest Vitals &amp; Labs (FHIR Observation)</span>
               <button type="button" class="btn btn-sm btn-ghost" style="min-height:24px;padding:0 6px;" id="btn-log-vital">+ Log Vital</button>
             </div>
             <div class="pill-list">${vitalsHtml}</div>
@@ -1181,13 +1190,13 @@
         `
         <section class="scan-start-card" style="align-items:flex-start;">
           <div>
-            <h3 style="margin:0 0 6px;font-size:18px;font-weight:800;">Wristband Verification Required</h3>
+            <h3 style="margin:0 0 6px;font-size:18px;font-weight:800;">${cIcon('lock', 18, 'mr-1.5')}Wristband Verification Required</h3>
             <p style="margin:0;color:var(--ink-secondary);">
               To prevent wrong-resident medication errors, scan <strong>${esc(resident.name)}'s</strong> ID-only wristband QR (<span class="mono">${esc(resident.qrPayload)}</span>) before scanning medications.
             </p>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary btn-lg" id="btn-gate-scan-this">Simulate Wristband Scan (${esc(resident.opaqueId)})</button>
+            <button type="button" class="btn btn-primary btn-lg" id="btn-gate-scan-this">${cIcon('keylock', 16)}Simulate Wristband Scan (${esc(resident.opaqueId)})</button>
             <button type="button" class="btn btn-lg" id="btn-gate-open-camera">Open Camera Scanner</button>
           </div>
         </section>`;
@@ -1219,34 +1228,34 @@
       <section class="scan-action-bar">
         <div class="scan-bar-left">
           <button type="button" class="btn btn-primary btn-lg" id="btn-open-med-scanner">
-            Scan Medication Label
+            ${cIcon('pill', 17)}Scan Medication Label
           </button>
           ${
             wrongResidentOrder
               ? `<button type="button" class="btn btn-sm" id="btn-test-wrong-res" title="Simulates scanning another resident's medication QR to verify HARD STOP">
-                  Test Wrong-Patient Scan
+                  ${cIcon('stop', 14)}Test Wrong-Patient Scan
                 </button>`
               : ''
           }
           <button type="button" class="btn btn-sm" id="btn-test-tampered-qr" title="Simulates scanning a forged QR signature">
-            Test Tampered QR
+            ${cIcon('alert', 14)}Test Tampered QR
           </button>
         </div>
         <div class="scan-bar-right">
-          <span style="font-size:12px;color:var(--ink-muted);">All scans verify HMAC signature server-side</span>
+          <span style="font-size:12px;color:var(--ink-muted);">${cIcon('keylock', 14)}All scans verify HMAC signature server-side</span>
         </div>
       </section>
 
       <div class="tabs-bar">
         <div class="segmented" role="tablist">
           <button type="button" class="seg-btn ${ui.activeTab === 'scheduled' ? 'active' : ''}" data-mar-tab="scheduled">
-            Scheduled <span class="count-badge">${scheduledOrders.length}</span>
+            ${cIcon('calendar', 14)}Scheduled <span class="count-badge">${scheduledOrders.length}</span>
           </button>
           <button type="button" class="seg-btn ${ui.activeTab === 'prn' ? 'active' : ''}" data-mar-tab="prn">
-            PRN (As Needed) <span class="count-badge">${prnOrders.length}</span>
+            ${cIcon('pill', 14)}PRN (As Needed) <span class="count-badge">${prnOrders.length}</span>
           </button>
           <button type="button" class="seg-btn ${ui.activeTab === 'history' ? 'active' : ''}" data-mar-tab="history">
-            History &amp; Follow-Ups <span class="count-badge">${residentAdmins.length}</span>
+            ${cIcon('check', 14)}History &amp; Follow-Ups <span class="count-badge">${residentAdmins.length}</span>
           </button>
         </div>
       </div>
@@ -1328,35 +1337,35 @@
 
     const tags = [];
     if (inactive) {
-      tags.push(`<span class="status-tag stop">Discontinued · Do Not Give</span>`);
+      tags.push(`<span class="status-tag stop">${cIcon('stop', 13)}Discontinued · Do Not Give</span>`);
     } else if (given) {
-      tags.push(`<span class="status-tag safe">✓ Given ${fmtTime(o.slotAdmin.administeredAt)} by ${esc(o.slotAdmin.nurseName)}</span>`);
+      tags.push(`<span class="status-tag safe">${cIcon('check', 13)}Given ${fmtTime(o.slotAdmin.administeredAt)} by ${esc(o.slotAdmin.nurseName)}</span>`);
     } else if (held) {
-      tags.push(`<span class="status-tag warn">Held ${fmtTime(o.slotAdmin.administeredAt)} · ${esc(o.slotAdmin.reason || 'Clinical hold')}</span>`);
+      tags.push(`<span class="status-tag warn">${cIcon('decline', 13)}Held ${fmtTime(o.slotAdmin.administeredAt)} · ${esc(o.slotAdmin.reason || 'Clinical hold')}</span>`);
     } else if (o.isPrn && o.prnStatus) {
       if (o.prnStatus.remainingLockMinutes > 0) {
-        tags.push(`<span class="status-tag stop">PRN Locked · Wait ${fmtMinHuman(o.prnStatus.remainingLockMinutes)}</span>`);
+        tags.push(`<span class="status-tag stop">${cIcon('lock', 13)}PRN Locked · Wait ${fmtMinHuman(o.prnStatus.remainingLockMinutes)}</span>`);
       } else {
-        tags.push(`<span class="status-tag safe">PRN Eligible Now (${esc(o.frequency)})</span>`);
+        tags.push(`<span class="status-tag safe">${cIcon('pill', 13)}PRN Eligible Now (${esc(o.frequency)})</span>`);
       }
     } else if (ev?.timingDeltaMinutes !== null) {
       if (ev.timingDeltaMinutes > 60) {
-        tags.push(`<span class="status-tag warn">${fmtMinHuman(ev.timingDeltaMinutes)} Overdue</span>`);
+        tags.push(`<span class="status-tag warn">${cIcon('alarm', 13)}${fmtMinHuman(ev.timingDeltaMinutes)} Overdue</span>`);
       } else if (ev.timingDeltaMinutes < -60) {
-        tags.push(`<span class="status-tag warn">Early (${fmtMinHuman(ev.timingDeltaMinutes)})</span>`);
+        tags.push(`<span class="status-tag warn">${cIcon('alarm', 13)}Early (${fmtMinHuman(ev.timingDeltaMinutes)})</span>`);
       } else {
-        tags.push(`<span class="status-tag safe">Due Now · ${fmtTime(o.scheduledTime)}</span>`);
+        tags.push(`<span class="status-tag safe">${cIcon('alarm', 13)}Due Now · ${fmtTime(o.scheduledTime)}</span>`);
       }
     }
 
     if (o.highAlert) {
-      tags.push(`<span class="status-tag warn">High-Alert</span>`);
+      tags.push(`<span class="status-tag warn">${cIcon('alert', 13)}High-Alert</span>`);
     }
     if (!given && !inactive && ev?.blocks?.some((b) => b.code === 'ALLERGY_HARD_STOP')) {
-      tags.push(`<span class="status-tag stop">Allergy Conflict</span>`);
+      tags.push(`<span class="status-tag stop">${cIcon('stop', 13)}Allergy Conflict</span>`);
     }
     if (!given && !inactive && ev?.holdAlerts?.length > 0) {
-      tags.push(`<span class="status-tag warn">${esc(ev.holdAlerts[0].rule.label)} Hold Alert</span>`);
+      tags.push(`<span class="status-tag warn">${cIcon('vitals', 13)}${esc(ev.holdAlerts[0].rule.label)} Hold Alert</span>`);
     }
 
     let prnCapHtml = '';
@@ -1393,7 +1402,7 @@
             class="btn ${given ? '' : 'btn-primary'}"
             data-scan-order-qr="${esc(o.qrPayload)}"
           >
-            ${given ? 'Test Re-Scan (Double-Dose)' : 'Scan Pack QR'}
+            ${given ? `${cIcon('lock', 15)}Test Re-Scan (Double-Dose)` : `${cIcon('pill', 15)}Scan Pack QR`}
           </button>
           ${
             canSimIpad
@@ -1420,7 +1429,7 @@
               <div class="med-title-row">
                 <span class="med-name">${esc(a.drugName)}</span>
                 <span class="med-dose">${esc(a.doseDisplay)}</span>
-                <span class="status-tag ${a.status === 'completed' ? 'safe' : 'warn'}">${a.status === 'completed' ? 'GIVEN' : 'HELD'}</span>
+                <span class="status-tag ${a.status === 'completed' ? 'safe' : 'warn'}">${a.status === 'completed' ? `${cIcon('check', 13)}GIVEN` : `${cIcon('decline', 13)}HELD`}</span>
                 ${a.isPrn ? '<span class="mini-pill brand">PRN</span>' : ''}
               </div>
               <div class="med-instr">
@@ -1437,7 +1446,7 @@
             <div class="med-actions">
               ${
                 needsFollowUp
-                  ? `<button type="button" class="btn btn-warn btn-sm" data-history-followup="${esc(a.id)}">Log Post-Dose Score</button>`
+                  ? `<button type="button" class="btn btn-warn btn-sm" data-history-followup="${esc(a.id)}">${cIcon('bell', 14)}Log Post-Dose Score</button>`
                   : ''
               }
             </div>
@@ -1458,7 +1467,15 @@
         (c) => `
         <div class="right-box ${esc(c.status)}">
           <div class="right-label">${esc(c.label)}</div>
-          <div class="right-val">${c.status === 'PASS' ? '✓ ' : c.status === 'HOLD' ? '⚠ ' : c.status === 'WARN' ? '! ' : '✕ '}${esc(c.detail)}</div>
+          <div class="right-val">${
+            c.status === 'PASS'
+              ? cIcon('check', 14)
+              : c.status === 'HOLD'
+              ? cIcon('vitals', 14)
+              : c.status === 'WARN'
+              ? cIcon('alert', 14)
+              : cIcon('stop', 14)
+          }${esc(c.detail)}</div>
         </div>`
       )
       .join('');
@@ -1468,7 +1485,7 @@
         const canRecheckBedside = ['8867-4', '8480-6', '2339-0'].includes(ha.rule.loinc);
         return `
           <div class="alert-panel hold">
-            <div class="alert-panel-title">⚠ ${esc(ha.title)}</div>
+            <div class="alert-panel-title">${cIcon('vitals', 16)}${esc(ha.title)}</div>
             <div class="alert-panel-detail">${esc(ha.detail)}</div>
             ${
               canRecheckBedside
@@ -1501,7 +1518,7 @@
       .map(
         (w) => `
         <div class="alert-panel">
-          <div class="alert-panel-title">${esc(w.title)}</div>
+          <div class="alert-panel-title">${cIcon('alert', 15)}${esc(w.title)}</div>
           <div class="alert-panel-detail">${esc(w.detail)}</div>
         </div>`
       )
@@ -1515,7 +1532,7 @@
       prnBlockHtml = `
         <div style="border:1.5px solid #bfdbfe;background:#f8fbff;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:14px;">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-            <strong style="font-size:15px;color:var(--brand-primary);">PRN Documentation Required</strong>
+            <strong style="font-size:15px;color:var(--brand-primary);">${cIcon('pill', 16)}PRN Documentation Required</strong>
             ${
               prnSt?.max24hMg
                 ? `<span class="mini-pill brand">24h ${esc(prnSt.ingredientGroup)}: ${prnSt.cumulative24hMg} + ${order.doseMg} = ${prnSt.projected24hMg} / ${prnSt.max24hMg} mg</span>`
@@ -1626,7 +1643,7 @@
             </div>
           </div>
           <div style="text-align:right;">
-            <span class="qr-code-tag">ID-Only QR ✓ ${esc(qrPayload)}</span>
+            <span class="qr-code-tag">${cIcon('keylock', 13)}ID-Only QR ${esc(qrPayload)}</span>
           </div>
         </div>
 
@@ -1643,10 +1660,10 @@
           <button type="button" class="btn btn-lg" id="btn-cancel-step3">Cancel</button>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button type="button" class="btn btn-lg ${isHold ? 'btn-warn' : ''}" id="btn-hold-dose">
-              ${isHold ? 'Hold Dose & Document (Recommended)' : 'Hold / Not Given'}
+              ${cIcon('decline', 16)}${isHold ? 'Hold Dose & Document (Recommended)' : 'Hold / Not Given'}
             </button>
             <button type="button" class="btn btn-safe btn-lg" id="btn-record-given" ${canSubmitGiven ? '' : 'disabled'}>
-              Record Administration ✓
+              ${cIcon('check', 16)}Record Administration
             </button>
           </div>
         </div>
