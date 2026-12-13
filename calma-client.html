@@ -862,31 +862,31 @@
       <!-- Sticky Top Bar -->
       <header class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-[#EFECE6] px-4 sm:px-8 py-3 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
-          <button onclick="toggleMobileSidebar(true)" class="lg:hidden w-9 h-9 rounded-xl border border-[#E5E3DC] flex items-center justify-center hover:bg-[#FAF9F6]">
+          <button onclick="toggleMobileSidebar(true)" class="lg:hidden shrink-0 w-9 h-9 rounded-xl border border-[#E5E3DC] flex items-center justify-center hover:bg-[#FAF9F6]">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
           </button>
           <div class="flex items-center gap-2 min-w-0">
             <span id="topbar-title" class="text-sm font-semibold text-[#181818] truncate">Today's Meds</span>
-            <span class="hidden sm:inline text-xs text-[#96938B]">·</span>
-            <span class="hidden md:inline-flex items-center gap-1.5 text-xs px-2.5 py-0.5 rounded-full bg-[#E4F5EC] text-[#1E7A50] font-medium">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#1E7A50]"></span>
+            <span class="hidden xl:inline text-xs text-[#96938B] shrink-0">·</span>
+            <span class="hidden xl:inline-flex items-center gap-1.5 text-xs px-2.5 py-0.5 rounded-full bg-[#E4F5EC] text-[#1E7A50] font-medium whitespace-nowrap shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#1E7A50] shrink-0"></span>
               Reminders Armed · Synced with Oakwood Clinic
             </span>
           </div>
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
-          <a href="./" class="hidden md:inline-flex text-xs px-3 py-1.5 rounded-full border border-[#E2DFD7] hover:border-[#181818] text-[#3E3D3A] transition">
+          <a href="./" class="hidden md:inline-flex text-xs px-3 py-1.5 rounded-full border border-[#E2DFD7] hover:border-[#181818] text-[#3E3D3A] transition whitespace-nowrap">
             ← Home
           </a>
-          <button onclick="openWelcome()" class="hidden md:inline-flex text-xs px-3 py-1.5 rounded-full border border-[#E2DFD7] hover:border-[#181818] text-[#3E3D3A] transition">
+          <button onclick="openWelcome()" class="hidden md:inline-flex text-xs px-3 py-1.5 rounded-full border border-[#E2DFD7] hover:border-[#181818] text-[#3E3D3A] transition whitespace-nowrap">
             Welcome Screen
           </button>
-          <button onclick="triggerLiveReminder()" class="btn-outline text-xs px-3.5 py-1.5 flex items-center gap-1.5">
+          <button onclick="triggerLiveReminder()" class="btn-outline text-xs px-3.5 py-1.5 flex items-center gap-1.5 whitespace-nowrap">
             <i data-cicon="bell" data-csize="16"></i>
             <span>Test Reminder</span>
           </button>
-          <button onclick="openAddMedModal()" class="btn-ink text-xs px-3.5 py-1.5">+ Add Med</button>
+          <button onclick="openAddMedModal()" class="btn-ink text-xs px-3.5 py-1.5 whitespace-nowrap">+ Add Med</button>
         </div>
       </header>
 
@@ -911,40 +911,48 @@
 
         <!-- 4 Signature Hilos Pastel Stat Cards -->
         <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mb-5">
-          <button onclick="scrollToNextDose()" class="pastel-stat facet-pink text-left rounded-[18px] p-4 sm:p-5 bg-[#F3C8DB]">
-            <div class="flex items-center justify-between mb-3">
+          <button onclick="scrollToNextDose()" class="pastel-stat facet-pink text-left rounded-[18px] p-4 sm:p-5 bg-[#F3C8DB] flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 mb-3 w-full">
               <i data-cicon="bell" data-csize="22"></i>
-              <span class="text-[11px] font-bold tracking-[0.08em] uppercase text-[#181818]/75">Left Today</span>
+              <span class="text-[11px] font-bold tracking-[0.08em] uppercase text-[#181818]/75 text-right">Left Today</span>
             </div>
-            <div id="stat-due" class="font-mono-num text-3xl font-bold text-[#181818] leading-none mb-1.5">2</div>
-            <div id="stat-due-sub" class="text-xs text-[#181818]/80">Next at 6:00 PM · Dinner</div>
+            <div>
+              <div id="stat-due" class="font-mono-num text-3xl font-bold text-[#181818] leading-none mb-1.5">2</div>
+              <div id="stat-due-sub" class="text-xs text-[#181818]/80 leading-snug">Next at 6:00 PM · Dinner</div>
+            </div>
           </button>
 
-          <button onclick="switchView('log')" class="pastel-stat facet-blue text-left rounded-[18px] p-4 sm:p-5 bg-[#B4D2F7]">
-            <div class="flex items-center justify-between mb-3">
+          <button onclick="switchView('log')" class="pastel-stat facet-blue text-left rounded-[18px] p-4 sm:p-5 bg-[#B4D2F7] flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 mb-3 w-full">
               <i data-cicon="check" data-csize="22"></i>
-              <span class="text-[11px] font-bold tracking-[0.08em] uppercase text-[#181818]/75">On Track</span>
+              <span class="text-[11px] font-bold tracking-[0.08em] uppercase text-[#181818]/75 text-right">On Track</span>
             </div>
-            <div id="stat-adherence" class="font-mono-num text-3xl font-bold text-[#181818] leading-none mb-1.5">95%</div>
-            <div class="text-xs text-[#181818]/80">Last 30 days steady</div>
+            <div>
+              <div id="stat-adherence" class="font-mono-num text-3xl font-bold text-[#181818] leading-none mb-1.5">95%</div>
+              <div class="text-xs text-[#181818]/80 leading-snug">Last 30 days steady</div>
+            </div>
           </button>
 
-          <button onclick="switchView('reminders')" class="pastel-stat facet-coral text-left rounded-[18px] p-4 sm:p-5 bg-[#F0A990]">
-            <div class="flex items-center justify-between mb-3">
+          <button onclick="switchView('reminders')" class="pastel-stat facet-coral text-left rounded-[18px] p-4 sm:p-5 bg-[#F0A990] flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 mb-3 w-full">
               <i data-cicon="streak" data-csize="22"></i>
-              <span class="text-[11px] font-bold tracking-[0.08em] uppercase text-[#181818]/75">Day Streak</span>
+              <span class="text-[11px] font-bold tracking-[0.08em] uppercase text-[#181818]/75 text-right">Day Streak</span>
             </div>
-            <div id="stat-streak" class="font-mono-num text-3xl font-bold text-[#181818] leading-none mb-1.5">14</div>
-            <div class="text-xs text-[#181818]/80">Days without missing</div>
+            <div>
+              <div id="stat-streak" class="font-mono-num text-3xl font-bold text-[#181818] leading-none mb-1.5">14</div>
+              <div class="text-xs text-[#181818]/80 leading-snug">Days without missing</div>
+            </div>
           </button>
 
-          <button onclick="switchView('meds')" class="pastel-stat facet-yellow text-left rounded-[18px] p-4 sm:p-5 bg-[#EED97E]">
-            <div class="flex items-center justify-between mb-3">
+          <button onclick="switchView('meds')" class="pastel-stat facet-yellow text-left rounded-[18px] p-4 sm:p-5 bg-[#EED97E] flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 mb-3 w-full">
               <i data-cicon="calendar" data-csize="22"></i>
-              <span class="text-[11px] font-bold tracking-[0.08em] uppercase text-[#181818]/75">Refill Alert</span>
+              <span class="text-[11px] font-bold tracking-[0.08em] uppercase text-[#181818]/75 text-right">Refill Alert</span>
             </div>
-            <div id="stat-refills" class="font-mono-num text-3xl font-bold text-[#181818] leading-none mb-1.5">4d</div>
-            <div id="stat-refills-sub" class="text-xs text-[#181818]/80">Buspirone ready at pharmacy</div>
+            <div>
+              <div id="stat-refills" class="font-mono-num text-3xl font-bold text-[#181818] leading-none mb-1.5">4d</div>
+              <div id="stat-refills-sub" class="text-xs text-[#181818]/80 leading-snug">Buspirone ready at pharmacy</div>
+            </div>
           </button>
         </section>
 
@@ -957,10 +965,10 @@
         <section class="mb-6">
           <div class="rounded-[22px] bg-[#FBF8EA] border border-[#EDE6C5] p-5 sm:p-6">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <div>
-                <div class="flex items-center gap-2">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
                   <h2 class="font-editorial font-bold text-xl text-[#181818]">Today's pill checklist</h2>
-                  <span id="today-fraction-pill" class="font-mono-num text-xs font-bold px-2.5 py-0.5 rounded-full bg-white border border-[#E5DEC0] text-[#181818]">3 / 5 taken</span>
+                  <span id="today-fraction-pill" class="font-mono-num text-xs font-bold px-2.5 py-0.5 rounded-full bg-white border border-[#E5DEC0] text-[#181818] whitespace-nowrap shrink-0">3 / 5 taken</span>
                 </div>
                 <p class="text-xs text-[#6E6C66] mt-0.5">Every taken pill locks with an exact timestamp so you never have to guess if you already took it.</p>
               </div>
@@ -1025,14 +1033,14 @@
       </main>
 
       <!-- ===================== VIEW 2: REMINDERS & HABIT ROUTINE ===================== -->
-      <main id="view-reminders" class="hidden flex-1 px-4 sm:px-8 lg:px-10 py-6 sm:py-8 max-w-[1020px] w-full mx-auto animate-in">
+      <main id="view-reminders" class="hidden flex-1 px-4 sm:px-8 lg:px-10 pt-6 sm:pt-8 pb-36 max-w-[1140px] w-full mx-auto animate-in">
         <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
           <div>
             <div class="text-xs uppercase tracking-[0.08em] text-[#6E6C66] font-medium mb-1">ANTI-FORGETTING SYSTEM</div>
             <h1 class="font-editorial font-bold text-3xl text-[#181818]">Reminders &amp; Habit Anchors</h1>
             <p class="text-sm text-[#6E6C66] mt-1">Tie your pills to daily moments you never skip (coffee, lunch, dinner, brushing teeth).</p>
           </div>
-          <button onclick="triggerLiveReminder()" class="btn-ink text-xs px-4 py-2.5"><i data-cicon="bell" data-csize="15" data-cclass="mr-1"></i> Test Live Reminder Now</button>
+          <button onclick="triggerLiveReminder()" class="btn-ink text-xs px-4 py-2.5 whitespace-nowrap"><i data-cicon="bell" data-csize="15" data-cclass="mr-1"></i> Test Live Reminder Now</button>
         </div>
 
         <!-- Escalating Safety Net Card -->
@@ -1055,14 +1063,14 @@
       </main>
 
       <!-- ===================== VIEW 3: 7-DAY MED LOG (CLIENT-FRIENDLY PERSONAL MAR) ===================== -->
-      <main id="view-log" class="hidden flex-1 px-4 sm:px-8 lg:px-10 py-6 sm:py-8 max-w-[1060px] w-full mx-auto animate-in">
+      <main id="view-log" class="hidden flex-1 px-4 sm:px-8 lg:px-10 pt-6 sm:pt-8 pb-36 max-w-[1140px] w-full mx-auto animate-in">
         <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
           <div>
             <div class="text-xs uppercase tracking-[0.08em] text-[#6E6C66] font-medium mb-1">PEACE OF MIND · SYNCED WITH CLINIC MAR</div>
             <h1 class="font-editorial font-bold text-3xl text-[#181818]">My 7-Day Med Log</h1>
             <p class="text-sm text-[#6E6C66] mt-1">Instant proof of every dose you took (or skipped) — shared automatically with Dr. Milo before your visit.</p>
           </div>
-          <button onclick="showToast('7-day adherence summary copied for Dr. Milo ✓')" class="btn-outline text-xs px-4 py-2">Share with Doctor</button>
+          <button onclick="showToast('7-day adherence summary copied for Dr. Milo ✓')" class="btn-outline text-xs px-4 py-2 whitespace-nowrap">Share with Doctor</button>
         </div>
 
         <div class="hilos-card overflow-hidden mb-6">
@@ -1070,12 +1078,12 @@
             <table class="w-full text-left text-xs min-w-[700px]">
               <thead class="bg-[#F6F5F1] text-[#3E3D3A] border-b border-[#E5E2D9]">
                 <tr>
-                  <th class="py-3 px-4 font-bold">Medication &amp; Routine</th>
-                  <th class="py-3 px-2.5 text-center font-semibold">Mon</th>
-                  <th class="py-3 px-2.5 text-center font-semibold">Tue</th>
-                  <th class="py-3 px-2.5 text-center font-semibold">Wed</th>
-                  <th class="py-3 px-2.5 text-center font-semibold">Thu</th>
-                  <th class="py-3 px-3 text-center font-bold bg-[#FCF4F8] border-x border-[#F2DAE5]">Today (Fri)</th>
+                  <th class="py-3 px-4 font-bold whitespace-nowrap">Medication &amp; Routine</th>
+                  <th class="py-3 px-2.5 text-center font-semibold whitespace-nowrap w-[76px]">Mon</th>
+                  <th class="py-3 px-2.5 text-center font-semibold whitespace-nowrap w-[76px]">Tue</th>
+                  <th class="py-3 px-2.5 text-center font-semibold whitespace-nowrap w-[76px]">Wed</th>
+                  <th class="py-3 px-2.5 text-center font-semibold whitespace-nowrap w-[76px]">Thu</th>
+                  <th class="py-3 px-3 text-center font-bold whitespace-nowrap bg-[#FCF4F8] border-l border-[#F2DAE5] w-[144px]">Today (Fri)</th>
                 </tr>
               </thead>
               <tbody id="client-log-tbody" class="divide-y divide-[#EFECE6]"></tbody>
@@ -1091,17 +1099,17 @@
       </main>
 
       <!-- ===================== VIEW 4: MY PILL CABINET ===================== -->
-      <main id="view-meds" class="hidden flex-1 px-4 sm:px-8 lg:px-10 py-6 sm:py-8 max-w-[1040px] w-full mx-auto animate-in">
+      <main id="view-meds" class="hidden flex-1 px-4 sm:px-8 lg:px-10 pt-6 sm:pt-8 pb-36 max-w-[1140px] w-full mx-auto animate-in">
         <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
           <div>
             <div class="text-xs uppercase tracking-[0.08em] text-[#6E6C66] font-medium mb-1">WHAT EACH PILL LOOKS LIKE &amp; WHY YOU TAKE IT</div>
             <h1 class="font-editorial font-bold text-3xl text-[#181818]">My Pill Cabinet</h1>
             <p class="text-sm text-[#6E6C66] mt-1">Clear pill shapes, plain-English instructions, and refill countdowns so you never run out.</p>
           </div>
-          <button onclick="openAddMedModal()" class="btn-ink text-xs px-4 py-2.5">+ Add Medication</button>
+          <button onclick="openAddMedModal()" class="btn-ink text-xs px-4 py-2.5 whitespace-nowrap">+ Add Medication</button>
         </div>
 
-        <div id="meds-cabinet-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        <div id="meds-cabinet-grid" class="grid grid-cols-1 xl:grid-cols-2 gap-4"></div>
       </main>
 
       <!-- ===================== VIEW 5: CARE TEAM CHAT ===================== -->
@@ -2198,21 +2206,21 @@
     function renderLogView() {
       document.getElementById('client-log-tbody').innerHTML = state.doses.map(d => {
         const badge = s => s === 'taken'
-          ? `<span class="px-2 py-1 rounded-md bg-[#E4F5EC] text-[#1E7A50] font-bold text-[11px]">✓</span>`
-          : `<span class="px-2 py-1 rounded-md bg-[#F0A990]/55 text-[#8A3214] font-bold text-[11px]">Skip</span>`;
+          ? `<span class="inline-flex items-center justify-center whitespace-nowrap px-2 py-1 rounded-md bg-[#E4F5EC] text-[#1E7A50] font-bold text-[11px]">✓</span>`
+          : `<span class="inline-flex items-center justify-center whitespace-nowrap px-2 py-1 rounded-md bg-[#F0A990]/55 text-[#8A3214] font-bold text-[11px]">Skip</span>`;
         const todayCell = d.status === 'taken'
-          ? `<span class="px-2.5 py-1 rounded-md bg-[#E4F5EC] text-[#1E7A50] font-mono-num font-bold text-[11px]">✓ ${d.takenAt}</span>`
+          ? `<span class="inline-flex items-center justify-center whitespace-nowrap px-2.5 py-1 rounded-md bg-[#E4F5EC] text-[#1E7A50] font-mono-num font-bold text-[11px]">✓ ${d.takenAt}</span>`
           : (d.status === 'skipped'
-            ? `<span class="px-2.5 py-1 rounded-md bg-[#F0A990]/55 text-[#8A3214] font-bold text-[11px]">Skipped</span>`
-            : `<button onclick="takeDose('${d.id}')" class="px-2.5 py-1 rounded-md bg-[#F3C8DB] hover:bg-[#181818] hover:text-white font-bold text-[11px] transition">Take Now</button>`);
+            ? `<span class="inline-flex items-center justify-center whitespace-nowrap px-2.5 py-1 rounded-md bg-[#F0A990]/55 text-[#8A3214] font-bold text-[11px]">Skipped</span>`
+            : `<button onclick="takeDose('${d.id}')" class="inline-flex items-center justify-center whitespace-nowrap px-2.5 py-1 rounded-md bg-[#F3C8DB] hover:bg-[#181818] hover:text-white font-bold text-[11px] transition">Take Now</button>`);
         return `
           <tr>
-            <td class="py-3 px-4">
+            <td class="py-3 px-4 align-middle">
               <div class="font-bold text-[#181818]">${d.name} <span class="font-mono-num font-normal text-[#6E6C66]">${d.dose}</span></div>
               <div class="text-[11px] text-[#6E6C66]">${d.time} · ${d.anchor}</div>
             </td>
-            ${d.history.map(h => `<td class="py-3 px-2.5 text-center">${badge(h)}</td>`).join('')}
-            <td class="py-3 px-3 text-center bg-[#FCF4F8]/55 border-x border-[#F2DAE5]">${todayCell}</td>
+            ${d.history.map(h => `<td class="py-3 px-2.5 text-center align-middle">${badge(h)}</td>`).join('')}
+            <td class="py-3 px-3 text-center align-middle bg-[#FCF4F8]/55 border-l border-[#F2DAE5]">${todayCell}</td>
           </tr>
         `;
       }).join('');
@@ -2222,9 +2230,9 @@
       if (skips.length) {
         box.classList.remove('hidden');
         document.getElementById('client-skips-list').innerHTML = skips.map(s => `
-          <div class="bg-white rounded-xl p-3 border border-[#EED3C7] text-xs flex items-center justify-between gap-2">
+          <div class="bg-white rounded-xl p-3 border border-[#EED3C7] text-xs flex flex-wrap items-center justify-between gap-2">
             <div><strong>${s.name} ${s.dose}</strong> (${s.time}) — ${s.skipReason}</div>
-            <span class="text-[11px] text-[#1E7A50] font-semibold">Synced to Clinic MAR ✓</span>
+            <span class="text-[11px] text-[#1E7A50] font-semibold whitespace-nowrap">Synced to Clinic MAR ✓</span>
           </div>
         `).join('');
       } else {
@@ -2264,13 +2272,13 @@
                     ${pillVisualSVG(d, { compact: true })}
                   </button>
                   <div class="min-w-0">
-                    <h3 class="font-editorial font-bold text-xl text-[#181818] leading-tight truncate">${d.displayName}</h3>
+                    <h3 class="font-editorial font-bold text-lg sm:text-xl text-[#181818] leading-snug">${d.displayName}</h3>
                     <div class="text-xs text-[#6E6C66] mt-0.5">
                       <strong class="font-mono-num text-[#181818]">${d.dose}</strong> · ${spec.colorName} · <span class="font-mono-num">"${spec.imprintFront}"</span>
                     </div>
                   </div>
                 </div>
-                <span class="shrink-0 font-mono-num text-[11px] font-bold px-2.5 py-1 rounded-full ${d.refillReady ? 'bg-[#EED97E] text-[#181818]' : 'bg-[#F6F5F1] text-[#55534D]'}">
+                <span class="shrink-0 whitespace-nowrap font-mono-num text-[11px] font-bold px-2.5 py-1 rounded-full ${d.refillReady ? 'bg-[#EED97E] text-[#181818]' : 'bg-[#F6F5F1] text-[#55534D]'}">
                   ${d.refillReady ? `${d.pillsLeft}d · Ready` : `${d.pillsLeft}d left`}
                 </span>
               </div>
@@ -2296,14 +2304,14 @@
             </div>
 
             <!-- Quiet 2-Action Footer -->
-            <div class="pt-3.5 border-t border-[#F2EFE8] flex items-center justify-between gap-3">
+            <div class="pt-3.5 border-t border-[#F2EFE8] flex flex-wrap items-center justify-between gap-3">
               <div class="flex items-center gap-3 text-xs">
-                <button onclick="openPillInspector('${d.id}')" class="text-[#55534D] hover:text-[#181818] font-medium underline underline-offset-2">Inspect pill</button>
-                <button onclick="openPickupModal('${d.id}')" class="text-[#84817A] hover:text-[#181818]">Change pharmacy</button>
+                <button onclick="openPillInspector('${d.id}')" class="text-[#55534D] hover:text-[#181818] font-medium underline underline-offset-2 whitespace-nowrap">Inspect pill</button>
+                <button onclick="openPickupModal('${d.id}')" class="text-[#84817A] hover:text-[#181818] whitespace-nowrap">Change pharmacy</button>
               </div>
               ${d.refillReady
-                ? `<button onclick="orderRefill('${d.id}')" class="btn-ink text-xs px-4 py-1.5 shrink-0">Order Delivery</button>`
-                : `<button onclick="showToast('Copied address: ${d.pharmacy.name}, ${d.pharmacy.address}')" class="btn-outline text-xs px-3 py-1 shrink-0">Copy Address</button>`}
+                ? `<button onclick="orderRefill('${d.id}')" class="btn-ink text-xs px-4 py-1.5 shrink-0 whitespace-nowrap">Order Delivery</button>`
+                : `<button onclick="showToast('Copied address: ${d.pharmacy.name}, ${d.pharmacy.address}')" class="btn-outline text-xs px-3 py-1 shrink-0 whitespace-nowrap">Copy Address</button>`}
             </div>
           </div>
         `;
@@ -2596,6 +2604,8 @@
       });
       const titles = { today: "Today's Meds", reminders: 'Reminders & Habit Anchors', log: 'My 7-Day Med Log', meds: 'My Pill Cabinet', chat: 'Care Team Chat' };
       document.getElementById('topbar-title').textContent = titles[view] || "Today's Meds";
+      const cornerWidget = document.getElementById('corner-doctors-widget');
+      if (cornerWidget) cornerWidget.style.display = view === 'chat' ? 'none' : '';
       toggleMobileSidebar(false);
       renderAll();
     }
@@ -3118,6 +3128,7 @@
 
     renderAll();
     initCornerDoctors();
+    if (window.innerWidth <= 640) toggleCornerDoctors(true);
     (() => {
       const p = new URLSearchParams(window.location.search);
       if (p.get('direct') === '1') {

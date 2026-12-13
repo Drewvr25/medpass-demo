@@ -392,7 +392,11 @@
     requestAnimationFrame(() => {
       buildHeroCollage();
       renderCornerLine(0, false);
-      restartCornerTimer();
+      if (window.innerWidth <= 640) {
+        window.toggleCornerDoctors(true);
+      } else {
+        restartCornerTimer();
+      }
     });
   });
 })();

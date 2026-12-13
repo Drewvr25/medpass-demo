@@ -769,13 +769,15 @@
         </div>
 
         <div>
-          <div style="font-weight:800;font-size:14px;margin-bottom:6px;">Epic FHIR R4 Capability Mapping (Verified Against Epic Specs)</div>
-          <table class="api-table">
-            <thead>
-              <tr><th>Epic API Resource</th><th>Operations</th><th>Mode</th><th>Role in MedPass</th></tr>
-            </thead>
-            <tbody>${apiRows}</tbody>
-          </table>
+          <div style="font-weight:800;font-size:14px;margin-bottom:8px;">Epic FHIR R4 Capability Mapping (Verified Against Epic Specs)</div>
+          <div class="table-scroll">
+            <table class="api-table">
+              <thead>
+                <tr><th>Epic API Resource</th><th>Operations</th><th>Mode</th><th>Role in MedPass</th></tr>
+              </thead>
+              <tbody>${apiRows}</tbody>
+            </table>
+          </div>
         </div>
       `;
     } else if (ui.epicTab === 'hl7') {
@@ -801,24 +803,26 @@
       }
     } else {
       bodySection = `
-        <table class="api-table">
-          <thead>
-            <tr><th>Time</th><th>Event</th><th>Actor / Device</th><th>Detail</th></tr>
-          </thead>
-          <tbody>
-            ${ui.state.auditLog
-              .map(
-                (a) => `
-              <tr>
-                <td class="mono" style="font-size:11.5px;white-space:nowrap;">${fmtTime(a.timestamp)}</td>
-                <td><span class="mini-pill ${a.type.includes('BLOCK') ? 'stop' : a.type.includes('GIVEN') ? 'safe' : 'brand'}">${esc(a.type)}</span></td>
-                <td style="font-size:12.5px;">${esc(a.actor)}<br/><span style="color:var(--ink-muted);font-size:11px;">${esc(a.device)}</span></td>
-                <td style="font-size:12.5px;">${esc(a.summary)}</td>
-              </tr>`
-              )
-              .join('')}
-          </tbody>
-        </table>
+        <div class="table-scroll">
+          <table class="api-table">
+            <thead>
+              <tr><th>Time</th><th>Event</th><th>Actor / Device</th><th>Detail</th></tr>
+            </thead>
+            <tbody>
+              ${ui.state.auditLog
+                .map(
+                  (a) => `
+                <tr>
+                  <td class="mono" style="font-size:11.5px;white-space:nowrap;">${fmtTime(a.timestamp)}</td>
+                  <td style="white-space:nowrap;"><span class="mini-pill ${a.type.includes('BLOCK') ? 'stop' : a.type.includes('GIVEN') ? 'safe' : 'brand'}">${esc(a.type)}</span></td>
+                  <td style="font-size:12.5px;white-space:nowrap;">${esc(a.actor)}<br/><span style="color:var(--ink-muted);font-size:11px;">${esc(a.device)}</span></td>
+                  <td style="font-size:12.5px;">${esc(a.summary)}</td>
+                </tr>`
+                )
+                .join('')}
+            </tbody>
+          </table>
+        </div>
       `;
     }
 
