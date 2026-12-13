@@ -1721,6 +1721,16 @@ button {
 }
 
 /* ==================== HILOS-INSPIRED HOMEPAGE STYLES ==================== */
+@font-face {
+  font-family: 'Vellum Vital';
+  src:
+    url('./assets/fonts/VellumVital-Regular.woff2') format('woff2'),
+    url('./assets/fonts/VellumVital-Regular.ttf') format('truetype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --hilos-paper: #f4f3ef;
   --hilos-ink: #181817;
@@ -1729,6 +1739,7 @@ button {
   --hilos-yellow: #f8df8b;
   --hilos-pink: #f7cee0;
   --hilos-coral: #f8b9a3;
+  --font-hero: 'Vellum Vital', 'Newsreader', Georgia, 'Times New Roman', serif;
   --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
 }
 
@@ -1855,11 +1866,13 @@ html {
 
 .hilos-hero-title {
   margin: 0 0 14px;
-  font-family: var(--font-serif);
+  font-family: var(--font-hero);
   font-size: clamp(34px, 4.6vw, 48px);
-  font-weight: 500;
-  line-height: 1.07;
-  letter-spacing: -0.025em;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  font-kerning: normal;
+  font-feature-settings: "kern" 1;
   color: var(--hilos-ink);
 }
 
@@ -1980,11 +1993,13 @@ html {
 
 .hilos-section-title {
   margin: 0 0 36px;
-  font-family: var(--font-serif);
+  font-family: var(--font-hero);
   font-size: clamp(32px, 4vw, 44px);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.1;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.015em;
+  font-kerning: normal;
+  font-feature-settings: "kern" 1;
   color: var(--hilos-ink);
 }
 
