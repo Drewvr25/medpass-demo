@@ -3092,3 +3092,17 @@ html {
 }
 
 
+
+.demo-client-link { margin-top: 18px; font-size: 14px; }
+.hilos-pill-nav { width: max-content; }
+@media (max-width: 860px) {
+  .hilos-nav-link { display:none; }
+  .hilos-hero-actions { flex-wrap:wrap; justify-content:center; }
+  .hilos-hero { padding: 96px 14px 84px; }
+  .hilos-hero-card { padding: 24px 18px; }
+}
+@media (max-width: 480px) {
+  .hilos-hero-actions { flex-direction:column; width:100%; }
+  .hilos-hero-actions button { width:100%; justify-content:center; }
+  .hero-collage-controls { display:none; }
+}

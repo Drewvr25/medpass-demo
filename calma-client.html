@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23181818'/%3E%3Cpath d='M16 9v14M9 16h14' stroke='%23F3C8DB' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <title>calma — Never Forget Your Medications</title>
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <title>MedPass | Client demo</title>
+  <link rel="stylesheet" href="./workflow.css">
   <style>
     :root {
       --paper: #FFFFFF;
@@ -691,6 +691,23 @@
     }
   </style>
   <script src="./calmaIcons.js?v=2"></script>
+  <style>
+    .demo-bar { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 18px; background:#173e39; color:white; font:600 12px/1.4 system-ui; }
+    .demo-bar span { text-align:center; font-weight:450; }
+    .demo-bar a, .demo-bar button { white-space:nowrap; cursor:pointer; padding:5px 0; }
+    .demo-bar button { border:1px solid #ffffff80; padding:5px 11px; border-radius:18px; }
+    .demo-bar a:hover, .demo-bar button:hover { text-decoration:underline; }
+    @media (max-width:640px) {
+      .demo-bar { padding:6px 10px; font-size:11px; }
+      header.sticky { flex-wrap:wrap; gap:6px; padding:9px 10px; }
+      header.sticky > div:last-child { flex-wrap:wrap; }
+      #mp-footer { flex-wrap:wrap; }
+      #mp-footer > div:first-child { display:none; }
+    }
+    [id$="-modal"].fixed { overflow-y:auto; }
+    [id$="-modal"].fixed > div:first-child { margin-block:auto; }
+    @media (prefers-reduced-motion:reduce){ * { animation:none!important; transition:none!important; } }
+  </style>
 </head>
 <body class="min-h-screen bg-white text-[#181818]">
 
@@ -702,7 +719,7 @@
         <div id="welcome-hero-nav" class="pointer-events-auto bg-white border-[1.5px] border-[#181818] rounded-full px-4 sm:px-5 py-2 flex items-center gap-4 sm:gap-6 shadow-sm">
           <span class="font-editorial font-bold text-base tracking-tight flex items-center gap-2">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14" stroke-linecap="round"/><rect x="3" y="3" width="18" height="18" rx="5"/></svg>
-            calma
+            MedPass
           </span>
           <span class="hidden sm:inline text-xs text-[#6E6C66]">Smart Reminders</span>
           <span class="hidden sm:inline text-xs text-[#6E6C66]">Pill Visuals</span>
@@ -721,7 +738,7 @@
             Never forget a dose — or wonder if you already took it.
           </h1>
           <p class="text-sm text-[#6E6C66] max-w-[420px] mx-auto mb-7">
-            calma pairs gentle habit reminders, exact pill pictures, and double-dose locks with your real doctors so taking your meds feels effortless every single day.
+            MedPass pairs gentle habit reminders, sample pill illustrations, and double-dose locks with a simulated care team so taking your meds feels effortless every single day.
           </p>
           <div class="flex flex-wrap items-center justify-center gap-3 mb-4">
             <button onclick="closeWelcome(); triggerLiveReminder();" class="btn-outline text-sm px-5 py-2.5">
@@ -785,7 +802,7 @@
       <div class="flex-1 flex flex-col min-w-0 p-3 overflow-y-auto">
         <div class="flex items-center justify-between px-1.5 pb-3">
           <button onclick="switchView('today')" class="flex items-center gap-1.5 text-left min-w-0">
-            <span class="font-editorial font-bold text-[17px] text-[#181818] truncate">calma</span>
+            <span class="font-editorial font-bold text-[17px] text-[#181818] truncate">MedPass</span>
             <span class="text-[11px] font-semibold px-1.5 py-0.5 rounded-md bg-[#F3C8DB] text-[#181818]">Client</span>
           </button>
           <button onclick="openAddMedModal()" title="Add medication" class="w-7 h-7 rounded-lg hover:bg-black/5 flex items-center justify-center text-[#55534D]">
@@ -860,6 +877,11 @@
     <div class="flex-1 flex flex-col min-w-0">
 
       <!-- Sticky Top Bar -->
+      <div class="demo-bar">
+        <a href="./index.html">← MedPass</a>
+        <span>Demo · Fictional data only · No live orders or messages</span>
+        <button type="button" onclick="location.reload()">Restart demo</button>
+      </div>
       <header class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-[#EFECE6] px-4 sm:px-8 py-3 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
           <button onclick="toggleMobileSidebar(true)" class="lg:hidden shrink-0 w-9 h-9 rounded-xl border border-[#E5E3DC] flex items-center justify-center hover:bg-[#FAF9F6]">
@@ -876,12 +898,7 @@
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
-          <a href="./" class="hidden md:inline-flex text-xs px-3 py-1.5 rounded-full border border-[#E2DFD7] hover:border-[#181818] text-[#3E3D3A] transition whitespace-nowrap">
-            ← Home
-          </a>
-          <button onclick="openWelcome()" class="hidden md:inline-flex text-xs px-3 py-1.5 rounded-full border border-[#E2DFD7] hover:border-[#181818] text-[#3E3D3A] transition whitespace-nowrap">
-            Welcome Screen
-          </button>
+          
           <button onclick="triggerLiveReminder()" class="btn-outline text-xs px-3.5 py-1.5 flex items-center gap-1.5 whitespace-nowrap">
             <i data-cicon="bell" data-csize="16"></i>
             <span>Test Reminder</span>
@@ -896,7 +913,7 @@
         <!-- Hilos Greeting + Perched Doctor -->
         <div class="relative flex items-end justify-between gap-4 mb-5 pt-1">
           <div class="min-w-0">
-            <div class="text-xs uppercase tracking-[0.09em] text-[#6E6C66] font-medium mb-1">FRIDAY, DECEMBER 11 · PERSONAL CARE COMPANION</div>
+            <div class="text-xs uppercase tracking-[0.09em] text-[#6E6C66] font-medium mb-1">SAMPLE DAY · PERSONAL CARE COMPANION</div>
             <h1 class="font-editorial font-bold text-3xl sm:text-[40px] leading-[1.08] text-[#181818]">
               Good afternoon, Maya
             </h1>
@@ -1049,7 +1066,7 @@
             <img data-asset="sam" alt="Sam, NP" class="w-16 h-16 object-contain shrink-0" />
             <div class="flex-1 min-w-0">
               <div class="text-xs font-bold uppercase tracking-wider text-[#2A5388]">3-Step Forget-Proof Safety Net</div>
-              <div class="font-editorial font-bold text-lg text-[#181818]">How calma nudges you without being annoying</div>
+              <div class="font-editorial font-bold text-lg text-[#181818]">How MedPass nudges you without being annoying</div>
             </div>
           </div>
           <div id="safety-net-toggles" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
@@ -1171,7 +1188,7 @@
       <div class="flex items-center gap-3 mb-4">
         <img data-asset="clara" alt="Dr. Clara" class="w-14 h-14 rounded-2xl bg-white border border-[#181818]/15 object-contain p-1 shrink-0" />
         <div>
-          <div class="text-[11px] font-bold uppercase tracking-wider text-[#181818]/75">Dr. Clara, PharmD · Safe Guide</div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-[#181818]/75">Sample care team · Demo</div>
           <h3 class="font-editorial font-bold text-xl text-[#181818]">Late or missed a dose?</h3>
         </div>
       </div>
@@ -1183,14 +1200,14 @@
         <div>
           <label class="block text-xs font-semibold mb-1.5">How late are you?</label>
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="setMissedWindow('under')" id="missed-btn-under" class="text-xs py-2 px-3 rounded-xl border-2 border-[#181818] bg-[#E4F5EC] font-semibold">Under 4 hours late</button>
-            <button type="button" onclick="setMissedWindow('over')" id="missed-btn-over" class="text-xs py-2 px-3 rounded-xl border border-[#DCD9D0] bg-white font-medium">Close to next dose (4h+)</button>
+            <button type="button" onclick="setMissedWindow('under')" id="missed-btn-under" class="text-xs py-2 px-3 rounded-xl border-2 border-[#181818] bg-[#E4F5EC] font-semibold">Earlier today</button>
+            <button type="button" onclick="setMissedWindow('over')" id="missed-btn-over" class="text-xs py-2 px-3 rounded-xl border border-[#DCD9D0] bg-white font-medium">Near next reminder</button>
           </div>
         </div>
         <div id="missed-advice-box" class="rounded-xl p-3.5 text-xs leading-relaxed"></div>
       </div>
       <div class="flex justify-end gap-2">
-        <button onclick="closeModal('missed-modal'); openChatRoom('dm-clara');" class="bg-white/85 hover:bg-white border border-[#181818]/20 text-xs font-semibold px-4 py-2 rounded-full">Ask Dr. Clara</button>
+        <button onclick="closeModal('missed-modal'); openChatRoom('dm-clara');" class="bg-white/85 hover:bg-white border border-[#181818]/20 text-xs font-semibold px-4 py-2 rounded-full">View sample chat</button>
         <button onclick="closeModal('missed-modal')" class="btn-ink text-xs px-5 py-2">Got it</button>
       </div>
     </div>
@@ -1915,6 +1932,13 @@
       return { taken, due, skipped, total, adherencePct, score, checks, qualified, level: qualified === 6 ? 3 : 2 };
     }
 
+    // User-entered values are interpolated in HTML, including SVG labels.
+    function demoText(value) {
+      const span = document.createElement('span');
+      span.textContent = value;
+      return span.innerHTML.replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+    }
+
     function renderAll() {
       const m = computeMetrics();
       const guide = DOCTORS[state.activeGuide];
@@ -1946,7 +1970,7 @@
       document.getElementById('hero-doctor-img').alt = guide.name;
       document.getElementById('hero-status-text').textContent = m.due === 0
         ? `you finished every dose for today — rest easy, nothing left to remember!`
-        : `${m.due} dose${m.due === 1 ? '' : 's'} left today. Tap once when you take it and calma locks it so you never double-dose.`;
+        : `${m.due} dose${m.due === 1 ? '' : 's'} left today. Tap once when you take it to update today’s demo log.`;
 
       const nextDose = state.doses.find(d => d.status === 'due');
       document.getElementById('stat-due').textContent = m.due;
@@ -2365,7 +2389,7 @@
     // ===================== INTERACTIONS =====================
     function takeDose(id) {
       const d = state.doses.find(x => x.id === id);
-      if (!d) return;
+      if (!d || d.status !== 'due') return;
       d.status = 'taken';
       d.takenAt = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
       d.snoozedTo = null;
@@ -2373,7 +2397,7 @@
       closeModal('reminder-modal');
   
     renderAll();
-      showToast(`✓ Logged ${d.name} at ${d.takenAt} — Locked so you won't double-dose!`);
+      showToast(`✓ Logged ${d.name} at ${d.takenAt} — Saved in this demo`);
     }
 
     function undoDose(id) {
@@ -2387,7 +2411,7 @@
 
     function snoozeDose(id) {
       const d = state.doses.find(x => x.id === id);
-      if (!d) return;
+      if (!d || d.status !== 'due') return;
       const snoozeTime = new Date(Date.now() + 15 * 60000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
       d.snoozedTo = snoozeTime;
       closeModal('reminder-modal');
@@ -2396,7 +2420,8 @@
     }
 
     function triggerLiveReminder() {
-      const target = state.doses.find(d => d.status === 'due') || state.doses[3];
+      const target = state.doses.find(d => d.status === 'due');
+      if (!target) return showToast('All doses have been recorded for this demo day.');
       document.getElementById('reminder-modal-body').innerHTML = `
         <div class="flex items-center gap-3 mb-2">
           <div class="p-2 rounded-xl bg-[#FAF9F6] border border-[#E5E3DC]">${pillVisualSVG(target, { showRuler: true })}</div>
@@ -2420,8 +2445,7 @@
     function openMissedDoseModal() {
       const sel = document.getElementById('missed-med-select');
       sel.innerHTML = state.doses.map(d => `<option value="${d.id}">${d.name} ${d.dose} (${d.time})</option>`).join('');
-      state.missedWindow = 'under';
-      updateMissedAdvice();
+      setMissedWindow('under');
       document.getElementById('missed-modal').classList.remove('hidden');
     }
 
@@ -2439,19 +2463,16 @@
     function updateMissedAdvice() {
       const d = state.doses.find(x => x.id === document.getElementById('missed-med-select').value) || state.doses[0];
       const box = document.getElementById('missed-advice-box');
-      if (state.missedWindow === 'under') {
-        box.className = 'rounded-xl p-3.5 text-xs leading-relaxed bg-[#E4F5EC] text-[#181818] border border-[#BFE2CE]';
-        box.innerHTML = `<strong class="text-[#1E7A50]">${calmaIcon("shield", 16, "mr-1")}Safe to take now:</strong> Since it’s under 4 hours past your ${d.time} reminder, go ahead and take your regular <strong>${d.pillText}</strong> of <strong>${d.name}</strong> now, then return to your normal schedule tomorrow.`;
-      } else {
-        box.className = 'rounded-xl p-3.5 text-xs leading-relaxed bg-[#FDF5F2] text-[#181818] border border-[#EFC9BA]';
-        box.innerHTML = `<strong class="text-[#8A3214]">${calmaIcon("alert", 16, "mr-1")} Skip this one — NEVER double up:</strong> Because you’re close to your next scheduled dose of <strong>${d.name}</strong>, skip the missed pill and take just your normal single dose at the next scheduled time.`;
-      }
+      box.className = 'rounded-xl p-3.5 text-xs leading-relaxed bg-[#FBF8EA] text-[#181818]';
+      const timing = state.missedWindow === 'under' ? 'Earlier today' : 'Near next reminder';
+      box.innerHTML = `<strong>${d.name} · ${d.time}</strong><br>${timing} · ${d.status === 'due' ? 'No entry yet' : 'Already marked ' + d.status}. This simulation does not provide dosing instructions. Contact your pharmacist or prescriber for individual guidance.`;
     }
 
     function openSkipModal(id) {
       const d = state.doses.find(x => x.id === id);
-      if (!d) return;
+      if (!d || d.status !== 'due') return;
       state.skipTargetId = id;
+      document.querySelector('.skip-btn')?.click();
       state.selectedSkipReason = 'Felt nauseous / side effect';
       document.getElementById('skip-modal-sub').textContent = `${d.name} ${d.dose} · Scheduled for ${d.time}`;
       document.getElementById('skip-modal').classList.remove('hidden');
@@ -2467,7 +2488,7 @@
 
     function confirmSkipDose() {
       const d = state.doses.find(x => x.id === state.skipTargetId);
-      if (!d) return;
+      if (!d || d.status !== 'due') return;
       d.status = 'skipped';
       d.skipReason = state.selectedSkipReason;
       const now = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
@@ -2524,10 +2545,10 @@
 
     function handleAddMed(e) {
       e.preventDefault();
-      const name = document.getElementById('new-med-name').value.trim();
-      const dose = document.getElementById('new-med-dose').value.trim();
+      const name = demoText(document.getElementById('new-med-name').value.trim());
+      const dose = demoText(document.getElementById('new-med-dose').value.trim());
       const [time, anchor] = document.getElementById('new-med-anchor').value.split('|');
-      const tip = document.getElementById('new-med-tip').value.trim() || 'Take with a glass of water.';
+      const tip = demoText(document.getElementById('new-med-tip').value.trim()) || 'Take with a glass of water.';
       const [pName, pAddr, pHours] = document.getElementById('new-med-pharmacy').value.split('|');
       state.doses.push({
         id: 'd-' + Date.now(), name, dose, pillText: `1 × ${(selectedClientDbMed ? selectedClientDbMed.pillSpec : getNewClientPillSpec()).coating}`, pillVisual: 'blue-oval', pillSpec: selectedClientDbMed ? { ...selectedClientDbMed.pillSpec } : getNewClientPillSpec(),
@@ -2560,7 +2581,7 @@
     function handleChatSubmit(e) {
       e.preventDefault();
       const inp = document.getElementById('chat-input');
-      const txt = inp.value.trim();
+      const txt = demoText(inp.value.trim());
       if (!txt) return;
       inp.value = '';
       sendQuickPrompt(txt);
@@ -2577,13 +2598,13 @@
       let reply = 'Thanks for reaching out, Maya! I updated your note and we’ll keep an eye on it together.';
       if (low.includes('double') || low.includes('forgot')) {
         responder = 'clara';
-        reply = 'Never double up on a missed dose! If you are within 4 hours of your scheduled time, take your single dose now; otherwise just skip it and take your regular next dose.';
+        reply = 'This is a simulated conversation. Please contact your own pharmacist or prescriber about missed doses.';
       } else if (low.includes('refill') || low.includes('empty')) {
         responder = 'sam';
         reply = 'I confirmed your Buspirone refill with Oakwood Pharmacy — tap "Order Free Delivery" in My Pill Cabinet and it’ll arrive tomorrow!';
       } else if (low.includes('sleepy') || low.includes('drowsy')) {
         responder = 'remi';
-        reply = 'Mild sleepiness is common if Buspirone is taken on an empty stomach. Try taking it right with dinner tonight, and I’ll let Dr. Milo know too.';
+        reply = 'This demo cannot assess symptoms. Contact your own care team for help.';
       }
       state.chats[room].push({ from: responder, time: now, text: reply });
       renderChatView();
@@ -2665,7 +2686,7 @@
     function getNewClientPillSpec() {
       const shape = document.getElementById('new-pill-shape').value;
       const [fill, colorName] = document.getElementById('new-pill-color').value.split('|');
-      const imprint = (document.getElementById('new-pill-imprint').value || 'RX').trim().toUpperCase();
+      const imprint = demoText((document.getElementById('new-pill-imprint').value || 'RX').trim().toUpperCase());
       const mm = Number(document.getElementById('new-pill-mm').value) || 11;
       return { shape, colorName, fillPrimary: shape === 'capsule' ? '#FFFFFF' : fill, fillSecondary: fill, sizeMm: mm, imprintFront: imprint, imprintBack: imprint, scored: shape.includes('scored'), coating: `${colorName} ${shape.replace('-', ' ')}` };
     }
@@ -3128,7 +3149,7 @@
 
     renderAll();
     initCornerDoctors();
-    if (window.innerWidth <= 640) toggleCornerDoctors(true);
+    toggleCornerDoctors(true);
     (() => {
       const p = new URLSearchParams(window.location.search);
       if (p.get('direct') === '1') {
