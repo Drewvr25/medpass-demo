@@ -3,33 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MedPass — Medication Pass Safety &amp; Epic FHIR R4</title>
+    <title>MedPass | Interactive demo</title>
     <meta
-      name="description"
-      content="Simple bedside Barcode Medication Administration (BCMA) for care units — Epic FHIR R4 Sandbox integration, privacy-safe HMAC QR codes, multi-iPad double-dose protection, allergy &amp; vital hold checks, and PRN workflows."
+      name="description" content="Explore a simulated clinic shift, medication pass and client reminders with fictional data."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+
     <link
       rel="icon"
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23181817'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%23ffffff'%3EM+%3C/text%3E%3C/svg%3E"
     />
-    <link
-      rel="preload"
-      href="./assets/fonts/VellumVital-Regular.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+
     <link rel="stylesheet" href="./styles.css?v=2" />
     <script src="./calmaIcons.js?v=2"></script>
   </head>
-  <body>
+  <body id="top">
     <!-- ==================== HILOS-INSPIRED HOMEPAGE ==================== -->
     <div id="view-home" class="hilos-home">
       <!-- Full-bleed Layered 16-Clinician Interactive Collage Hero (Rotating B&W -> Color Spotlight) -->
@@ -43,7 +31,7 @@
           <button type="button" class="hilos-nav-link hilos-nav-btn" id="home-nav-epic">Epic FHIR</button>
           <a href="./calma-clinic.html?direct=1" class="hilos-nav-link">Clinic eMAR</a>
           <a href="./calma-client.html?direct=1" class="hilos-nav-link">Client App</a>
-          <button type="button" class="hilos-pill-cta" id="home-nav-launch">Open Unit MAR</button>
+          <button type="button" class="hilos-pill-cta" id="home-nav-launch">Start demo</button>
         </nav>
 
         <div class="hilos-hero-card">
@@ -52,22 +40,21 @@
             alt="Animated cartoon nurse on a scooter zapping a barcode scanner"
             class="hilos-hero-mascot anim-scooter"
           />
-          <h1 class="hilos-hero-title">Your nurses and Epic,<br />on the same pass.</h1>
+          <h1 class="hilos-hero-title">A safer med pass,<br />one step at a time.</h1>
           <p class="hilos-hero-sub">
-            MedPass is a simple bedside BCMA app where every dose is checked before it's given. Scan the
-            wristband, scan the pack, and catch wrong-patient, allergy, double-dose, and vital-hold errors
-            automatically.
+            Join a simulated shift at Oakwood Behavioral Health. Verify a resident, record a medication and see what happens when a vital sign triggers a hold.
           </p>
           <div class="hilos-hero-actions">
             <button type="button" class="hilos-btn-outline" id="home-btn-demo-pass">
-              <i data-cicon="pill" data-csize="16" data-cclass="mr-1"></i> Try a live demo pass
+              <i data-cicon="pill" data-csize="16" data-cclass="mr-1"></i> Start demo pass
             </button>
             <button type="button" class="hilos-btn-solid" id="home-btn-open-mar">
-              Open Unit MAR
+              View clinic dashboard
             </button>
           </div>
+          <a class="hilos-inline-link demo-client-link" href="./calma-client.html?direct=1">Explore the client app →</a>
           <p class="hilos-hero-footnote">
-            Works with Epic FHIR R4 Sandbox, HL7v2 RAS^O17 (Epic Bridges), and privacy-safe iPad QR labels.
+            Fictional data only · No live orders or messages · For demonstration only
           </p>
         </div>
 
@@ -99,8 +86,7 @@
               <div class="bento-copy">
                 <h3><i data-cicon="keylock" data-csize="22" data-cclass="mr-1.5"></i>Privacy-safe ID-only QR labels</h3>
                 <p>
-                  Wristbands and med packs carry signed opaque IDs only — zero PHI, drug name, or strength.
-                  Every label is HMAC-verified server-side.
+                  Sample labels show how a wristband or pack can carry a reference ID without a name or medication in the code.
                 </p>
               </div>
             </article>
@@ -110,10 +96,9 @@
               <div class="bento-wide-inner">
                 <img src="./assets/spot-nurse-scooter.gif?v=3" alt="Animated nurse kicking scooter and scanning barcode" class="bento-img-wide anim-scooter" />
                 <div class="bento-copy">
-                  <h3><i data-cicon="lock" data-csize="22" data-cclass="mr-1.5"></i>Multi-iPad double-dose guard</h3>
+                  <h3><i data-cicon="lock" data-csize="22" data-cclass="mr-1.5"></i>Duplicate dose checks</h3>
                   <p>
-                    Real-time server sync across every tablet on the unit blocks concurrent duplicate doses
-                    with an atomic HTTP 409 lock.
+                    Once you record a dose, the action locks for this demo session. The separate server prototype also checks concurrent submissions.
                   </p>
                 </div>
               </div>
@@ -125,8 +110,7 @@
               <div class="bento-copy">
                 <h3><i data-cicon="vitals" data-csize="22" data-cclass="mr-1.5"></i>Allergy &amp; vital hold alerts</h3>
                 <p>
-                  Pulls Epic AllergyIntolerance &amp; Observations to block Penicillin cross-reactivity and
-                  flag HR, BP, or INR hold thresholds.
+                  Try a sample order that conflicts with a listed allergy or use the low vitals scenario to see a hold.
                 </p>
               </div>
             </article>
@@ -139,8 +123,7 @@
               <div class="bento-copy">
                 <h3><i data-cicon="shield" data-csize="22" data-cclass="mr-1.5"></i>A nurse approves every pass</h3>
                 <p>
-                  Hard stops cannot be bypassed. Soft warnings and bedside vital rechecks record structured
-                  documentation to the audit trail.
+                  Verify identity before recording a dose. Review holds, refusals and completed entries in the shift audit log.
                 </p>
               </div>
             </article>
@@ -149,10 +132,9 @@
             <article class="bento-card bento-yellow bento-bot-left">
               <img src="./assets/spot-nurse-chart.gif?v=3" alt="Animated nurse peeking over pulsing ECG clipboard" class="bento-img-sm anim-chart" />
               <div class="bento-copy">
-                <h3><i data-cicon="alarm" data-csize="22" data-cclass="mr-1.5"></i>PRN intervals &amp; 24h caps</h3>
+                <h3><i data-cicon="alarm" data-csize="22" data-cclass="mr-1.5"></i>Controlled medication counts</h3>
                 <p>
-                  Enforces q4h/q6h lockouts, tracks 24h Acetaminophen cumulative totals, and queues
-                  post-dose reassessment reminders.
+                  Use a simulated witness PIN and see the cart count and audit log update together.
                 </p>
               </div>
             </article>
@@ -161,10 +143,9 @@
             <article class="bento-card bento-blue bento-bot-mid">
               <img src="./assets/spot-nurse-coffee.gif?v=3" alt="Animated clinician sipping warm steaming coffee" class="bento-img-sm anim-coffee" />
               <div class="bento-copy">
-                <h3><i data-cicon="check" data-csize="22" data-cclass="mr-1.5"></i>Epic FHIR R4 + HL7v2 ready</h3>
+                <h3><i data-cicon="check" data-csize="22" data-cclass="mr-1.5"></i>Epic integration preview</h3>
                 <p>
-                  Reads active orders and history from Epic R4 and generates HL7v2 RAS^O17 write-back
-                  messages for Epic Bridges.
+                  Explore the proposed exchange of orders and administration records. This demo sends no data to Epic.
                 </p>
               </div>
             </article>
@@ -183,13 +164,12 @@
               <div class="unit-card-body">
                 <h3><i data-cicon="pill" data-csize="22" data-cclass="mr-1.5"></i>MedPass for Unit iPads</h3>
                 <p>
-                  A focused bedside workspace for scheduled passes, PRN intervals, allergy checks, and live
-                  multi-tablet double-dose protection.
+                  Review the shift queue, record a sample pass and follow the audit trail.
                 </p>
                 <button type="button" class="hilos-btn-solid" id="home-unit-open-mar">
-                  Launch Live Unit MAR
+                  Launch Clinic dashboard
                 </button>
-                <div class="unit-card-meta">Demo Facility Mode + Epic FHIR R4 Sandbox · Zero install</div>
+                <div class="unit-card-meta">Simulated shift · No sign-in needed</div>
               </div>
             </div>
 
@@ -198,8 +178,7 @@
               <div class="unit-card-body">
                 <h3><i data-cicon="keylock" data-csize="22" data-cclass="mr-1.5"></i>Privacy-Safe QR Label Sheet</h3>
                 <p>
-                  Print HMAC-signed wristband and blister-pack stickers with zero PHI or drug names in the
-                  barcode payload.
+                  Preview sample wristband and medication labels. These examples cannot be used for care.
                 </p>
                 <button type="button" class="hilos-btn-solid" id="home-unit-open-labels">
                   Open Printable QR Sheet
@@ -208,7 +187,7 @@
                 <div class="unit-qr-row">
                   <div class="unit-qr-box" id="home-sample-qr"></div>
                   <div class="unit-qr-caption">
-                    Sample signed wristband QR<br />
+                    Sample wristband QR<br />
                     <span class="mono" style="font-size:11px;">MP1:RES:RES7K9P2:…</span><br />
                     ID-only, zero PHI encoded.
                   </div>
@@ -218,8 +197,8 @@
           </div>
 
           <p class="hilos-unit-footnote">
-            Have an Epic FHIR R4 Sandbox token or Client ID? —
-            <button type="button" class="hilos-inline-link" id="home-link-epic">Connect Epic FHIR R4</button>
+            Curious how records could move between systems?
+            <button type="button" class="hilos-inline-link" id="home-link-epic">View integration preview</button>
           </p>
         </div>
       </section>
@@ -241,14 +220,7 @@
                   <span class="faq-q">How does MedPass connect to Epic EHR?</span>
                   <span class="faq-toggle">×</span>
                 </button>
-                <div class="faq-answer">
-                  MedPass reads <strong>Patient</strong>, <strong>MedicationRequest</strong>,
-                  <strong>MedicationAdministration</strong>, <strong>AllergyIntolerance</strong>, and
-                  <strong>Observation</strong> (vitals &amp; labs) directly from Epic FHIR R4 via SMART on
-                  FHIR (OAuth2 + PKCE) or a Sandbox Bearer token. Because Epic FHIR R4 does not expose
-                  <code>MedicationAdministration.Create</code>, every recorded dose automatically generates a
-                  standards-compliant <strong>HL7v2 RAS^O17</strong> payload ready for Epic Bridges.
-                </div>
+                <div class="faq-answer">This demo uses fictional records in your browser. The separate sandbox prototype can import sample records and prepare example outbound messages. No live Epic connection is used here.</div>
               </div>
 
               <div class="faq-item">
@@ -257,12 +229,7 @@
                   <span class="faq-q">What information is inside the QR codes?</span>
                   <span class="faq-toggle">+</span>
                 </button>
-                <div class="faq-answer">
-                  Only a short HMAC-signed opaque identifier — <code>MP1:RES:&lt;id&gt;:&lt;sig&gt;</code> for
-                  wristbands and <code>MP1:ORD:&lt;id&gt;:&lt;sig&gt;</code> for medication packs. No patient
-                  name, DOB, MRN, drug name, or strength is ever stored inside a QR code. Forged or tampered
-                  labels trigger an immediate red HARD STOP.
-                </div>
+                <div class="faq-answer">The examples contain only fictional identifiers. They are for illustrating the label format and are not valid clinical wristbands or medication packs.</div>
               </div>
 
               <div class="faq-item">
@@ -271,12 +238,7 @@
                   <span class="faq-q">How do you stop two nurses on two iPads from double-dosing?</span>
                   <span class="faq-toggle">+</span>
                 </button>
-                <div class="faq-answer">
-                  Rather than relying on isolated device storage, MedPass uses a central server authority with
-                  atomic per-order window locking, idempotency keys, and live Server-Sent Events sync. If
-                  Nurse B administers a dose on iPad #2, iPad #1 updates instantly — and any overlapping write
-                  is rejected with HTTP <code>409 Conflict</code> and a blocking Double-Dose HARD STOP.
-                </div>
+                <div class="faq-answer">The clinic demo locks each recorded dose within the current page. Multi-device coordination requires the separate server prototype and is not active in this demo.</div>
               </div>
 
               <div class="faq-item">
@@ -285,12 +247,7 @@
                   <span class="faq-q">Does it support PRN medications and clinical hold parameters?</span>
                   <span class="faq-toggle">+</span>
                 </button>
-                <div class="faq-answer">
-                  Yes. PRN orders enforce minimum dosing intervals (e.g., q4h/q6h countdown lockouts), track
-                  24-hour cumulative ingredient limits (such as 3,000 mg Acetaminophen), require indication and
-                  0–10 pain/symptom scores, and create reassessment reminders. Orders with HR, BP, INR, or
-                  Blood Glucose hold rules surface inline hold actions and live bedside rechecks.
-                </div>
+                <div class="faq-answer">Open Marcus Chen’s pass and try the low vitals example. You can record the hold and review it in the audit log. PRN interval checks belong to the separate server prototype.</div>
               </div>
 
               <div class="faq-item">
@@ -299,12 +256,7 @@
                   <span class="faq-q">What is needed before using this with real residents?</span>
                   <span class="faq-toggle">+</span>
                 </button>
-                <div class="faq-answer">
-                  This build is a working sandbox and workflow prototype. Production clinical deployment
-                  requires facility SSO/MFA, a HIPAA BAA, managed iPad MDM, rotated HSM-backed HMAC secrets,
-                  SMART Backend Services + Epic Bridges HL7v2 certification, and a licensed clinical drug
-                  knowledge base (such as FDB or Medi-Span).
-                </div>
+                <div class="faq-answer">This is a demonstration only. Live use would require separate clinical validation, security and privacy review, durable records and site-specific integration testing.</div>
               </div>
             </div>
           </div>
@@ -316,19 +268,19 @@
         <div class="hilos-footer-top">
           <p class="hilos-footer-tagline">
             Nurses scan. Safety checks fire.<br />
-            Every resident protected.
+            Every step documented.
           </p>
           <div class="hilos-footer-cols">
             <div>
               <div class="hilos-footer-col-head">PRODUCT</div>
-              <button type="button" class="hilos-footer-link" id="footer-open-mar">Live Unit MAR</button>
+              <button type="button" class="hilos-footer-link" id="footer-open-mar">Clinic dashboard</button>
               <button type="button" class="hilos-footer-link" id="footer-demo-pass">30-sec Demo Pass</button>
               <button type="button" class="hilos-footer-link" id="footer-open-labels">Printable QR Labels</button>
             </div>
             <div>
               <div class="hilos-footer-col-head">INTEROPERABILITY</div>
-              <button type="button" class="hilos-footer-link" id="footer-open-epic">Epic FHIR R4 Sandbox</button>
-              <button type="button" class="hilos-footer-link" id="footer-open-hl7">HL7v2 RAS^O17 Outbox</button>
+              <button type="button" class="hilos-footer-link" id="footer-open-epic">Epic FHIR R4 preview</button>
+              <button type="button" class="hilos-footer-link" id="footer-open-hl7">HL7 message preview</button>
               <button type="button" class="hilos-footer-link" id="footer-open-audit">Shift Audit Trail</button>
             </div>
             <div>
@@ -338,140 +290,13 @@
           </div>
         </div>
 
-        <div class="hilos-footer-wordmark" aria-hidden="true">medpass.rx</div>
+        <div class="hilos-footer-wordmark" aria-hidden="true">medpass</div>
 
         <div class="hilos-footer-bottom">
           <span>© 2026 medpass</span>
-          <span>Epic FHIR R4 &amp; HL7v2 RAS^O17. A nurse approves every pass.</span>
+          <span>Simulation only · No clinical use</span>
         </div>
       </footer>
-    </div>
-
-    <!-- ==================== LIVE BCMA UNIT APP VIEW ==================== -->
-    <div id="view-app" class="hidden">
-      <header class="topbar" role="banner">
-        <div class="brand">
-          <button type="button" class="btn btn-sm" id="btn-back-home" title="Return to MedPass Home"><i data-cicon="home" data-csize="15"></i> Home</button>
-          <div class="brand-mark" aria-hidden="true">M+</div>
-          <div class="brand-text">
-            <div class="brand-title">MedPass BCMA</div>
-            <span class="brand-sub" id="facility-subtitle">Loading unit...</span>
-          </div>
-        </div>
-
-        <nav class="stepper" aria-label="Medication pass steps">
-          <div class="step-pill active" id="step-1-pill">
-            <span class="step-num">1</span>
-            <span>Scan Resident</span>
-          </div>
-          <span class="step-sep" aria-hidden="true">›</span>
-          <div class="step-pill" id="step-2-pill">
-            <span class="step-num">2</span>
-            <span>Scan Med</span>
-          </div>
-          <span class="step-sep" aria-hidden="true">›</span>
-          <div class="step-pill" id="step-3-pill">
-            <span class="step-num">3</span>
-            <span>Verify &amp; Record</span>
-          </div>
-        </nav>
-
-        <div class="topbar-actions">
-          <div class="sync-pill" id="sync-status-pill" title="Real-time centralized multi-device double-dose authority">
-            <span class="sync-dot"></span>
-            <span id="sync-status-text">Live Sync · 1 iPad</span>
-          </div>
-          <button type="button" class="btn btn-sm" id="btn-open-labels"><i data-cicon="keylock" data-csize="15"></i> QR Labels</button>
-          <button type="button" class="btn btn-sm" id="btn-open-epic"><i data-cicon="shield" data-csize="15"></i> Epic FHIR &amp; HL7</button>
-          <button type="button" class="btn btn-sm btn-ghost" id="btn-reset-demo" title="Reset demo shift">Reset</button>
-        </div>
-      </header>
-
-      <div class="app-shell">
-        <aside class="roster-rail" aria-label="Unit resident roster">
-          <div class="rail-header">
-            <span class="rail-title"><i data-cicon="users" data-csize="16" data-cclass="mr-1"></i>Unit Roster</span>
-            <span class="nurse-badge" id="nurse-identity-badge">A. Rivera, RN</span>
-          </div>
-
-          <button type="button" class="btn btn-primary btn-lg" id="btn-scan-resident-rail">
-            <i data-cicon="keylock" data-csize="17"></i> Scan Resident Wristband
-          </button>
-
-          <div class="resident-list" id="resident-roster-list"></div>
-
-          <div class="followup-rail-box hidden" id="prn-followup-rail">
-            <div class="followup-rail-title"><i data-cicon="bell" data-csize="15" data-cclass="mr-1"></i>PRN Follow-Ups Due</div>
-            <div id="prn-followup-rail-items"></div>
-          </div>
-        </aside>
-
-        <main class="main-stage" id="main-stage" role="main">
-          <!-- Dynamically rendered clinical workspace -->
-        </main>
-      </div>
-
-      <!-- Bottom-Right All-Female Talking Clinicians Huddle -->
-      <div id="corner-doctors-widget" aria-label="Care team corner chat">
-        <div id="corner-bubble" class="corner-bubble" onclick="advanceCornerChat()" title="Click to hear next message">
-          <div class="corner-bubble-head">
-            <div class="corner-speaker-meta">
-              <span id="corner-speaker-dot" class="corner-speaker-dot" style="background:#b7d5f6"></span>
-              <span id="corner-speaker-name" class="corner-speaker-name">Dr. Elena, MD</span>
-              <span id="corner-speaker-role" class="corner-speaker-role">· Attending MD</span>
-            </div>
-            <button type="button" class="corner-min-btn" onclick="event.stopPropagation(); toggleCornerDoctors(true)" title="Minimize care team chat">–</button>
-          </div>
-          <p id="corner-bubble-text" class="corner-bubble-text"></p>
-          <div class="corner-bubble-foot">
-            <span class="corner-bubble-hint">Tap a doctor to hear her tip</span>
-            <span id="corner-step-dots" class="corner-step-dots"></span>
-          </div>
-          <div id="corner-bubble-tail" class="corner-bubble-tail" style="left: 58px;"></div>
-        </div>
-
-        <div class="corner-trio-stage">
-          <button type="button" id="corner-doc-left" class="corner-doc-btn doc-left is-speaking" onclick="speakFromCornerDoc('left')" title="Dr. Elena, MD">
-            <img src="./assets/corner/doc_left_talk.gif?v=4" alt="Dr. Elena, MD" />
-          </button>
-          <button type="button" id="corner-doc-mid" class="corner-doc-btn doc-mid" onclick="speakFromCornerDoc('mid')" title="Dr. Priya, PharmD">
-            <img src="./assets/corner/doc_mid_idle.gif?v=4" alt="Dr. Priya, PharmD" />
-          </button>
-          <button type="button" id="corner-doc-right" class="corner-doc-btn doc-right" onclick="speakFromCornerDoc('right')" title="Nurse Maya, NP">
-            <img src="./assets/corner/doc_right_idle.gif?v=4" alt="Nurse Maya, NP" />
-          </button>
-        </div>
-
-        <button type="button" id="corner-doctors-pill" onclick="toggleCornerDoctors(false)" title="Show talking doctors">
-          <i data-cicon="chat" data-csize="16"></i>
-          <span>Care Team Huddle</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Full-screen HARD STOP blocking modal -->
-    <div class="hardstop-backdrop hidden" id="hardstop-modal" role="alertdialog" aria-modal="true" aria-labelledby="hardstop-title">
-      <div class="hardstop-card">
-        <div class="hardstop-banner">
-          <div class="stop-octagon" aria-hidden="true"><i data-cicon="stop" data-csize="36"></i></div>
-          <div>
-            <h2 id="hardstop-title">Administration Blocked</h2>
-            <p>Hard safety stop — medication cannot be administered</p>
-          </div>
-        </div>
-        <div class="hardstop-body">
-          <div class="hardstop-reason-box">
-            <div class="hardstop-reason-title" id="hardstop-reason-title"></div>
-            <div class="hardstop-reason-detail" id="hardstop-reason-detail"></div>
-          </div>
-          <div class="hardstop-meta" id="hardstop-meta"></div>
-        </div>
-        <div class="hardstop-footer">
-          <button type="button" class="btn btn-danger btn-lg" id="btn-dismiss-hardstop">
-            Acknowledge &amp; Return Medication
-          </button>
-        </div>
-      </div>
     </div>
 
     <!-- Reusable Modal Container (Scanner, QR Labels, Epic FHIR/HL7, Vitals, PRN Follow-Up) -->
@@ -489,6 +314,6 @@
 
     <script src="./qrSvg.js"></script>
     <script src="./heroCollage.js"></script>
-    <script src="./app.js"></script>
+    <script src="./demo.js"></script>
   </body>
 </html>

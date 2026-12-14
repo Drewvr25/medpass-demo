@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23181818'/%3E%3Cpath d='M16 9v14M9 16h14' stroke='%23F3C8DB' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <title>calma eMAR — Mistake-Proof Staff Medication Pass</title>
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <title>MedPass | Clinic demo</title>
+  <link rel="stylesheet" href="./workflow.css">
   <style>
     :root {
       --paper: #FFFFFF;
@@ -669,6 +669,42 @@
     }
   </style>
   <script src="./calmaIcons.js?v=2"></script>
+  <style>
+    .demo-bar { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 18px; background:#173e39; color:white; font:600 12px/1.4 system-ui; }
+    .demo-bar span { text-align:center; font-weight:450; }
+    .demo-bar a, .demo-bar button { white-space:nowrap; cursor:pointer; padding:5px 0; }
+    .demo-bar button { border:1px solid #ffffff80; padding:5px 11px; border-radius:18px; }
+    .demo-bar a:hover, .demo-bar button:hover { text-decoration:underline; }
+    @media (max-width:640px) {
+      .demo-bar { padding:6px 10px; font-size:11px; }
+      header.sticky { flex-wrap:wrap; gap:6px; padding:9px 10px; }
+      header.sticky > div:last-child { flex-wrap:wrap; }
+      #mp-footer { flex-wrap:wrap; }
+      #mp-footer > div:first-child { display:none; }
+    }
+    [id$="-modal"].fixed { overflow-y:auto; }
+    [id$="-modal"].fixed > div:first-child { margin-block:auto; }
+    @media (prefers-reduced-motion:reduce){ * { animation:none!important; transition:none!important; } }
+  </style>
+  <style>
+    .band-options,.audit-tools { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    .band-options button,.audit-tools > * { min-height:42px; border-radius:12px; font-size:13px; padding:9px 14px; }
+    .band-options button { background:#fff; border:1px solid #181818; font-weight:650; }
+    .band-options button:hover,.band-options button:focus-visible { color:white; background:#173e39; }
+    #band-error:not(:empty) { padding:10px 12px; margin-top:10px; color:#8e2325; background:white; border-left:4px solid #c62828; font-size:13px; font-weight:600; }
+    .audit-tools { margin:0 0 16px; }
+    .audit-tools > * { border:1px solid #dedbd3; background:#fff; color:#181818; }
+    .audit-tools input { min-width:140px; flex:1; }
+    .audit-tools button { background:#173e39; color:white; }
+    #audit-log-list { overflow-wrap:anywhere; }
+    @media print {
+      body.print-log * { visibility:hidden; }
+      body.print-log #audit-sheet,body.print-log #audit-sheet * { visibility:visible; }
+      body.print-log #audit-sheet { position:absolute; inset:0 auto auto 0; width:100%; border:none; box-shadow:none; }
+      body.print-log .audit-tools { display:none; }
+      #audit-log-list > div { break-inside:avoid; }
+    }
+  </style>
 </head>
 <body class="min-h-screen bg-white text-[#181818]">
 
@@ -680,7 +716,7 @@
         <div id="welcome-hero-nav" class="pointer-events-auto bg-white border-[1.5px] border-[#181818] rounded-full px-4 sm:px-5 py-2 flex items-center gap-4 sm:gap-6 shadow-sm">
           <span class="font-editorial font-bold text-base tracking-tight flex items-center gap-2">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14" stroke-linecap="round"/><rect x="3" y="3" width="18" height="18" rx="5"/></svg>
-            calma eMAR
+            MedPass eMAR
           </span>
           <span class="hidden sm:inline text-xs text-[#6E6C66]">5-Rights Med Pass</span>
           <span class="hidden sm:inline text-xs text-[#6E6C66]">Allergy Guardrails</span>
@@ -696,10 +732,10 @@
             Behavioral Health · Staff Med Pass
           </div>
           <h1 class="font-editorial font-bold text-3xl sm:text-[38px] leading-[1.12] text-[#181818] mb-3">
-            Mistake-proof med passes, with your whole care team in the room.
+            Walk through a shift with your care team.
           </h1>
           <p class="text-sm text-[#6E6C66] max-w-[430px] mx-auto mb-7">
-            Right resident. Right medication. Right dose, route, and time. calma locks out double-doses, catches vital-sign holds, verifies allergies, and logs every handoff automatically.
+            Right resident. Right medication. Right dose, route, and time. MedPass locks out double-doses, catches vital-sign holds, verifies allergies, and logs every handoff automatically.
           </p>
           <div class="flex flex-wrap items-center justify-center gap-3 mb-5">
             <button onclick="closeWelcome(); openSafetyRulesModal();" class="btn-outline text-sm px-5 py-2.5">
@@ -768,7 +804,7 @@
       <div class="flex-1 flex flex-col min-w-0 p-3 overflow-y-auto">
         <div class="flex items-center justify-between px-1.5 pb-3">
           <button onclick="switchView('overview')" class="flex items-center gap-1.5 text-left min-w-0">
-            <span class="font-editorial font-bold text-[17px] text-[#181818] truncate">calma</span>
+            <span class="font-editorial font-bold text-[17px] text-[#181818] truncate">MedPass</span>
             <span class="text-[11px] font-semibold px-1.5 py-0.5 rounded-md bg-[#EAE8E1] text-[#3E3D3A]">Staff eMAR</span>
           </button>
           <button onclick="openAddOrderModal()" title="New medication order" class="w-7 h-7 rounded-lg hover:bg-black/5 flex items-center justify-center text-[#55534D]">
@@ -854,6 +890,11 @@
     <div class="flex-1 flex flex-col min-w-0">
 
       <!-- Sticky Top Bar -->
+      <div class="demo-bar">
+        <a href="./index.html">← MedPass</a>
+        <span>Demo · Fictional data only · No live orders or messages</span>
+        <button type="button" onclick="location.reload()">Restart demo</button>
+      </div>
       <header class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-[#EFECE6] px-4 sm:px-8 py-3 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
           <button onclick="toggleMobileSidebar(true)" class="lg:hidden shrink-0 w-9 h-9 rounded-xl border border-[#E5E3DC] flex items-center justify-center hover:bg-[#FAF9F6]">
@@ -864,18 +905,13 @@
             <span class="hidden xl:inline text-xs text-[#96938B] shrink-0">·</span>
             <span class="hidden xl:inline-flex items-center gap-1.5 text-xs px-2.5 py-0.5 rounded-full bg-[#E4F5EC] text-[#1E7A50] font-medium whitespace-nowrap shrink-0">
               <span class="w-1.5 h-1.5 rounded-full bg-[#1E7A50] shrink-0"></span>
-              5-Rights Safety Lock Active
+              Simulated medication pass
             </span>
           </div>
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
-          <a href="./" class="hidden md:inline-flex text-xs px-3 py-1.5 rounded-full border border-[#E2DFD7] hover:border-[#181818] text-[#3E3D3A] transition whitespace-nowrap">
-            ← Home
-          </a>
-          <button onclick="openWelcome()" class="hidden md:inline-flex text-xs px-3 py-1.5 rounded-full border border-[#E2DFD7] hover:border-[#181818] text-[#3E3D3A] transition whitespace-nowrap">
-            Welcome Screen
-          </button>
+          
           <button onclick="openSafetyRulesModal()" class="text-xs px-3 py-1.5 rounded-full border border-[#E2DFD7] hover:border-[#181818] text-[#3E3D3A] transition whitespace-nowrap">
             5-Rights Rules
           </button>
@@ -892,7 +928,7 @@
         <!-- Hilos Greeting + Perched Human Clinician Illustration -->
         <div class="relative flex items-end justify-between gap-4 mb-5 pt-1">
           <div class="min-w-0">
-            <div class="text-xs uppercase tracking-[0.09em] text-[#6E6C66] font-medium mb-1">FRIDAY, DECEMBER 11 · OAKWOOD BEHAVIORAL HEALTH · WING B</div>
+            <div class="text-xs uppercase tracking-[0.09em] text-[#6E6C66] font-medium mb-1">SAMPLE DAY · OAKWOOD BEHAVIORAL HEALTH · WING B</div>
             <h1 class="font-editorial font-bold text-3xl sm:text-[40px] leading-[1.08] text-[#181818]">
               12:00 PM Med Pass Round
             </h1>
@@ -921,11 +957,11 @@
           <button onclick="switchView('audit')" class="pastel-stat facet-blue text-left rounded-[18px] p-4 sm:p-5 bg-[#B4D2F7] flex flex-col justify-between">
             <div class="flex items-center justify-between gap-2 mb-3 w-full">
               <i data-cicon="shield" data-csize="22"></i>
-              <span class="text-[11px] font-bold tracking-[0.08em] uppercase text-[#181818]/75 text-right">Pass Accuracy</span>
+              <span class="text-[11px] font-bold tracking-[0.08em] uppercase text-[#181818]/75 text-right">Round progress</span>
             </div>
             <div>
-              <div id="stat-accuracy" class="font-mono-num text-3xl font-bold text-[#181818] leading-none mb-1.5">100%</div>
-              <div id="stat-accuracy-sub" class="text-xs text-[#181818]/80 leading-snug">Zero errors · All 5 Rights verified</div>
+              <div id="stat-accuracy" class="font-mono-num text-3xl font-bold text-[#181818] leading-none mb-1.5">—</div>
+              <div id="stat-accuracy-sub" class="text-xs text-[#181818]/80 leading-snug">Noon orders documented</div>
             </div>
           </button>
 
@@ -1005,7 +1041,7 @@
                 </div>
 
                 <div class="text-center pt-3 border-t border-[#F0EEE8]">
-                  <div class="text-sm font-semibold text-[#181818] mb-2">Shift safety checkpoints</div>
+                  <div class="text-sm font-semibold text-[#181818] mb-2">Noon round progress</div>
                   <div id="tracker-dots" class="flex items-center justify-center gap-2 mb-2.5"></div>
                   <p id="tracker-caption" class="text-xs text-[#6E6C66] max-w-[250px] mx-auto leading-relaxed"></p>
                 </div>
@@ -1016,8 +1052,8 @@
             <div class="lg:col-span-8 hilos-card shadow-[0_8px_28px_-14px_rgba(24,24,24,0.14)] p-5 sm:p-6 flex flex-col">
               <div class="flex flex-wrap items-start justify-between gap-2 mb-5">
                 <div>
-                  <h3 class="font-editorial font-bold text-lg text-[#181818]">Wing B med-pass safety metrics</h3>
-                  <p class="text-xs text-[#6E6C66] mt-0.5">Live guardrails tracked across every resident pass so nothing slips between shifts.</p>
+                  <h3 class="font-editorial font-bold text-lg text-[#181818]">Wing B noon round</h3>
+                  <p class="text-xs text-[#6E6C66] mt-0.5">See how each entry changes the sample shift log.</p>
                 </div>
                 <span id="qualified-summary-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#E4F5EC] text-[#1E7A50]"></span>
               </div>
@@ -1191,12 +1227,20 @@
         </div>
 
         <!-- Audit Log -->
-        <div class="hilos-card p-5">
+        <div id="audit-sheet" class="hilos-card p-5">
           <div class="flex items-center justify-between gap-2 mb-4">
-            <h2 class="font-editorial font-bold text-lg text-[#181818]">Live MAR Administration Log</h2>
+            <h2 class="font-editorial font-bold text-lg text-[#181818]">Shift log · Demo</h2>
             <span id="audit-total-pill" class="font-mono-num text-xs px-2.5 py-1 rounded-full bg-[#F6F5F1] text-[#55534D] whitespace-nowrap shrink-0">3 entries</span>
           </div>
-          <div id="audit-log-list" class="space-y-2.5"></div>
+          <div class="audit-tools">
+            <input type="search" id="audit-search" aria-label="Search shift log" placeholder="Resident, medication or staff" oninput="renderAuditView()">
+            <select id="audit-action" aria-label="Filter by outcome" onchange="renderAuditView()">
+              <option value="">All outcomes</option>
+              <option>GIVEN</option><option>HELD</option><option>DECLINED</option><option>BLOCKED</option>
+            </select>
+            <button type="button" onclick="printShiftLog()">Print filtered log</button>
+          </div>
+          <div id="audit-log-list"  class="space-y-2.5"></div>
         </div>
       </main>
 
@@ -2294,16 +2338,10 @@
       const controlledDone = allNoonMeds.filter(m => m.controlled && m.status !== 'due').length;
       const controlledTotal = allNoonMeds.filter(m => m.controlled).length;
 
-      const checkpoints = [
-        true, // ID verified 100%
-        true, // Zero LASA swaps
-        true, // Allergy guardrails active
-        doneResidents.length === noonResidents.length, // All residents completed
-        controlledPending === 0, // Controlled count witnessed
-        true // Audit trail synced
-      ];
-      const passedCount = checkpoints.filter(Boolean).length;
-      const onTimePct = Math.min(100, 94 + Math.round((completedMeds.length / Math.max(1, allNoonMeds.length)) * 6));
+      const checkpoints = noonResidents.map(r => getResidentRoundStatus(r) === 'done');
+      const given = completedMeds.filter(m => m.status === 'given').length;
+      const held = completedMeds.filter(m => m.status === 'held').length;
+      const declined = completedMeds.filter(m => m.status === 'declined').length;
 
       return {
         noonTotal: noonResidents.length,
@@ -2315,14 +2353,20 @@
         controlledDone,
         controlledTotal,
         checkpoints,
-        passedCount,
-        onTimePct,
+        given, held, declined,
         completedMedsCount: completedMeds.length,
         totalMedsCount: allNoonMeds.length
       };
     }
 
     // ===================== RENDERING =====================
+    // User-entered values are interpolated in HTML, including SVG labels.
+    function demoText(value) {
+      const span = document.createElement('span');
+      span.textContent = value;
+      return span.innerHTML.replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+    }
+
     function renderAll() {
       const m = computeShiftMetrics();
       const staff = STAFF[state.activeStaff];
@@ -2356,17 +2400,17 @@
       document.getElementById('hero-doctor-img').src = staff.img;
       document.getElementById('hero-doctor-img').alt = `${staff.name} on duty`;
       document.getElementById('hero-status-text').textContent = m.dueCount === 0
-        ? '12:00 PM Med Pass 100% complete! Zero errors — ready for shift handoff.'
+        ? 'Noon round documented. Review the shift log before handoff.'
         : `${m.dueCount} resident${m.dueCount === 1 ? '' : 's'} due now — every pass requires ID & allergy confirmation before meds unlock.`;
 
       // 4 Hilos Pastel Stat Cards
       document.getElementById('stat-due').textContent = m.dueCount;
       document.getElementById('stat-due-sub').textContent = m.dueCount === 0 ? 'All 12:00 PM passes finished!' : `${m.totalMedsCount - m.completedMedsCount} doses remaining · Window 11:30–12:30`;
-      document.getElementById('stat-accuracy').textContent = '100%';
-      document.getElementById('stat-accuracy-sub').textContent = `Zero errors · ${m.completedMedsCount}/${m.totalMedsCount} doses verified`;
+      document.getElementById('stat-accuracy').textContent = Math.round(100 * m.completedMedsCount / Math.max(1, m.totalMedsCount)) + '%';
+      document.getElementById('stat-accuracy-sub').textContent = `${m.completedMedsCount}/${m.totalMedsCount} orders documented`;
       document.getElementById('stat-alerts').textContent = m.highAlertCount;
       document.getElementById('stat-witness').textContent = m.controlledPending;
-      document.getElementById('stat-witness-sub').textContent = m.controlledPending === 0 ? 'All controlled counts reconciled ✓' : 'Controlled Rx requires 2nd staff PIN';
+      document.getElementById('stat-witness-sub').textContent = m.controlledPending === 0 ? 'No pending controlled orders' : 'Controlled Rx requires 2nd staff PIN';
 
       // Home Priority Queue
       document.getElementById('queue-badge').textContent = m.dueCount === 0 ? 'All Done ✓' : `${m.dueCount} due`;
@@ -2418,64 +2462,30 @@
       }).join('');
 
       document.getElementById('tracker-dots').innerHTML = m.checkpoints.map(ok => `
-        <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold ${ok ? 'bg-[#1E7A50] text-white' : 'bg-[#EAE8E1] text-[#A29F97]'}">✓</span>
+        <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold ${ok ? 'bg-[#1E7A50] text-white' : 'bg-[#EAE8E1] text-[#A29F97]'}">${ok ? '✓' : '·'}</span>
       `).join('');
 
-      document.getElementById('tracker-caption').innerHTML = m.passedCount === 6
-        ? `<strong class="text-[#1E7A50]">6/6 safety checkpoints cleared!</strong> 12:00 PM pass ready for sign-off.`
-        : `Complete <strong class="text-[#181818]">${6 - m.passedCount} remaining checkpoint${6 - m.passedCount === 1 ? '' : 's'}</strong> to close the 12:00 PM Med Pass.`;
+      document.getElementById('tracker-caption').textContent = m.dueCount
+        ? `${m.dueCount} resident${m.dueCount === 1 ? '' : 's'} remaining in this round.`
+        : 'All noon orders documented. Review the audit log.';
+      document.getElementById('qualified-summary-badge').textContent = `${m.doneCount} of ${m.noonTotal} complete`;
 
-      document.getElementById('qualified-summary-badge').textContent = `${m.passedCount} of 6 cleared`;
-      document.getElementById('qualified-summary-badge').className = m.passedCount === 6
-        ? 'text-xs font-semibold px-3 py-1 rounded-full bg-[#1E7A50] text-white'
-        : 'text-xs font-semibold px-2.5 py-1 rounded-full bg-[#E4F5EC] text-[#1E7A50]';
-
-      document.getElementById('metrics-grid').innerHTML = `
-        <div class="hilos-card hilos-card-hover p-4 flex flex-col justify-between bg-[#FCFBF9]">
-          <div>
-            <div class="text-xs font-semibold mb-1.5">Med-pass accuracy</div>
-            <div class="font-mono-num text-2xl font-bold mb-3">10.0</div>
-            <div class="flex items-center gap-2 mb-2.5">
-              <span class="font-mono-num text-[11px] text-[#6E6C66]">0</span>
-              <div class="metric-track flex-1"><div class="metric-fill qualified" style="width:100%"></div><div class="metric-threshold" style="left:98%"></div></div>
-              <span class="font-mono-num text-[11px] text-[#6E6C66]">10</span>
-            </div>
-            <div class="text-[11px] text-[#6E6C66] flex items-center gap-1.5"><span class="inline-block w-0.5 h-3 bg-[#1E7A50] rounded"></span>Zero-error standard: 10.0</div>
-          </div>
-          <div class="flex justify-end mt-3"><button onclick="switchView('audit')" class="metric-arrow-btn w-8 h-8 rounded-lg border border-[#E2DFD7] bg-white text-xs">→</button></div>
-        </div>
-
-        <div class="hilos-card hilos-card-hover p-4 flex flex-col justify-between bg-[#FCFBF9]">
-          <div>
-            <div class="text-xs font-semibold mb-1.5">On-time window</div>
-            <div class="font-mono-num text-2xl font-bold mb-3">${m.onTimePct}%</div>
-            <div class="flex items-center gap-2 mb-2.5">
-              <span class="font-mono-num text-[11px] text-[#6E6C66]">0</span>
-              <div class="metric-track flex-1"><div class="metric-fill qualified" style="width:${m.onTimePct}%"></div><div class="metric-threshold" style="left:90%"></div></div>
-              <span class="font-mono-num text-[11px] text-[#6E6C66]">100</span>
-            </div>
-            <div class="text-[11px] text-[#6E6C66] flex items-center gap-1.5"><span class="inline-block w-0.5 h-3 bg-[#1E7A50] rounded"></span>Target: 90% within ±30 min</div>
-          </div>
-          <div class="flex justify-end mt-3"><button onclick="switchView('medpass')" class="metric-arrow-btn w-8 h-8 rounded-lg border border-[#E2DFD7] bg-white text-xs">→</button></div>
-        </div>
-
-        <div class="hilos-card hilos-card-hover p-4 flex flex-col justify-between bg-[#FCFBF9]">
-          <div>
-            <div class="text-xs font-semibold mb-1.5">5-Rights ID checks</div>
-            <div class="font-mono-num text-2xl font-bold mb-3">100%</div>
-            <div class="flex items-center gap-2 mb-2.5">
-              <span class="font-mono-num text-[11px] text-[#6E6C66]">0</span>
-              <div class="metric-track flex-1"><div class="metric-fill qualified" style="width:100%"></div><div class="metric-threshold" style="left:100%"></div></div>
-              <span class="font-mono-num text-[11px] text-[#6E6C66]">100</span>
-            </div>
-            <div class="text-[11px] text-[#6E6C66] flex items-center gap-1.5"><span class="inline-block w-0.5 h-3 bg-[#1E7A50] rounded"></span>Mandatory lock enforced</div>
-          </div>
-          <div class="flex justify-end mt-3"><button onclick="openSafetyRulesModal()" class="metric-arrow-btn w-8 h-8 rounded-lg border border-[#E2DFD7] bg-white text-xs">→</button></div>
-        </div>
-
+      const outcomes = [
+        ['Given', m.given, 'Recorded as administered'],
+        ['Held', m.held, 'Paused for review'],
+        ['Declined', m.declined, 'Resident declined']
+      ];
+      document.getElementById('metrics-grid').innerHTML = outcomes.map(([label, count, detail]) => `
+        <button onclick="switchView('audit')" class="text-left hilos-card hilos-card-hover p-4 flex flex-col justify-between bg-[#FCFBF9]">
+          <span class="text-xs font-semibold mb-1.5">${label}</span>
+          <span class="font-mono-num text-2xl font-bold mb-3">${count}</span>
+          <span class="metric-track w-full mb-2.5"><span class="metric-fill qualified" style="display:block;width:${100 * count / Math.max(1, m.totalMedsCount)}%"></span></span>
+          <span class="text-[11px] text-[#6E6C66]">${detail} →</span>
+        </button>
+      `).join('') + `
         <button onclick="startNextDuePass()" class="text-left hilos-card hilos-card-hover p-4 bg-white flex flex-col justify-between">
           <div class="flex items-center justify-between gap-2 w-full">
-            <span class="text-xs font-semibold">Residents passed</span>
+            <span class="text-xs font-semibold">Residents documented</span>
             <span class="font-mono-num text-xs font-bold ${m.dueCount === 0 ? 'text-[#1E7A50]' : 'text-[#181818]'}">${m.doneCount}/${m.noonTotal}</span>
           </div>
           <div class="mt-2.5 flex items-center justify-between">
@@ -2564,7 +2574,7 @@
               ${hasVitalHold ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#FFF4DF] text-[#A65D00]">BP/HR Hold</span>` : ''}
               ${hasControlled ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#EED97E] text-[#181818]">C-IV Witness</span>` : ''}
             </div>
-            <button onclick="openMedPass('${res.id}')" class="${isDone ? 'btn-outline' : 'btn-ink'} text-xs px-4 py-1.5">
+            <button onclick="openMedPass('${res.id}', '${round}')" class="${isDone ? 'btn-outline' : 'btn-ink'} text-xs px-4 py-1.5">
               ${isDone ? 'Review MAR' : 'Verify & Give Meds →'}
             </button>
           </div>
@@ -2747,6 +2757,11 @@
       `).join('');
     }
 
+    function printShiftLog() {
+      document.body.classList.add('print-log');
+      try { window.print(); } finally { document.body.classList.remove('print-log'); }
+    }
+
     function renderAuditView() {
       document.getElementById('controlled-table-body').innerHTML = state.controlledVault.map(v => `
         <tr>
@@ -2759,8 +2774,14 @@
         </tr>
       `).join('');
 
-      document.getElementById('audit-total-pill').textContent = `${state.auditLog.length} entries`;
-      document.getElementById('audit-log-list').innerHTML = state.auditLog.map(entry => {
+      const action = document.getElementById('audit-action').value;
+      const term = document.getElementById('audit-search').value.trim().toLowerCase();
+      const rows = state.auditLog.filter(entry =>
+        (!action || entry.action === action) &&
+        [entry.resident, entry.med, entry.staff, entry.detail].some(value => String(value).toLowerCase().includes(term))
+      );
+      document.getElementById('audit-total-pill').textContent = `${rows.length} of ${state.auditLog.length} entries`;
+      document.getElementById('audit-log-list').innerHTML = rows.map(entry => {
         const pillStyle = entry.action === 'GIVEN'
           ? 'bg-[#E4F5EC] text-[#1E7A50]'
           : (entry.action === 'DECLINED' ? 'bg-[#F0A990]/50 text-[#8A3214]' : (entry.action === 'HELD' ? 'bg-[#FDECEC] text-[#C62828]' : 'bg-[#B4D2F7] text-[#181818]'));
@@ -2778,7 +2799,7 @@
             <span class="font-mono-num text-xs text-[#6E6C66] whitespace-nowrap shrink-0">${entry.time}</span>
           </div>
         `;
-      }).join('');
+      }).join('') || '<p role="status">No entries match. Clear the search or choose another outcome.</p>';
     }
 
     function renderChatView() {
@@ -2838,12 +2859,13 @@
     }
 
     // ===================== MISTAKE-PROOF 5-RIGHTS MED PASS MODAL LOGIC =====================
-    function openMedPass(residentId) {
+    function openMedPass(residentId, round = '12:00 PM') {
+      state.passRound = round;
+      document.getElementById('mp-body').scrollTop = 0;
       state.activeModalResidentId = residentId;
       const res = state.residents.find(r => r.id === residentId);
-      const meds = getRoundMeds(res, '12:00 PM');
-      // If already completely passed, allow viewing unlocked; otherwise LOCK until ID is verified!
-      state.idVerifiedInModal = meds.every(m => m.status !== 'due');
+      const meds = getRoundMeds(res, state.passRound);
+      state.idVerifiedInModal = false;
       renderMedPassModal();
       document.getElementById('medpass-modal').classList.remove('hidden');
     }
@@ -2851,7 +2873,7 @@
     function renderMedPassModal() {
       const res = state.residents.find(r => r.id === state.activeModalResidentId);
       if (!res) return;
-      const meds = getRoundMeds(res, '12:00 PM');
+      const meds = getRoundMeds(res, state.passRound);
       const allDone = meds.every(m => m.status !== 'due');
 
       // 1. Header: WHO
@@ -2863,7 +2885,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
               <h2 class="font-editorial font-bold text-2xl text-[#181818] leading-tight">${res.name}</h2>
-              <span class="font-mono-num text-xs font-bold px-2.5 py-0.5 rounded-lg bg-[#181818] text-white">${res.room}</span>
+              <span class="font-mono-num text-xs font-bold px-2.5 py-0.5 rounded-lg bg-[#181818] text-white">${res.room}</span><span class="text-xs font-bold text-[#1E7A50]">DEMO</span>
             </div>
             <div class="font-mono-num text-xs text-[#3E3D3A] mt-1">
               DOB: <strong>${res.dob}</strong> (Age ${res.age}) · Wristband: <strong>#${res.band}</strong> · ${res.prescriber}
@@ -2885,6 +2907,8 @@
 
       // 3. Body: Step 1 (ID Verification Lock) + Step 2 (Meds)
       const verified = state.idVerifiedInModal;
+      const alternate = state.residents.find(r => r.band !== res.band);
+      const bands = [res.band, alternate?.band].filter(Boolean).sort();
       const bodyHtml = `
         <!-- STEP 1: MANDATORY RESIDENT IDENTITY LOCK -->
         <div class="rounded-2xl p-4 border-2 ${verified ? 'border-[#1E7A50] bg-[#E4F5EC]/60' : 'border-[#181818] bg-[#FBF8EA]'}">
@@ -2894,16 +2918,19 @@
                 ${verified ? '✓' : '1'}
               </div>
               <div>
-                <div class="font-bold text-sm text-[#181818]">Step 1 · Confirm Right Resident (Required before meds unlock)</div>
+                <div class="font-bold text-sm text-[#181818]">${allDone ? 'Round documented' : 'Step 1 · Match the sample wristband'}</div>
                 <div class="text-xs text-[#3E3D3A] mt-0.5">
                   Ask resident to state full name &amp; DOB (<strong class="font-mono-num">${res.dob}</strong>) and match Wristband <strong class="font-mono-num">#${res.band}</strong>.
                 </div>
               </div>
             </div>
-            ${verified
-              ? `<span class="text-xs font-bold px-3 py-1.5 rounded-full bg-[#1E7A50] text-white">${calmaIcon("check", 14, "mr-1")}Resident ID Verified</span>`
-              : `<button onclick="verifyResidentId()" id="verify-id-btn" class="btn-ink text-xs px-4 py-2.5 shrink-0">${calmaIcon("unlock", 14, "mr-1")}Confirm ID &amp; Band #${res.band}</button>`}
+            ${allDone ? '<strong>Read only</strong>' : verified
+              ? `<span class="text-xs font-bold px-3 py-1.5 rounded-full bg-[#1E7A50] text-white">Sample band matched</span>`
+              : `<div class="band-options" role="group" aria-label="Simulate a wristband scan">
+                  ${bands.map(band => `<button type="button" data-band="${band}" onclick="verifyResidentId(this.dataset.band)">Scan #${band}</button>`).join('')}
+                </div>`}
           </div>
+          <div id="band-error" role="alert"></div>
           ${res.specialNote ? `<div class="mt-2.5 pt-2.5 border-t border-black/10 text-xs text-[#3E3D3A]"><strong>Care Note:</strong> ${res.specialNote}</div>` : ''}
         </div>
 
@@ -2912,9 +2939,9 @@
           <div class="flex items-center justify-between mb-3">
             <div class="flex items-center gap-2">
               <span class="w-6 h-6 rounded-full bg-[#181818] text-white font-mono-num text-xs font-bold flex items-center justify-center">2</span>
-              <h3 class="font-bold text-sm text-[#181818]">Step 2 · 12:00 PM Medications (${meds.length} due)</h3>
+              <h3 class="font-bold text-sm text-[#181818]">Step 2 · ${state.passRound} Medications (${meds.filter(m => m.status === 'due').length} due)</h3>
             </div>
-            ${!verified ? `<span class="text-xs font-semibold text-[#A65D00] bg-[#FFF4DF] px-2.5 py-1 rounded-full">${calmaIcon("lock", 14, "mr-1")}Locked — Verify Step 1 above first</span>` : `<span class="text-xs font-semibold text-[#1E7A50] bg-[#E4F5EC] px-2.5 py-1 rounded-full">${calmaIcon("unlock", 14, "mr-1")}Unlocked — Ready to administer</span>`}
+            ${allDone ? '' : !verified ? `<span class="text-xs font-semibold text-[#A65D00] bg-[#FFF4DF] px-2.5 py-1 rounded-full">${calmaIcon("lock", 14, "mr-1")}Locked — Verify Step 1 above first</span>` : `<span class="text-xs font-semibold text-[#1E7A50] bg-[#E4F5EC] px-2.5 py-1 rounded-full">${calmaIcon("unlock", 14, "mr-1")}Identity matched</span>`}
           </div>
 
           <div class="space-y-4">
@@ -2925,16 +2952,16 @@
       document.getElementById('mp-body').innerHTML = bodyHtml;
 
       // 4. Footer
-      const nextDue = state.residents.find(r => r.id !== res.id && getResidentRoundStatus(r, '12:00 PM') === 'due');
+      const nextDue = state.residents.find(r => r.id !== res.id && getResidentRoundStatus(r, state.passRound) === 'due');
       document.getElementById('mp-footer').innerHTML = `
         <div class="text-xs text-[#6E6C66]">
-          Administering Staff: <strong class="text-[#181818]">${STAFF[state.activeStaff].name}</strong> · 5-Rights Audit Active
+          Administering Staff: <strong class="text-[#181818]">${STAFF[state.activeStaff].name}</strong> · Demo · Simulated record
         </div>
         <div class="flex items-center gap-2">
           <button onclick="closeModal('medpass-modal')" class="btn-outline text-xs px-4 py-2">Close</button>
           ${allDone && nextDue
-            ? `<button onclick="openMedPass('${nextDue.id}')" class="btn-ink text-xs px-5 py-2">Next Due Resident (${nextDue.name.split(' ')[0]}) →</button>`
-            : (allDone ? `<button onclick="closeModal('medpass-modal'); showToast('All 12:00 PM residents passed! ✓');" class="btn-safe text-xs px-5 py-2">${calmaIcon("check", 14, "mr-1")}Finish 12:00 PM Round</button>` : '')}
+            ? `<button onclick="openMedPass('${nextDue.id}', '${state.passRound}')" class="btn-ink text-xs px-5 py-2">Next Due Resident (${nextDue.name.split(' ')[0]}) →</button>`
+            : (allDone ? `<button onclick="closeModal('medpass-modal'); showToast('Round complete ✓');" class="btn-safe text-xs px-5 py-2">${calmaIcon("check", 14, "mr-1")}Finish ${state.passRound} Round</button>` : '')}
         </div>
       `;
     }
@@ -2952,7 +2979,7 @@
           <div class="mt-3 rounded-xl bg-[#FFF4DF] border border-[#F0D194] p-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span class="text-xs font-bold text-[#8A4D00]">${calmaIcon("vitals", 15, "mr-1")}Mandatory Pre-Dose Vitals · Hold if BP &lt; ${med.vitalRule.minSys} or HR &lt; ${med.vitalRule.minHr}</span>
-              <button type="button" onclick="fillTestLowVitals('${med.id}')" class="text-[11px] underline font-semibold text-[#C62828] hover:text-black">Test Low BP Hold (88/54)</button>
+              <button type="button" onclick="fillTestLowVitals('${med.id}')" ${!verified ? 'disabled' : ''} class="text-[11px] underline font-semibold text-[#C62828] hover:text-black">Test Low BP Hold (88/54)</button>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 items-end">
               <div>
@@ -3072,7 +3099,20 @@
       `;
     }
 
-    function verifyResidentId() {
+    function verifyResidentId(band) {
+      const res = state.residents.find(r => r.id === state.activeModalResidentId);
+      if (!res || state.idVerifiedInModal || getResidentRoundStatus(res, state.passRound) !== 'due') return;
+      if (band !== res.band) {
+        document.getElementById('band-error').textContent =
+          'Wristband mismatch. Medications remain locked. Check the resident and try again.';
+        state.auditLog.unshift({
+          time: new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}),
+          resident: `${res.name} (${res.room})`, med: state.passRound, action:'BLOCKED',
+          staff: STAFF[state.activeStaff].name, detail:'Sample wristband mismatch. No dose recorded.'
+        });
+        renderAuditView();
+        return;
+      }
       state.idVerifiedInModal = true;
       renderMedPassModal();
       showToast('Resident ID & Wristband verified — Meds unlocked ✓');
@@ -3099,7 +3139,7 @@
       const banner = document.getElementById(`vital-banner-${medId}`);
       const btn = document.getElementById(`give-btn-${medId}`);
 
-      if (!sys || !hr) {
+      if (!state.idVerifiedInModal || !Number.isFinite(sys) || !Number.isFinite(hr) || sys <= 0 || hr <= 0) {
         banner.classList.add('hidden');
         btn.disabled = true;
         return;
@@ -3107,11 +3147,11 @@
 
       if (sys < med.vitalRule.minSys || hr < med.vitalRule.minHr) {
         banner.className = 'mt-2.5 rounded-lg p-3 text-xs font-bold bg-[#C62828] text-white flex flex-wrap items-center justify-between gap-2';
-        banner.innerHTML = `<span>${calmaIcon("stop", 16, "mr-1.5")}HARD STOP: Vitals too low (BP ${sys}, HR ${hr}). DO NOT GIVE ${med.name}!</span><button type="button" onclick="autoLogVitalHold('${resId}','${medId}',${sys},${hr})" class="bg-white text-[#C62828] px-3 py-1 rounded-full text-xs font-bold">Hold &amp; Alert Dr. Milo →</button>`;
+        banner.innerHTML = `<span>${calmaIcon("stop", 16, "mr-1.5")}HARD STOP: Vitals too low (BP ${sys}, HR ${hr}). DO NOT GIVE ${med.name}!</span><button type="button" onclick="autoLogVitalHold('${resId}','${medId}',${sys},${hr})" class="bg-white text-[#C62828] px-3 py-1 rounded-full text-xs font-bold">Log hold &amp; simulate alert →</button>`;
         btn.disabled = true;
       } else {
         banner.className = 'mt-2.5 rounded-lg p-2.5 text-xs font-bold bg-[#E4F5EC] text-[#1E7A50]';
-        banner.innerHTML = `${calmaIcon("check", 15, "mr-1")}Vitals safe (Systolic ${sys} mmHg, HR ${hr} bpm) — Safe to administer ${med.name}.`;
+        banner.innerHTML = `${calmaIcon("check", 15, "mr-1")}Demo threshold check passed (Systolic ${sys} mmHg, HR ${hr} bpm).`;
         btn.disabled = false;
       }
     }
@@ -3119,6 +3159,7 @@
     function autoLogVitalHold(resId, medId, sys, hr) {
       const res = state.residents.find(r => r.id === resId);
       const med = res.meds.find(m => m.id === medId);
+      if (!state.idVerifiedInModal || resId !== state.activeModalResidentId || med.round !== state.passRound || med.status !== 'due') return;
       const now = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
       med.status = 'held';
       med.holdReason = `Auto Vital-Sign Hold (BP ${sys}, HR ${hr} below safety limit)`;
@@ -3138,12 +3179,12 @@
       state.chats['prescriber-alerts'].push({
         from: 'milo',
         time: now,
-        text: `Great catch holding ${med.name} for ${res.name}. Keep them seated with fluids and recheck BP in 30 minutes — I'll review the afternoon dose.`
+        text: `Great catch holding ${med.name} for ${res.name}. The sample hold is now visible in the audit log.`
       });
       renderMedPassModal();
   
     renderAll();
-      showToast(`Vital hold logged & Dr. Milo alerted ✓`);
+      showToast(`Hold logged · simulated alert ✓`);
     }
 
     function evaluateControlledGuardrail(medId) {
@@ -3155,7 +3196,15 @@
     function administerMed(resId, medId) {
       const res = state.residents.find(r => r.id === resId);
       const med = res.meds.find(m => m.id === medId);
-      if (!state.idVerifiedInModal || med.status !== 'due') return;
+      if (!state.idVerifiedInModal || resId !== state.activeModalResidentId || med.round !== state.passRound || med.status !== 'due') return;
+      if (med.vitalRule) {
+        evaluateVitalGuardrail(resId, medId);
+        if (document.getElementById(`give-btn-${medId}`).disabled) return;
+      }
+      if (med.controlled) {
+        evaluateControlledGuardrail(medId);
+        if (document.getElementById(`give-btn-${medId}`).disabled) return;
+      }
 
       const now = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
       const staffName = STAFF[state.activeStaff].name;
@@ -3202,7 +3251,8 @@
       const res = state.residents.find(r => r.id === resId);
       const med = res.meds.find(m => m.id === medId);
       state.holdTarget = { resId, medId };
-      state.selectedHoldReason = 'Client declined — felt nauseous / side effect';
+      document.querySelector('#hold-reason-buttons .hold-reason-btn').click();
+      document.getElementById('hold-reoffer').checked = true;
       document.getElementById('hold-modal-sub').textContent = `${res.name} (${res.room}) · ${med.name} ${med.dose}`;
       document.getElementById('hold-note').value = '';
       document.getElementById('hold-modal').classList.remove('hidden');
@@ -3211,6 +3261,7 @@
     function selectHoldReason(btn, reason, kind) {
       state.selectedHoldReason = reason;
       state.selectedHoldKind = kind || 'declined';
+      document.getElementById('hold-reoffer').disabled = kind === 'held';
       document.querySelectorAll('.hold-reason-btn').forEach(b => {
         b.className = 'hold-reason-btn text-xs p-2.5 rounded-xl border border-[#E2DFD7] hover:border-[#181818] text-left';
       });
@@ -3222,7 +3273,8 @@
       const { resId, medId } = state.holdTarget;
       const res = state.residents.find(r => r.id === resId);
       const med = res.meds.find(m => m.id === medId);
-      const note = document.getElementById('hold-note').value.trim();
+      if (!state.idVerifiedInModal || resId !== state.activeModalResidentId || med.round !== state.passRound || med.status !== 'due') return;
+      const note = demoText(document.getElementById('hold-note').value.trim());
       const reoffer = document.getElementById('hold-reoffer').checked;
       const now = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
       const isDeclined = state.selectedHoldKind === 'declined';
@@ -3245,7 +3297,7 @@
           staff: STAFF[state.activeStaff].name,
           reofferScheduled: reoffer,
           reofferCompleted: false,
-          prescriberNotified: 'Dr. Milo, MD · Alert sent'
+          prescriberNotified: 'Dr. Milo, MD · Simulated alert'
         });
       }
 
@@ -3265,7 +3317,7 @@
       closeModal('hold-modal');
       renderMedPassModal();
       renderAll();
-      showToast(isDeclined ? 'Client decline logged to Digital MAR & Dr. Milo notified ✓' : 'Clinical hold logged & Dr. Milo notified ✓');
+      showToast(isDeclined ? 'Decline recorded · simulated notification' : 'Hold recorded · simulated notification');
     }
 
     function markReofferAttempt(decId) {
@@ -3356,7 +3408,7 @@
     function getNewStaffPillSpec() {
       const shape = document.getElementById('s-pill-shape').value;
       const [fill, colorName] = document.getElementById('s-pill-color').value.split('|');
-      const imprint = (document.getElementById('s-pill-imprint').value || 'RX').trim().toUpperCase();
+      const imprint = demoText((document.getElementById('s-pill-imprint').value || 'RX').trim().toUpperCase());
       const mm = Number(document.getElementById('s-pill-mm').value) || 11;
       return { shape, colorName, fillPrimary: shape === 'capsule' ? '#FFFFFF' : fill, fillSecondary: fill, sizeMm: mm, imprintFront: imprint, imprintBack: imprint, scored: shape.includes('scored'), coating: `${colorName} ${shape.replace('-', ' ')}` };
     }
@@ -3392,19 +3444,21 @@
     function handleAddOrder(e) {
       e.preventDefault();
       const resId = document.getElementById('order-resident').value;
-      const name = document.getElementById('order-name').value.trim();
-      const dose = document.getElementById('order-dose').value.trim();
+      const name = demoText(document.getElementById('order-name').value.trim());
+      const dose = demoText(document.getElementById('order-dose').value.trim());
       const route = document.getElementById('order-route').value;
       const [round, freq] = document.getElementById('order-round').value.split('|');
-      const notes = document.getElementById('order-notes').value.trim() || 'Verify ID & observe swallow.';
+      const notes = demoText(document.getElementById('order-notes').value.trim()) || 'Verify ID & observe swallow.';
       const res = state.residents.find(r => r.id === resId);
       if (!res) return;
 
+      checkOrderAllergy();
+      if (!name || !dose || document.getElementById('order-submit-btn').disabled) return;
       res.meds.push({
         id: 'm-' + Date.now(),
         round,
         name,
-        genericNote: selectedStaffDbMed ? `${selectedStaffDbMed.brand} · ${selectedStaffDbMed.class}` : 'Verified by Dr. Clara, PharmD · Zero allergy conflict',
+        genericNote: selectedStaffDbMed ? `${selectedStaffDbMed.brand} · ${selectedStaffDbMed.class}` : 'Sample order · No clinical review',
         lasa: selectedStaffDbMed ? !!selectedStaffDbMed.lasa : false,
         dose,
         pillCount: `1 × ${(selectedStaffDbMed ? selectedStaffDbMed.pillSpec : getNewStaffPillSpec()).coating} (${dose})`,
@@ -3422,7 +3476,7 @@
       });
       closeModal('add-order-modal');
       renderAll();
-      const [pName, pAddr] = document.getElementById('order-pharmacy').value.split('|'); res.pharmacy = { name: pName, address: pAddr, status: `e-Rx sent for ${name} pickup` }; renderAll(); showToast(`Sent ${name} (${dose}) to ${pName} & added to MAR ✓`);
+      const [pName, pAddr] = document.getElementById('order-pharmacy').value.split('|'); res.pharmacy = { name: pName, address: pAddr, status: `Sample e-Rx for ${name} pickup` }; renderAll(); showToast(`Sample order added · No prescription sent`);
     }
 
     // Navigation & Utilities
@@ -3477,7 +3531,7 @@
     function handleChatSubmit(e) {
       e.preventDefault();
       const inp = document.getElementById('chat-input');
-      const txt = inp.value.trim();
+      const txt = demoText(inp.value.trim());
       if (!txt) return;
       inp.value = '';
       sendQuickPrompt(txt);
@@ -3911,7 +3965,7 @@
       mid:   { name: 'Dr. Priya, PharmD', role: 'Lead Pharmacist',    dot: '#F3C8DB', tailLeft: 136 },
       right: { name: 'Nurse Maya, NP',    role: 'Nurse Practitioner', dot: '#F0A990', tailLeft: 212 }
     };
-    const CORNER_DIALOGUE = [{"who": "left", "text": "Heads up team \u2014 Marcus Chen has a BP/HR hold on proPRANolol. Double-check his vitals before passing!"}, {"who": "mid", "text": "Good catch, Elena! Also Maya Alvarez's Sertraline refill is ready for pickup at Oakwood Clinic Pharmacy."}, {"who": "right", "text": "On it! Grab me as your second witness when you're ready for Marcus's C-IV Lorazepam count."}, {"who": "left", "text": "Love how calma locks out double-doses and flags Maya's Penicillin allergy automatically."}, {"who": "mid", "text": "If a resident declines their 12 PM dose, log it right in the Digital MAR and set a calm 20-min re-offer."}, {"who": "right", "text": "Every 5-Rights wristband check is green so far this shift \u2014 Wing B is running super smoothly!"}];
+    const CORNER_DIALOGUE = [{"who": "left", "text": "Heads up team \u2014 Marcus Chen has a BP/HR hold on proPRANolol. Double-check his vitals before passing!"}, {"who": "mid", "text": "Good catch, Elena! Also Maya Alvarez's Sertraline refill is ready for pickup at Oakwood Clinic Pharmacy."}, {"who": "right", "text": "On it! Grab me as your second witness when you're ready for Marcus's C-IV Lorazepam count."}, {"who": "left", "text": "Love how MedPass locks out double-doses and flags Maya's Penicillin allergy automatically."}, {"who": "mid", "text": "If a resident declines their 12 PM dose, log it right in the Digital MAR and set a calm 20-min re-offer."}, {"who": "right", "text": "Every 5-Rights wristband check is green so far this shift \u2014 Wing B is running super smoothly!"}];
     const cornerChatState = { idx: 0, timer: null, collapsed: false };
 
     function initCornerDoctors() {
@@ -4016,11 +4070,12 @@
 
     renderAll();
     initCornerDoctors();
-    if (window.innerWidth <= 640) toggleCornerDoctors(true);
+    toggleCornerDoctors(true);
     (() => {
       const p = new URLSearchParams(window.location.search);
       if (p.get('direct') === '1' || p.get('demo')) {
         closeWelcome();
+        if (p.get('demo') === 'audit') switchView('audit');
         if (p.get('demo') === 'pass') {
           setTimeout(() => startNextDuePass(), 140);
         }
