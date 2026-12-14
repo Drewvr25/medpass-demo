@@ -8,9 +8,9 @@ Unzip the source archive, keep the folder together and open `index.html` in Chro
 
 ## Three-minute walkthrough
 
-1. Select **Start demo pass**. Show that Maya’s two actions are locked. Verify her sample identity, record both items and select **Next Due Resident**.
-2. For Marcus, verify the sample identity. Select **Test Low BP Hold**, show the blocked action and select **Log hold & simulate alert**.
-3. In the witness example, try an incorrect PIN, then enter the fictional PIN `1234`. Finish the entry and close the pass. Review the controlled count and audit log from the sidebar before leaving the page.
+1. Select **Start demo pass**. Show that Maya’s two actions are locked. Try #5194 to demonstrate a mismatch, then select her sample band #4821, record both items and select **Next Due Resident**.
+2. For Marcus, select band #5194. Select **Test Low BP Hold**, show the blocked action and select **Log hold & simulate alert**.
+3. In the witness example, try an incorrect PIN, then enter the fictional PIN `1234`. Finish the entry and close the pass. Review the controlled count and audit log from the sidebar before leaving the page. Filter by **BLOCKED** to show the mismatch and use **Print filtered log** for a demo handoff.
 4. Choose **MedPass** to return home, then **Explore the client app**. Test a reminder, record it and show the updated log. **Restart demo** restores the scenario.
 5. Optionally show the QR label and integration previews. Both are illustrations. The demo does not authenticate to Epic, scan clinical labels or synchronize devices.
 

@@ -33,10 +33,14 @@ async function test() {
     await click('#btn-close-generic-modal');
     console.log('Home and previews passed');
     await click('#home-btn-demo-pass');
-    await visible('#verify-id-btn');
+    await visible('[data-band="4821"]');
     assert.match(await page.innerText('#mp-header'), /Maya/);
     assert.ok(await page.isDisabled('#give-btn-m1'));
-    await click('#verify-id-btn');
+    await click('[data-band="5194"]');
+    assert.match(await page.innerText('#band-error'), /mismatch/);
+    assert.ok(await page.isDisabled('#give-btn-m1'));
+    assert.equal(await page.evaluate(() => state.auditLog[0].action), 'BLOCKED');
+    await click('[data-band="4821"]');
     const before = await page.innerText('#stat-accuracy');
     await click('#give-btn-m1');
     assert.notEqual(await page.innerText('#stat-accuracy'),before);
@@ -44,7 +48,7 @@ async function test() {
     await click('#give-btn-m2');
     await click('#mp-footer button:last-child');
     assert.match(await page.innerText('#mp-header'), /Marcus/);
-    await click('#verify-id-btn');
+    await click('[data-band="5194"]');
     await click('button[onclick^="fillTestLowVitals"]');
     assert.ok(await page.isDisabled('#give-btn-m3'));
     await click('button[onclick^="autoLogVitalHold"]');
@@ -59,6 +63,12 @@ async function test() {
     await click('#mp-footer button');
     await click('#nav-audit');
     assert.match(await page.innerText('#audit-log-list'), /Marcus Chen/);
+    await page.selectOption('#audit-action','BLOCKED');
+    assert.match(await page.innerText('#audit-log-list'), /wristband mismatch/);
+    await page.fill('#audit-search','Marcus');
+    assert.match(await page.innerText('#audit-log-list'), /No entries/);
+    await page.fill('#audit-search','Maya');
+    assert.match(await page.innerText('#audit-log-list'), /Maya/);
     await page.evaluate(() => openAddOrderModal());
     await page.fill('#order-name','Amoxicillin');
     await visible('#order-allergy-alert');
@@ -68,7 +78,7 @@ async function test() {
     await page.evaluate(() => openMedPass('res-1','9:00 PM'));
     assert.match(await page.innerText('#mp-body'), /Magnesium/);
     await page.reload();
-    await visible('#verify-id-btn');
+    await visible('[data-band="4821"]');
     assert.ok(await page.isDisabled('#give-btn-m1'));
     await page.setViewportSize({width:820,height:1024});
     await checkWidth();
@@ -88,7 +98,7 @@ async function test() {
       await checkWidth();
     }
     await click('header button[onclick="startNextDuePass()"]');
-    await click('#verify-id-btn');
+    await click('[data-band="4821"]');
     await click('#give-btn-m1');
     assert.equal(await page.evaluate(() => state.auditLog[0].action),'GIVEN');
     await checkWidth();

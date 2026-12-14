@@ -1969,7 +1969,7 @@
       document.getElementById('hero-doctor-img').src = guide.img;
       document.getElementById('hero-doctor-img').alt = guide.name;
       document.getElementById('hero-status-text').textContent = m.due === 0
-        ? `you finished every dose for today — rest easy, nothing left to remember!`
+        ? `today’s log is complete. ${m.taken} taken and ${m.skipped} skipped.`
         : `${m.due} dose${m.due === 1 ? '' : 's'} left today. Tap once when you take it to update today’s demo log.`;
 
       const nextDose = state.doses.find(d => d.status === 'due');
@@ -2032,12 +2032,12 @@
             <div class="flex items-center gap-4">
               <img src="${ASSETS.patient}" alt="Maya celebrating" class="w-16 h-16 rounded-2xl bg-white border border-[#1E7A50]/20 object-contain p-1 shrink-0" />
               <div>
-                <div class="text-xs font-bold uppercase tracking-wider text-[#1E7A50]">${calmaIcon("streak", 15, "mr-1")}All Done For Today</div>
-                <h2 class="font-editorial font-bold text-2xl text-[#181818]">Every single dose logged — rest easy, Maya!</h2>
-                <p class="text-xs text-[#3E3D3A] mt-0.5">Your next reminder is tomorrow at 8:00 AM with morning coffee. Your streak is now ${state.streakDays} days!</p>
+                <div class="text-xs font-bold uppercase tracking-wider text-[#1E7A50]">${calmaIcon("streak", 15, "mr-1")}${m.skipped ? 'Today’s log is complete' : 'All done for today'}</div>
+                <h2 class="font-editorial font-bold text-2xl text-[#181818]">Today’s entries are ready to review.</h2>
+                <p class="text-xs text-[#3E3D3A] mt-0.5">${m.taken} marked taken · ${m.skipped} skipped · ${m.total} scheduled today.</p>
               </div>
             </div>
-            <button onclick="switchView('log')" class="btn-ink text-xs px-5 py-2.5">View 7-Day Proof →</button>
+            <button onclick="switchView('log')" class="btn-ink text-xs px-5 py-2.5">View history →</button>
           </div>
         `;
       }
@@ -2490,6 +2490,7 @@
       const d = state.doses.find(x => x.id === state.skipTargetId);
       if (!d || d.status !== 'due') return;
       d.status = 'skipped';
+      d.snoozedTo = null;
       d.skipReason = state.selectedSkipReason;
       const now = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
       state.chats['dm-milo'].push({
