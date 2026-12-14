@@ -23,6 +23,8 @@ async function test() {
       assert.ok(overflow < 2, page.url()+' overflows by '+overflow+'px');
     };
     await page.goto(home);
+    await page.evaluate(() => document.fonts.ready);
+    assert.ok(await page.evaluate(() => document.fonts.check('48px "Vellum Vital"')));
     await click('#home-nav-labels');
     await visible('#generic-modal svg');
     await page.keyboard.press('Escape');
@@ -51,6 +53,15 @@ async function test() {
     await click('#give-btn-m4');
     assert.equal(await page.evaluate(() => state.auditLog[0].action),'GIVEN');
     console.log('Identity, pass, vital hold, witness and audit passed');
+    await click('#mp-footer button');
+    await click('#nav-audit');
+    assert.match(await page.innerText('#audit-log-list'), /Marcus Chen/);
+    await page.evaluate(() => openAddOrderModal());
+    await page.fill('#order-name','Amoxicillin');
+    await visible('#order-allergy-alert');
+    assert.ok(await page.isDisabled('#order-submit-btn'));
+    await page.keyboard.press('Escape');
+    console.log('Visible audit entries and simulated order conflict passed');
     await page.evaluate(() => openMedPass('res-1','9:00 PM'));
     assert.match(await page.innerText('#mp-body'), /Magnesium/);
     await page.reload();
@@ -72,6 +83,11 @@ async function test() {
       await page.goto(url);
       await checkWidth();
     }
+    await click('header button[onclick="startNextDuePass()"]');
+    await click('#verify-id-btn');
+    await click('#give-btn-m1');
+    assert.equal(await page.evaluate(() => state.auditLog[0].action),'GIVEN');
+    await checkWidth();
     assert.deepEqual([...new Set(errors)],[]);
     console.log('Phone layout and offline requests passed');
   } finally { await browser.close(); }
