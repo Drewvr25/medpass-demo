@@ -15,6 +15,7 @@ async function build() {
     fs.cpSync(p, 'dist/'+p, {recursive:true});
   }
   fs.writeFileSync('dist/workflow.css',styles.css);
+  if (process.argv.includes('--refresh-css')) fs.writeFileSync('workflow.css', styles.css);
   fs.writeFileSync('dist/robots.txt','User-agent: *\nDisallow: /\n');
   console.log('Compiled static demo, including '+styles.css.length+' CSS characters.');
 }

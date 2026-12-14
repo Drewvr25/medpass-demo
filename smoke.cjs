@@ -15,7 +15,7 @@ async function test() {
     page.on('requestfailed', r => { if (!r.failure()?.errorText.includes('ABORTED')) errors.push(r.url()); });
     await page.route(/^https?:/, route => {errors.push(route.request().url()); return route.abort()});
     page.setDefaultTimeout(4800);
-    const home = pathToFileURL('dist/index.html').href;
+    const home = pathToFileURL(process.env.DEMO_ENTRY || 'dist/index.html').href;
     const click = selector => page.locator(selector).first().click();
     const visible = selector => page.locator(selector).first().waitFor({state:'visible'});
     const checkWidth = async () => {
@@ -37,7 +37,9 @@ async function test() {
     assert.match(await page.innerText('#mp-header'), /Maya/);
     assert.ok(await page.isDisabled('#give-btn-m1'));
     await click('#verify-id-btn');
+    const before = await page.innerText('#stat-accuracy');
     await click('#give-btn-m1');
+    assert.notEqual(await page.innerText('#stat-accuracy'),before);
     assert.equal(await page.evaluate(() => state.auditLog[0].action),'GIVEN');
     await click('#give-btn-m2');
     await click('#mp-footer button:last-child');
@@ -47,6 +49,7 @@ async function test() {
     assert.ok(await page.isDisabled('#give-btn-m3'));
     await click('button[onclick^="autoLogVitalHold"]');
     assert.equal(await page.evaluate(() => state.auditLog[0].action),'HELD');
+    assert.ok(await page.evaluate(() => computeShiftMetrics().held > 0));
     await page.fill('#witness-pin-m4','0000');
     assert.ok(await page.isDisabled('#give-btn-m4'));
     await page.fill('#witness-pin-m4','1234');
@@ -75,6 +78,7 @@ async function test() {
     await click('#reminder-modal-actions button');
     await page.evaluate(() => {state.doses.forEach(d=>{if(d.status==='due')takeDose(d.id)});triggerLiveReminder()});
     assert.ok(await page.isHidden('#reminder-modal'));
+    assert.equal(await page.innerText('#stat-adherence'),'100%');
     await click('main button[onclick="openMissedDoseModal()"]');
     assert.match(await page.innerText('#missed-advice-box'),/simulation/);
     console.log('Evening round, reset, reminder completion and missed-dose handoff passed');

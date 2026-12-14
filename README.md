@@ -2,6 +2,10 @@
 
 This is a static, fictional shift at Oakwood Behavioral Health. Use only invented entries. Nothing is sent to a pharmacy, clinical system or care team. The staff and client scenarios are independent. Reloading a page resets its data. The simulation is unsuitable for patient care or clinical decisions.
 
+## Start without installing anything
+
+Unzip the source archive, keep the folder together and open `index.html` in Chrome. The checked-in `workflow.css` is the precompiled stylesheet for local use. For a smaller bundle, use the **MedPass-Offline** artifact from the latest successful Demo walkthrough run.
+
 ## Three-minute walkthrough
 
 1. Select **Start demo pass**. Show that Maya’s two actions are locked. Verify her sample identity, record both items and select **Next Due Resident**.
@@ -15,3 +19,5 @@ This is a static, fictional shift at Oakwood Behavioral Health. Use only invente
 Use Node 22 or newer. Run `npm install` and `npm test`. The test builds the site, opens it offline in Chromium and checks the main flows. Linux uses the packaged Chromium binary. Other systems use Chrome or the executable specified by CHROME_PATH.
 
 For an offline presentation, run `npm run build`, keep the entire generated `dist` directory together and open `dist/index.html` in Chrome. Only serve the contents of `dist`. The build bundles styles and assets locally. No API keys or server are needed.
+
+When introducing new utility classes, run `node build.cjs --refresh-css` and commit the refreshed stylesheet with the HTML.

@@ -713,7 +713,7 @@
             Behavioral Health · Staff Med Pass
           </div>
           <h1 class="font-editorial font-bold text-3xl sm:text-[38px] leading-[1.12] text-[#181818] mb-3">
-            Mistake-proof med passes, with your whole care team in the room.
+            Walk through a shift with your care team.
           </h1>
           <p class="text-sm text-[#6E6C66] max-w-[430px] mx-auto mb-7">
             Right resident. Right medication. Right dose, route, and time. MedPass locks out double-doses, catches vital-sign holds, verifies allergies, and logs every handoff automatically.
@@ -938,11 +938,11 @@
           <button onclick="switchView('audit')" class="pastel-stat facet-blue text-left rounded-[18px] p-4 sm:p-5 bg-[#B4D2F7] flex flex-col justify-between">
             <div class="flex items-center justify-between gap-2 mb-3 w-full">
               <i data-cicon="shield" data-csize="22"></i>
-              <span class="text-[11px] font-bold tracking-[0.08em] uppercase text-[#181818]/75 text-right">Pass Accuracy</span>
+              <span class="text-[11px] font-bold tracking-[0.08em] uppercase text-[#181818]/75 text-right">Round progress</span>
             </div>
             <div>
-              <div id="stat-accuracy" class="font-mono-num text-3xl font-bold text-[#181818] leading-none mb-1.5">100%</div>
-              <div id="stat-accuracy-sub" class="text-xs text-[#181818]/80 leading-snug">Zero errors · All 5 Rights verified</div>
+              <div id="stat-accuracy" class="font-mono-num text-3xl font-bold text-[#181818] leading-none mb-1.5">—</div>
+              <div id="stat-accuracy-sub" class="text-xs text-[#181818]/80 leading-snug">Noon orders documented</div>
             </div>
           </button>
 
@@ -1022,7 +1022,7 @@
                 </div>
 
                 <div class="text-center pt-3 border-t border-[#F0EEE8]">
-                  <div class="text-sm font-semibold text-[#181818] mb-2">Shift safety checkpoints</div>
+                  <div class="text-sm font-semibold text-[#181818] mb-2">Noon round progress</div>
                   <div id="tracker-dots" class="flex items-center justify-center gap-2 mb-2.5"></div>
                   <p id="tracker-caption" class="text-xs text-[#6E6C66] max-w-[250px] mx-auto leading-relaxed"></p>
                 </div>
@@ -1033,8 +1033,8 @@
             <div class="lg:col-span-8 hilos-card shadow-[0_8px_28px_-14px_rgba(24,24,24,0.14)] p-5 sm:p-6 flex flex-col">
               <div class="flex flex-wrap items-start justify-between gap-2 mb-5">
                 <div>
-                  <h3 class="font-editorial font-bold text-lg text-[#181818]">Wing B med-pass safety metrics</h3>
-                  <p class="text-xs text-[#6E6C66] mt-0.5">Live guardrails tracked across every resident pass so nothing slips between shifts.</p>
+                  <h3 class="font-editorial font-bold text-lg text-[#181818]">Wing B noon round</h3>
+                  <p class="text-xs text-[#6E6C66] mt-0.5">See how each entry changes the sample shift log.</p>
                 </div>
                 <span id="qualified-summary-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#E4F5EC] text-[#1E7A50]"></span>
               </div>
@@ -2311,16 +2311,10 @@
       const controlledDone = allNoonMeds.filter(m => m.controlled && m.status !== 'due').length;
       const controlledTotal = allNoonMeds.filter(m => m.controlled).length;
 
-      const checkpoints = [
-        true, // ID verified 100%
-        true, // Zero LASA swaps
-        true, // Allergy guardrails active
-        doneResidents.length === noonResidents.length, // All residents completed
-        controlledPending === 0, // Controlled count witnessed
-        true // Audit trail synced
-      ];
-      const passedCount = checkpoints.filter(Boolean).length;
-      const onTimePct = Math.min(100, 94 + Math.round((completedMeds.length / Math.max(1, allNoonMeds.length)) * 6));
+      const checkpoints = noonResidents.map(r => getResidentRoundStatus(r) === 'done');
+      const given = completedMeds.filter(m => m.status === 'given').length;
+      const held = completedMeds.filter(m => m.status === 'held').length;
+      const declined = completedMeds.filter(m => m.status === 'declined').length;
 
       return {
         noonTotal: noonResidents.length,
@@ -2332,8 +2326,7 @@
         controlledDone,
         controlledTotal,
         checkpoints,
-        passedCount,
-        onTimePct,
+        given, held, declined,
         completedMedsCount: completedMeds.length,
         totalMedsCount: allNoonMeds.length
       };
@@ -2380,17 +2373,17 @@
       document.getElementById('hero-doctor-img').src = staff.img;
       document.getElementById('hero-doctor-img').alt = `${staff.name} on duty`;
       document.getElementById('hero-status-text').textContent = m.dueCount === 0
-        ? '12:00 PM Med Pass 100% complete! Zero errors — ready for shift handoff.'
+        ? 'Noon round documented. Review the shift log before handoff.'
         : `${m.dueCount} resident${m.dueCount === 1 ? '' : 's'} due now — every pass requires ID & allergy confirmation before meds unlock.`;
 
       // 4 Hilos Pastel Stat Cards
       document.getElementById('stat-due').textContent = m.dueCount;
       document.getElementById('stat-due-sub').textContent = m.dueCount === 0 ? 'All 12:00 PM passes finished!' : `${m.totalMedsCount - m.completedMedsCount} doses remaining · Window 11:30–12:30`;
-      document.getElementById('stat-accuracy').textContent = '100%';
-      document.getElementById('stat-accuracy-sub').textContent = `Zero errors · ${m.completedMedsCount}/${m.totalMedsCount} doses verified`;
+      document.getElementById('stat-accuracy').textContent = Math.round(100 * m.completedMedsCount / Math.max(1, m.totalMedsCount)) + '%';
+      document.getElementById('stat-accuracy-sub').textContent = `${m.completedMedsCount}/${m.totalMedsCount} orders documented`;
       document.getElementById('stat-alerts').textContent = m.highAlertCount;
       document.getElementById('stat-witness').textContent = m.controlledPending;
-      document.getElementById('stat-witness-sub').textContent = m.controlledPending === 0 ? 'All controlled counts reconciled ✓' : 'Controlled Rx requires 2nd staff PIN';
+      document.getElementById('stat-witness-sub').textContent = m.controlledPending === 0 ? 'No pending controlled orders' : 'Controlled Rx requires 2nd staff PIN';
 
       // Home Priority Queue
       document.getElementById('queue-badge').textContent = m.dueCount === 0 ? 'All Done ✓' : `${m.dueCount} due`;
@@ -2442,64 +2435,30 @@
       }).join('');
 
       document.getElementById('tracker-dots').innerHTML = m.checkpoints.map(ok => `
-        <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold ${ok ? 'bg-[#1E7A50] text-white' : 'bg-[#EAE8E1] text-[#A29F97]'}">✓</span>
+        <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold ${ok ? 'bg-[#1E7A50] text-white' : 'bg-[#EAE8E1] text-[#A29F97]'}">${ok ? '✓' : '·'}</span>
       `).join('');
 
-      document.getElementById('tracker-caption').innerHTML = m.passedCount === 6
-        ? `<strong class="text-[#1E7A50]">6/6 safety checkpoints cleared!</strong> 12:00 PM pass ready for sign-off.`
-        : `Complete <strong class="text-[#181818]">${6 - m.passedCount} remaining checkpoint${6 - m.passedCount === 1 ? '' : 's'}</strong> to close the 12:00 PM Med Pass.`;
+      document.getElementById('tracker-caption').textContent = m.dueCount
+        ? `${m.dueCount} resident${m.dueCount === 1 ? '' : 's'} remaining in this round.`
+        : 'All noon orders documented. Review the audit log.';
+      document.getElementById('qualified-summary-badge').textContent = `${m.doneCount} of ${m.noonTotal} complete`;
 
-      document.getElementById('qualified-summary-badge').textContent = `${m.passedCount} of 6 cleared`;
-      document.getElementById('qualified-summary-badge').className = m.passedCount === 6
-        ? 'text-xs font-semibold px-3 py-1 rounded-full bg-[#1E7A50] text-white'
-        : 'text-xs font-semibold px-2.5 py-1 rounded-full bg-[#E4F5EC] text-[#1E7A50]';
-
-      document.getElementById('metrics-grid').innerHTML = `
-        <div class="hilos-card hilos-card-hover p-4 flex flex-col justify-between bg-[#FCFBF9]">
-          <div>
-            <div class="text-xs font-semibold mb-1.5">Med-pass accuracy</div>
-            <div class="font-mono-num text-2xl font-bold mb-3">10.0</div>
-            <div class="flex items-center gap-2 mb-2.5">
-              <span class="font-mono-num text-[11px] text-[#6E6C66]">0</span>
-              <div class="metric-track flex-1"><div class="metric-fill qualified" style="width:100%"></div><div class="metric-threshold" style="left:98%"></div></div>
-              <span class="font-mono-num text-[11px] text-[#6E6C66]">10</span>
-            </div>
-            <div class="text-[11px] text-[#6E6C66] flex items-center gap-1.5"><span class="inline-block w-0.5 h-3 bg-[#1E7A50] rounded"></span>Zero-error standard: 10.0</div>
-          </div>
-          <div class="flex justify-end mt-3"><button onclick="switchView('audit')" class="metric-arrow-btn w-8 h-8 rounded-lg border border-[#E2DFD7] bg-white text-xs">→</button></div>
-        </div>
-
-        <div class="hilos-card hilos-card-hover p-4 flex flex-col justify-between bg-[#FCFBF9]">
-          <div>
-            <div class="text-xs font-semibold mb-1.5">On-time window</div>
-            <div class="font-mono-num text-2xl font-bold mb-3">${m.onTimePct}%</div>
-            <div class="flex items-center gap-2 mb-2.5">
-              <span class="font-mono-num text-[11px] text-[#6E6C66]">0</span>
-              <div class="metric-track flex-1"><div class="metric-fill qualified" style="width:${m.onTimePct}%"></div><div class="metric-threshold" style="left:90%"></div></div>
-              <span class="font-mono-num text-[11px] text-[#6E6C66]">100</span>
-            </div>
-            <div class="text-[11px] text-[#6E6C66] flex items-center gap-1.5"><span class="inline-block w-0.5 h-3 bg-[#1E7A50] rounded"></span>Target: 90% within ±30 min</div>
-          </div>
-          <div class="flex justify-end mt-3"><button onclick="switchView('medpass')" class="metric-arrow-btn w-8 h-8 rounded-lg border border-[#E2DFD7] bg-white text-xs">→</button></div>
-        </div>
-
-        <div class="hilos-card hilos-card-hover p-4 flex flex-col justify-between bg-[#FCFBF9]">
-          <div>
-            <div class="text-xs font-semibold mb-1.5">5-Rights ID checks</div>
-            <div class="font-mono-num text-2xl font-bold mb-3">100%</div>
-            <div class="flex items-center gap-2 mb-2.5">
-              <span class="font-mono-num text-[11px] text-[#6E6C66]">0</span>
-              <div class="metric-track flex-1"><div class="metric-fill qualified" style="width:100%"></div><div class="metric-threshold" style="left:100%"></div></div>
-              <span class="font-mono-num text-[11px] text-[#6E6C66]">100</span>
-            </div>
-            <div class="text-[11px] text-[#6E6C66] flex items-center gap-1.5"><span class="inline-block w-0.5 h-3 bg-[#1E7A50] rounded"></span>Mandatory lock enforced</div>
-          </div>
-          <div class="flex justify-end mt-3"><button onclick="openSafetyRulesModal()" class="metric-arrow-btn w-8 h-8 rounded-lg border border-[#E2DFD7] bg-white text-xs">→</button></div>
-        </div>
-
+      const outcomes = [
+        ['Given', m.given, 'Recorded as administered'],
+        ['Held', m.held, 'Paused for review'],
+        ['Declined', m.declined, 'Resident declined']
+      ];
+      document.getElementById('metrics-grid').innerHTML = outcomes.map(([label, count, detail]) => `
+        <button onclick="switchView('audit')" class="text-left hilos-card hilos-card-hover p-4 flex flex-col justify-between bg-[#FCFBF9]">
+          <span class="text-xs font-semibold mb-1.5">${label}</span>
+          <span class="font-mono-num text-2xl font-bold mb-3">${count}</span>
+          <span class="metric-track w-full mb-2.5"><span class="metric-fill qualified" style="display:block;width:${100 * count / Math.max(1, m.totalMedsCount)}%"></span></span>
+          <span class="text-[11px] text-[#6E6C66]">${detail} →</span>
+        </button>
+      `).join('') + `
         <button onclick="startNextDuePass()" class="text-left hilos-card hilos-card-hover p-4 bg-white flex flex-col justify-between">
           <div class="flex items-center justify-between gap-2 w-full">
-            <span class="text-xs font-semibold">Residents passed</span>
+            <span class="text-xs font-semibold">Residents documented</span>
             <span class="font-mono-num text-xs font-bold ${m.dueCount === 0 ? 'text-[#1E7A50]' : 'text-[#181818]'}">${m.doneCount}/${m.noonTotal}</span>
           </div>
           <div class="mt-2.5 flex items-center justify-between">
